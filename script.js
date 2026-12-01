@@ -2,20 +2,39 @@
 // ⚙️ PENGATURAN LOGIN, FIREBASE & DISCORD WEBHOOK
 // =================================================================
 const AUTH_CONFIG = {
-  kilaNames: ["kila", "nabhita", "ila", "akhilla"], // Nama panggilan Kila
-  aleNames: ["ale", "jalal", "sayang"],             // Nama panggilan Ale
-  anniversaryDate: "2026-06-06"                     // Format YYYY-MM-DD
+  kilaNames: ["kila", "nabhita", "ila", "akhilla"],
+  aleNames: ["ale", "jalal", "sayang"],
+  anniversaryDate: "2026-06-06"
 };
 
-// Link Firebase Realtime Database kamu
 const FIREBASE_DB_URL = "https://cozy-space-85bc8-default-rtdb.asia-southeast1.firebasedatabase.app/shared_room.json";
-
-// Link Discord Webhook kamu
 const DISCORD_WEBHOOK_URL = "https://discord.com/api/webhooks/1577309112998305882/6D1F1PLJL1JHJI40fvE-Bz0OQuFCIOsK28S35e0sGss1ELxN4APwZ0bzuNkTwNLSPnh6";
 
 // =================================================================
+// 📚 BANK SOAL KUIS & TANTANGAN BAWAAN (ROTASI TERUS-MENERUS)
+// =================================================================
+const DEFAULT_QUIZZES = [
+  { q: "Kalau malem minggu santai, enaknya ngapain bareng?", a: "🎮 Mabar Roblox / Minecraft", b: "🎬 Nonton Film / Drakor Bareng" },
+  { q: "Minuman favorit buat nemenin nugas atau begadang?", a: "☕ Kopi Susu Gula Aren", b: "🍵 Matcha / Cokelat Dingin" },
+  { q: "Kalau liburan berdua nanti, lebih pilih ke mana?", a: "🌊 Pantai & Sunset", b: "⛰️ Pegunungan Sejuk & Camping" },
+  { q: "Tipe kencan jajan paling asyik menurut kita?", a: "🍜 Makan Berat (Mie / Nasgor)", b: "🍦 Jajan Cemilan & Es Krim" },
+  { q: "Kalau lagi kangen banget pas LDR, paling butuh apa?", a: "📞 Telepon / Sleepcall Lama", b: "📸 Kirim Pap & VN Lucu" },
+  { q: "Hewan peliharaan impian kita di masa depan?", a: "🐱 Kucing Gembul kayak Mochi", b: "🐶 Anjing Kecil yang Aktif" },
+  { q: "Lebih suka bangun pagi-pagi atau begadang ngobrol?", a: "☀️ Tim Bangun Pagi", b: "🌙 Tim Begadang Ngobrol" },
+  { q: "Kalau main game berdua, lebih suka game yang gimana?", a: "🏡 Bangun Rumah Santai (Heartopia)", b: "⚔️ Petualangan & Tantangan Seru" }
+];
 
-let currentUserRole = localStorage.getItem('user_role') || null; // 'kila' atau 'ale'
+const DEFAULT_QUESTS = [
+  "Kirim 1 foto langit atau pemandangan di sekitarmu sekarang ke Album Polaroid 📸",
+  "Kalahkan skor Tangkap Ikan di menu Arcade minimal skor 40 🐟",
+  "Kirim pesan suara (VN) ke WhatsApp/Discord bilang 1 hal yang kamu syukuri hari ini 🎙️",
+  "Kasih makan si Mochi ikan segar dan elus dia sampai kenyang 100% 🐱",
+  "Selesaikan permainan Tebak Kartu di menu Arcade sampai menang 🃏",
+  "Tulis 1 pertanyaan Kuis Tebak Pikiran buatanmu sendiri untuk pasanganmu 🧠",
+  "Ceritakan 1 momen paling lucu yang pernah kita alami bareng di chat 💬"
+];
+
+let currentUserRole = localStorage.getItem('user_role') || null;
 
 let gameData = {
   coins: 50,
@@ -23,11 +42,26 @@ let gameData = {
   happy: 80,
   hunger: 70,
   streak: 0,
-  lastLitDate: null, // Tanggal terakhir api streak menyala (keduanya check-in)
-  checkinKila: null, // Tanggal terakhir Kila klik check-in
-  checkinAle: null,  // Tanggal terakhir Ale klik check-in
+  lastLitDate: null,
+  checkinKila: null,
+  checkinAle: null,
   decor: { plant: false, lamp: false, star: false, bed: false },
-  photos: []
+  photos: [],
+  // Kebun Bunga Co-Op
+  flowerGrowth: 0,
+  harvestCount: 0,
+  lastWaterDate: null, // Kila
+  lastSunDate: null,   // Ale
+  // Kuis Tebak Pikiran
+  activeQuiz: DEFAULT_QUIZZES[0],
+  quizAnsKila: null,
+  quizAnsAle: null,
+  quizRewarded: false,
+  customQuizzes: [],
+  // Tantangan Harian
+  activeQuest: DEFAULT_QUESTS[0],
+  questCompleted: false,
+  customQuests: []
 };
 
 let timerInterval = null;
@@ -52,7 +86,19 @@ async function loadCloudData() {
         checkinKila: cloudData.checkinKila ?? null,
         checkinAle: cloudData.checkinAle ?? null,
         decor: cloudData.decor || { plant: false, lamp: false, star: false, bed: false },
-        photos: Array.isArray(cloudData.photos) ? cloudData.photos : []
+        photos: Array.isArray(cloudData.photos) ? cloudData.photos : [],
+        flowerGrowth: cloudData.flowerGrowth ?? 0,
+        harvestCount: cloudData.harvestCount ?? 0,
+        lastWaterDate: cloudData.lastWaterDate ?? null,
+        lastSunDate: cloudData.lastSunDate ?? null,
+        activeQuiz: cloudData.activeQuiz || DEFAULT_QUIZZES[0],
+        quizAnsKila: cloudData.quizAnsKila ?? null,
+        quizAnsAle: cloudData.quizAnsAle ?? null,
+        quizRewarded: cloudData.quizRewarded ?? false,
+        customQuizzes: Array.isArray(cloudData.customQuizzes) ? cloudData.customQuizzes : [],
+        activeQuest: cloudData.activeQuest || DEFAULT_QUESTS[0],
+        questCompleted: cloudData.questCompleted ?? false,
+        customQuests: Array.isArray(cloudData.customQuests) ? cloudData.customQuests : []
       };
       renderUI();
     } else {
@@ -66,7 +112,6 @@ async function loadCloudData() {
 async function saveData() {
   isSaving = true;
   renderUI();
-  
   try {
     await fetch(FIREBASE_DB_URL, {
       method: "PUT",
@@ -82,7 +127,6 @@ async function saveData() {
 
 function sendDiscordNotif(judul, deskripsi) {
   if (!DISCORD_WEBHOOK_URL) return;
-
   fetch(DISCORD_WEBHOOK_URL, {
     method: "POST",
     headers: { "Content-Type": "application/json" },
@@ -149,11 +193,9 @@ function logout() {
 // --- COUNTER DURASI JADIAN ---
 function startRelationshipTimer() {
   const startDate = new Date(AUTH_CONFIG.anniversaryDate);
-
   function updateTimer() {
     const now = new Date();
     const diffTime = Math.abs(now - startDate);
-
     const days = Math.floor(diffTime / (1000 * 60 * 60 * 24));
     const hours = Math.floor((diffTime / (1000 * 60 * 60)) % 24);
     const minutes = Math.floor((diffTime / (1000 * 60)) % 60);
@@ -164,21 +206,17 @@ function startRelationshipTimer() {
       timerEl.innerText = `${days} Hari ${hours} Jam ${minutes} Mnt ${seconds} Detik`;
     }
   }
-
   updateTimer();
   if (timerInterval) clearInterval(timerInterval);
   timerInterval = setInterval(updateTimer, 1000);
 }
 
-// --- DUAL CO-OP CHECK-IN & STREAK (HARUS BERDUA!) ---
+// --- DUAL CO-OP CHECK-IN & STREAK ---
 async function doCheckIn() {
-  // Tarik data terbaru dulu dari Firebase biar akurat
   await loadCloudData();
-
   const today = new Date();
   const todayStr = today.toDateString();
 
-  // Catat check-in sesuai siapa yang sedang login
   if (currentUserRole === 'kila') {
     if (gameData.checkinKila === todayStr) return;
     gameData.checkinKila = todayStr;
@@ -190,7 +228,6 @@ async function doCheckIn() {
   const kilaDone = gameData.checkinKila === todayStr;
   const aleDone = gameData.checkinAle === todayStr;
 
-  // Cek apakah KEDUANYA sudah check-in hari ini
   if (kilaDone && aleDone && gameData.lastLitDate !== todayStr) {
     if (gameData.lastLitDate) {
       const lastDate = new Date(gameData.lastLitDate);
@@ -211,10 +248,8 @@ async function doCheckIn() {
       `Kila & Ale sama-sama sudah check-in hari ini! Streak kalian menyala **${gameData.streak} Hari** berturut-turut (+20 Koin ⭐)!`
     );
   } else {
-    // Baru salah satu yang check-in
     const whoChecked = currentUserRole === 'kila' ? 'Kila' : 'Ale';
     const waitingFor = currentUserRole === 'kila' ? 'Ale' : 'Kila';
-    
     showBubble(`Check-in berhasil! Menunggu ${waitingFor} buat nyalain api ⏳`);
     triggerCatReaction(['⏳', '💙']);
     sendDiscordNotif(
@@ -222,19 +257,190 @@ async function doCheckIn() {
       `**${whoChecked}** sudah hadir di Cozy Cottage hari ini! Menunggu **${waitingFor}** ikut check-in supaya api streak menyala 🔥`
     );
   }
+  await saveData();
+}
+
+// =================================================================
+// 🌻 FITUR BARU 1: KEBUN BUNGA VIRTUAL CO-OP
+// =================================================================
+async function careFlower() {
+  await loadCloudData();
+  const todayStr = new Date().toDateString();
+
+  if (gameData.flowerGrowth >= 100) return;
+
+  if (currentUserRole === 'kila') {
+    if (gameData.lastWaterDate === todayStr) return;
+    gameData.lastWaterDate = todayStr;
+    gameData.flowerGrowth = Math.min(100, gameData.flowerGrowth + 25);
+    sendDiscordNotif("💧 Bunga Disiram Kila!", `Kila baru saja menyiram bunga virtual kalian! Pertumbuhan sekarang **${gameData.flowerGrowth}%** 🌱`);
+  } else if (currentUserRole === 'ale') {
+    if (gameData.lastSunDate === todayStr) return;
+    gameData.lastSunDate = todayStr;
+    gameData.flowerGrowth = Math.min(100, gameData.flowerGrowth + 25);
+    sendDiscordNotif("☀️ Bunga Dijemur Ale!", `Ale baru saja memberi cahaya matahari untuk bunga kalian! Pertumbuhan sekarang **${gameData.flowerGrowth}%** 🌻`);
+  }
+
+  gameData.xp += 10;
+  await saveData();
+}
+
+async function harvestFlower() {
+  await loadCloudData();
+  if (gameData.flowerGrowth < 100) return;
+
+  gameData.flowerGrowth = 0;
+  gameData.harvestCount = (gameData.harvestCount || 0) + 1;
+  gameData.coins += 40;
+  gameData.xp += 25;
+
+  alert("💐 Selamat! Bunga matahari kalian mekar sempurna dan dipanen! Dapat +40 Koin Bintang ⭐!");
+  sendDiscordNotif("💐 Panen Bunga Mekar!", `Kila & Ale berhasil memanen bunga matahari ke-**${gameData.harvestCount}** dan mendapat **+40 Koin Bintang ⭐**!`);
+  await saveData();
+}
+
+// =================================================================
+// 🧠 FITUR BARU 2: KUIS TEBAK PIKIRAN (DINAMIS + BISA TAMBAH SOAL)
+// =================================================================
+async function submitQuizAnswer(choice) {
+  await loadCloudData();
+
+  if (currentUserRole === 'kila') gameData.quizAnsKila = choice;
+  else if (currentUserRole === 'ale') gameData.quizAnsAle = choice;
+
+  // Cek jika keduanya sudah menjawab
+  if (gameData.quizAnsKila && gameData.quizAnsAle && !gameData.quizRewarded) {
+    gameData.quizRewarded = true;
+    const isMatch = gameData.quizAnsKila === gameData.quizAnsAle;
+    
+    if (isMatch) {
+      gameData.coins += 25;
+      gameData.xp += 15;
+      sendDiscordNotif(
+        "🧠 Kuis Tebak Pikiran COCOK!",
+        `Pertanyaan: *"${gameData.activeQuiz.q}"*\nKila & Ale sama-sama memilih **Pilihan ${choice}**! Dapat **+25 Koin Bintang ⭐**!`
+      );
+    } else {
+      sendDiscordNotif(
+        "🧠 Hasil Kuis Tebak Pikiran!",
+        `Pertanyaan: *"${gameData.activeQuiz.q}"*\nKila pilih **${gameData.quizAnsKila}**, sedangkan Ale pilih **${gameData.quizAnsAle}**! Yuk klik Ganti Soal buat ronde berikutnya 😄`
+      );
+    }
+  } else {
+    const who = currentUserRole === 'kila' ? 'Kila' : 'Ale';
+    const partner = currentUserRole === 'kila' ? 'Ale' : 'Kila';
+    sendDiscordNotif("🧠 Jawaban Kuis Masuk!", `**${who}** sudah mengunci jawaban di Kuis Tebak Pikiran! Giliran **${partner}** nebak sekarang 👀`);
+  }
 
   await saveData();
 }
 
-// --- KUCING BERJALAN KE POSISI KLIK ---
+async function nextRandomQuiz() {
+  await loadCloudData();
+  const allQuizzes = [...DEFAULT_QUIZZES, ...(gameData.customQuizzes || [])];
+  
+  let nextQ = allQuizzes[Math.floor(Math.random() * allQuizzes.length)];
+  if (allQuizzes.length > 1) {
+    while (nextQ.q === gameData.activeQuiz.q) {
+      nextQ = allQuizzes[Math.floor(Math.random() * allQuizzes.length)];
+    }
+  }
+
+  gameData.activeQuiz = nextQ;
+  gameData.quizAnsKila = null;
+  gameData.quizAnsAle = null;
+  gameData.quizRewarded = false;
+  await saveData();
+}
+
+async function addCustomQuiz() {
+  const qText = document.getElementById('new-q-text').value.trim();
+  const optA = document.getElementById('new-q-a').value.trim();
+  const optB = document.getElementById('new-q-b').value.trim();
+
+  if (!qText || !optA || !optB) {
+    alert("Isi pertanyaan, Opsi A, dan Opsi B terlebih dahulu ya!");
+    return;
+  }
+
+  await loadCloudData();
+  const newQuizObj = { q: qText, a: optA, b: optB };
+  if (!Array.isArray(gameData.customQuizzes)) gameData.customQuizzes = [];
+  gameData.customQuizzes.push(newQuizObj);
+
+  // Langsung jadikan pertanyaan aktif sekarang
+  gameData.activeQuiz = newQuizObj;
+  gameData.quizAnsKila = null;
+  gameData.quizAnsAle = null;
+  gameData.quizRewarded = false;
+
+  document.getElementById('new-q-text').value = '';
+  document.getElementById('new-q-a').value = '';
+  document.getElementById('new-q-b').value = '';
+
+  const author = currentUserRole === 'kila' ? 'Kila' : 'Ale';
+  sendDiscordNotif("✍️ Pertanyaan Kuis Baru!", `**${author}** baru saja membuat pertanyaan kuis:\n> *"${qText}"*`);
+  await saveData();
+}
+
+// =================================================================
+// 🎯 FITUR BARU 3: TANTANGAN HARIAN SI MOCHI (UPDATE TERUS)
+// =================================================================
+async function completeDailyQuest() {
+  await loadCloudData();
+  if (gameData.questCompleted) return;
+
+  gameData.questCompleted = true;
+  gameData.coins += 20;
+  gameData.xp += 15;
+
+  const finisher = currentUserRole === 'kila' ? 'Kila' : 'Ale';
+  alert("🎉 Misi selesai! Kalian mendapatkan +20 Koin Bintang ⭐!");
+  sendDiscordNotif("🎯 Tantangan Harian Selesai!", `**${finisher}** menandai misi selesai:\n> *"${gameData.activeQuest}"*\nHadiah **+20 Koin Bintang ⭐** berhasil diklaim!`);
+  await saveData();
+}
+
+async function nextRandomQuest() {
+  await loadCloudData();
+  const allQuests = [...DEFAULT_QUESTS, ...(gameData.customQuests || [])];
+
+  let nextMisi = allQuests[Math.floor(Math.random() * allQuests.length)];
+  if (allQuests.length > 1) {
+    while (nextMisi === gameData.activeQuest) {
+      nextMisi = allQuests[Math.floor(Math.random() * allQuests.length)];
+    }
+  }
+
+  gameData.activeQuest = nextMisi;
+  gameData.questCompleted = false;
+  await saveData();
+}
+
+async function addCustomQuest() {
+  const inputEl = document.getElementById('new-quest-input');
+  const questText = inputEl.value.trim();
+  if (!questText) return;
+
+  await loadCloudData();
+  if (!Array.isArray(gameData.customQuests)) gameData.customQuests = [];
+  gameData.customQuests.push(questText);
+
+  gameData.activeQuest = questText;
+  gameData.questCompleted = false;
+  inputEl.value = '';
+
+  const author = currentUserRole === 'kila' ? 'Kila' : 'Ale';
+  sendDiscordNotif("🎯 Tantangan Baru dari Pasangan!", `**${author}** memasang tantangan baru:\n> *"${questText}"*`);
+  await saveData();
+}
+
+// --- KUCING BERJALAN & EKSPRESI ---
 function moveCatToClick(event) {
   const stage = document.getElementById('room-stage');
   const walker = document.getElementById('cat-walker');
   const rect = stage.getBoundingClientRect();
-  
   let clickX = event.clientX - rect.left;
   clickX = Math.max(65, Math.min(rect.width - 65, clickX));
-  
   walker.style.left = clickX + 'px';
   showBubble("Tap tap~ 🐾");
 }
@@ -266,6 +472,7 @@ function triggerCatReaction(particleIcons) {
   }, 1500);
 }
 
+// --- RENDER SEMUA TAMPILAN UI ---
 function renderUI() {
   document.getElementById('coin-count').innerText = gameData.coins;
   document.getElementById('streak-count').innerText = gameData.streak || 0;
@@ -274,7 +481,6 @@ function renderUI() {
   const kilaDone = gameData.checkinKila === todayStr;
   const aleDone = gameData.checkinAle === todayStr;
 
-  // Update Chip Status Kehadiran Kila & Ale
   const statusKilaEl = document.getElementById('status-kila');
   const statusAleEl = document.getElementById('status-ale');
   if (statusKilaEl) {
@@ -286,7 +492,6 @@ function renderUI() {
     statusAleEl.className = aleDone ? 'user-chip checked' : 'user-chip';
   }
 
-  // Update Status Api Streak (Menyala 🔥 vs Redup 🩶)
   const streakPill = document.getElementById('streak-pill');
   if (streakPill) {
     if (kilaDone && aleDone) {
@@ -298,7 +503,6 @@ function renderUI() {
     }
   }
 
-  // Update Tombol Check-In sesuai user yang sedang login
   const checkinBtn = document.getElementById('checkin-btn');
   const iAmDone = (currentUserRole === 'kila' && kilaDone) || (currentUserRole === 'ale' && aleDone);
   if (checkinBtn) {
@@ -337,6 +541,94 @@ function renderUI() {
       btn.disabled = true;
     }
   });
+
+  // Render Kebun Bunga Co-Op
+  document.getElementById('harvest-count').innerText = gameData.harvestCount || 0;
+  const growth = gameData.flowerGrowth || 0;
+  document.getElementById('flower-bar').style.width = growth + '%';
+  
+  const flowerEmoji = document.getElementById('flower-emoji');
+  const flowerLabel = document.getElementById('flower-stage-text');
+  if (growth >= 100) {
+    flowerEmoji.innerText = '🌻';
+    flowerLabel.innerText = `Tahap 4/4: Mekar Sempurna! (${growth}/100 Poin)`;
+  } else if (growth >= 50) {
+    flowerEmoji.innerText = '🌷';
+    flowerLabel.innerText = `Tahap 3/4: Kuncup Bunga (${growth}/100 Poin)`;
+  } else if (growth >= 25) {
+    flowerEmoji.innerText = '🌿';
+    flowerLabel.innerText = `Tahap 2/4: Tunas Daun (${growth}/100 Poin)`;
+  } else {
+    flowerEmoji.innerText = '🌱';
+    flowerLabel.innerText = `Tahap 1/4: Bibit Kecil (${growth}/100 Poin)`;
+  }
+
+  const wateredToday = gameData.lastWaterDate === todayStr;
+  const sunnedToday = gameData.lastSunDate === todayStr;
+  const waterChip = document.getElementById('water-status');
+  const sunChip = document.getElementById('sun-status');
+  waterChip.innerText = wateredToday ? '💧 Air (Kila): Sudah ✅' : '💧 Air (Kila): Belum ⏳';
+  waterChip.className = wateredToday ? 'user-chip checked' : 'user-chip';
+  sunChip.innerText = sunnedToday ? '☀️ Cahaya (Ale): Sudah ✅' : '☀️ Cahaya (Ale): Belum ⏳';
+  sunChip.className = sunnedToday ? 'user-chip checked' : 'user-chip';
+
+  const careBtn = document.getElementById('care-flower-btn');
+  const harvestBtn = document.getElementById('harvest-flower-btn');
+  if (growth >= 100) {
+    careBtn.classList.add('hidden');
+    harvestBtn.classList.remove('hidden');
+  } else {
+    careBtn.classList.remove('hidden');
+    harvestBtn.classList.add('hidden');
+    if (currentUserRole === 'kila') {
+      careBtn.innerText = wateredToday ? '✓ Sudah Disiram Hari Ini' : '💧 Siram Bunga (Tugas Kila)';
+      careBtn.disabled = wateredToday;
+    } else {
+      careBtn.innerText = sunnedToday ? '✓ Sudah Dijemur Hari Ini' : '☀️ Beri Sinar Matahari (Tugas Ale)';
+      careBtn.disabled = sunnedToday;
+    }
+  }
+
+  // Render Kuis Tebak Pikiran
+  if (gameData.activeQuiz) {
+    document.getElementById('quiz-question').innerText = gameData.activeQuiz.q;
+    const btnA = document.getElementById('quiz-opt-a');
+    const btnB = document.getElementById('quiz-opt-b');
+    btnA.innerText = gameData.activeQuiz.a;
+    btnB.innerText = gameData.activeQuiz.b;
+
+    const myAns = currentUserRole === 'kila' ? gameData.quizAnsKila : gameData.quizAnsAle;
+    btnA.className = myAns === 'A' ? 'quiz-opt-btn selected' : 'quiz-opt-btn';
+    btnB.className = myAns === 'B' ? 'quiz-opt-btn selected' : 'quiz-opt-btn';
+
+    const resBox = document.getElementById('quiz-result-box');
+    if (gameData.quizAnsKila && gameData.quizAnsAle) {
+      const textKila = gameData.quizAnsKila === 'A' ? gameData.activeQuiz.a : gameData.activeQuiz.b;
+      const textAle = gameData.quizAnsAle === 'A' ? gameData.activeQuiz.a : gameData.activeQuiz.b;
+      if (gameData.quizAnsKila === gameData.quizAnsAle) {
+        resBox.innerHTML = `🎉 <b>COCOK BANGET!</b> Kalian berdua sama-sama pilih: <b>${textKila}</b> (+25⭐)`;
+      } else {
+        resBox.innerHTML = `😄 <b>Beda Pilihan!</b> Kila pilih <b>${textKila}</b>, Ale pilih <b>${textAle}</b>`;
+      }
+    } else if (gameData.quizAnsKila) {
+      resBox.innerText = "👩 Kila sudah menjawab! Menunggu Ale mengunci jawaban...";
+    } else if (gameData.quizAnsAle) {
+      resBox.innerText = "🧑 Ale sudah menjawab! Menunggu Kila mengunci jawaban...";
+    } else {
+      resBox.innerText = "Belum ada yang menjawab. Pilih jawabanmu diam-diam!";
+    }
+  }
+
+  // Render Tantangan Harian
+  document.getElementById('quest-text').innerText = gameData.activeQuest || DEFAULT_QUESTS[0];
+  const questBtn = document.getElementById('complete-quest-btn');
+  if (gameData.questCompleted) {
+    questBtn.innerText = '✓ Misi Selesai!';
+    questBtn.disabled = true;
+  } else {
+    questBtn.innerText = '✅ Selesaikan Misi (+20⭐)';
+    questBtn.disabled = false;
+  }
 
   renderGallery();
 }
@@ -381,7 +673,6 @@ function petAction(type, event) {
   if (newLevel > oldLevel) {
     sendDiscordNotif("🎉 Mochi Naik Level!", `Si Mochi sekarang naik ke **Level ${newLevel}**! 🐾✨`);
   }
-
   saveData();
 }
 
@@ -403,7 +694,6 @@ function buyDecor(item, price, itemName) {
 function switchPage(pageName, btnEl) {
   document.querySelectorAll('.page-view').forEach(el => el.classList.add('hidden'));
   document.querySelectorAll('.nav-item').forEach(el => el.classList.remove('active'));
-  
   document.getElementById(`page-${pageName}`).classList.remove('hidden');
   btnEl.classList.add('active');
 }
@@ -412,7 +702,6 @@ function switchArcadeGame(gameName, btnEl) {
   document.getElementById('arcade-catch').classList.add('hidden');
   document.getElementById('arcade-memory').classList.add('hidden');
   document.querySelectorAll('.tab-pill').forEach(el => el.classList.remove('active'));
-
   document.getElementById(`arcade-${gameName}`).classList.remove('hidden');
   btnEl.classList.add('active');
 }
@@ -489,7 +778,6 @@ function spawnFallingItem() {
       el.remove();
       return;
     }
-
     posY += 5;
     el.style.top = posY + 'px';
 
@@ -624,7 +912,6 @@ function handlePhotoUpload(event) {
 function renderGallery() {
   const grid = document.getElementById('polaroid-grid');
   grid.innerHTML = '';
-
   if (!Array.isArray(gameData.photos)) return;
 
   gameData.photos.forEach((photo, index) => {

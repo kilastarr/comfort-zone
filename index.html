@@ -67,6 +67,9 @@
         <button class="nav-item active" onclick="switchPage('room', this)">
           <span>🐱</span> Ruang Tamu & Kucing
         </button>
+        <button class="nav-item" onclick="switchPage('garden', this)">
+          <span>🌻</span> Kebun, Kuis & Misi
+        </button>
         <button class="nav-item" onclick="switchPage('arcade', this)">
           <span>🕹️</span> Arcade Mini-Game
         </button>
@@ -254,7 +257,103 @@
         </div>
       </section>
 
-      <!-- HALAMAN 2: ARCADE MINI-GAME -->
+      <!-- HALAMAN 2: KEBUN BUNGA CO-OP, KUIS TEBAK PIKIRAN & TANTANGAN HARIAN -->
+      <section id="page-garden" class="page-view hidden">
+        <div class="page-header">
+          <div>
+            <h1>Kebun Bunga, Kuis & Misi Berdua 🌻🧠</h1>
+            <p class="subtitle">Rawat bunga bersama, tebak pikiran satu sama lain, dan selesaikan tantangan yang selalu berganti!</p>
+          </div>
+          <div class="bouquet-badge">💐 Total Panen: <b id="harvest-count">0</b> Bunga</div>
+        </div>
+
+        <div class="coop-grid">
+          
+          <!-- KOTAK 1: KEBUN BUNGA VIRTUAL CO-OP -->
+          <div class="panel-box garden-box">
+            <h3 class="panel-title">🌻 Kebun Bunga Co-Op</h3>
+            <p class="panel-desc">Kila bertugas menyiram air 💧 & Ale memberi sinar matahari ☀️ setiap hari!</p>
+            
+            <div class="flower-stage">
+              <div class="flower-sky">☁️ ☀️ ☁️</div>
+              <div id="flower-emoji" class="flower-plant">🌱</div>
+              <div class="flower-pot">🪴</div>
+              <p id="flower-stage-text" class="flower-label">Tahap 1/4: Bibit Kecil (0/100 Poin Tumbuh)</p>
+            </div>
+
+            <div class="bar-bg" style="margin-bottom: 12px;">
+              <div id="flower-bar" class="bar-fill green-fill" style="width: 0%;"></div>
+            </div>
+
+            <div class="dual-care-status">
+              <span id="water-status" class="user-chip">💧 Air (Kila): Belum</span>
+              <span id="sun-status" class="user-chip">☀️ Cahaya (Ale): Belum</span>
+            </div>
+
+            <div style="margin-top: 14px;">
+              <button id="care-flower-btn" class="primary-btn" onclick="careFlower()">💧 Siram / ☀️ Jemur Bunga (+25 Poin)</button>
+              <button id="harvest-flower-btn" class="primary-btn harvest-btn hidden" onclick="harvestFlower()">💐 Panen Bunga Mekar (+40⭐)</button>
+            </div>
+          </div>
+
+          <!-- KOTAK 2: KUIS TEBAK PIKIRAN (DINAMIS & BISA TAMBAH SOAL) -->
+          <div class="panel-box quiz-box">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px;">
+              <h3 class="panel-title" style="margin: 0;">🧠 Tebak Pikiran (*This or That*)</h3>
+              <button class="mini-refresh-btn" onclick="nextRandomQuiz()">🔄 Ganti Soal</button>
+            </div>
+            <p class="panel-desc">Pilih jawabanmu diam-diam! Kalau pilihan Kila & Ale cocok, dapat <b>+25 Koin ⭐</b>!</p>
+
+            <div class="quiz-card">
+              <p id="quiz-question" class="quiz-q-text">Memuat pertanyaan...</p>
+              <div class="quiz-options">
+                <button id="quiz-opt-a" class="quiz-opt-btn" onclick="submitQuizAnswer('A')">Pilihan A</button>
+                <button id="quiz-opt-b" class="quiz-opt-btn" onclick="submitQuizAnswer('B')">Pilihan B</button>
+              </div>
+              <div id="quiz-result-box" class="quiz-result">Menunggu jawaban kalian berdua...</div>
+            </div>
+
+            <!-- Form Tambah Pertanyaan Kuis Sendiri -->
+            <div class="custom-adder">
+              <small>✍️ Buat Pertanyaan Kuis Baru untuk Pasanganmu:</small>
+              <input type="text" id="new-q-text" placeholder="Tulis pertanyaan (misal: Malam ini enaknya...)">
+              <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 6px;">
+                <input type="text" id="new-q-a" placeholder="Opsi A (misal: Mabar)">
+                <input type="text" id="new-q-b" placeholder="Opsi B (misal: Nonton)">
+              </div>
+              <button class="secondary-btn" style="width: 100%; margin-top: 8px;" onclick="addCustomQuiz()">➕ Pasang Pertanyaan Ini</button>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- KOTAK 3 (BAWAH FULL): TANTANGAN HARIAN SI MOCHI (UPDATE TERUS) -->
+        <div class="panel-box quest-box" style="margin-top: 24px;">
+          <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 10px;">
+            <div>
+              <h3 class="panel-title" style="margin: 0;">🎯 Tantangan Harian Si Mochi</h3>
+              <p class="panel-desc" style="margin: 0;">Misi otomatis berganti tiap hari, atau bisa di-acak ulang & ditambah tantangan baru!</p>
+            </div>
+            <button class="mini-refresh-btn" onclick="nextRandomQuest()">🔄 Acak Tantangan Baru</button>
+          </div>
+
+          <div class="active-quest-banner">
+            <div>
+              <span class="quest-tag">MISI AKTIF (+20⭐)</span>
+              <h4 id="quest-text" class="quest-title-text">Memuat misi...</h4>
+            </div>
+            <button id="complete-quest-btn" class="checkin-btn" onclick="completeDailyQuest()">✅ Selesaikan Misi</button>
+          </div>
+
+          <!-- Tambah Tantangan Baru Sendiri -->
+          <div style="display: flex; gap: 10px; margin-top: 14px;">
+            <input type="text" id="new-quest-input" class="caption-input" placeholder="Tulis tantangan seru buat pasanganmu (misal: Kirim VN nyanyi reff lagu favorit)...">
+            <button class="secondary-btn" style="white-space: nowrap;" onclick="addCustomQuest()">➕ Pasang Tantangan</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- HALAMAN 3: ARCADE MINI-GAME -->
       <section id="page-arcade" class="page-view hidden">
         <div class="page-header">
           <div>
@@ -289,7 +388,7 @@
         </div>
       </section>
 
-      <!-- HALAMAN 3: ALBUM FOTO KENANGAN -->
+      <!-- HALAMAN 4: ALBUM FOTO KENANGAN -->
       <section id="page-gallery" class="page-view hidden">
         <div class="page-header">
           <div>
