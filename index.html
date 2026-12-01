@@ -120,12 +120,12 @@
                 <div class="cozy-rug"></div>
               </div>
 
-              <!-- Dekorasi yang Terbeli -->
+              <!-- Dekorasi yang Terbeli (Rapi & Proporsional) -->
               <div class="decor-layer">
-                <span id="decor-plant" class="decor-item hidden" style="left: 24px; bottom: 52px;">🌿</span>
-                <span id="decor-lamp" class="decor-item hidden" style="right: 26px; bottom: 54px;">🛋️</span>
-                <span id="decor-star" class="decor-item hidden" style="left: 34px; top: 20px;">🎐</span>
-                <span id="decor-bed" class="decor-item hidden" style="right: 95px; bottom: 42px;">🛏️</span>
+                <span id="decor-plant" class="decor-item item-plant hidden">🪴</span>
+                <span id="decor-lamp" class="decor-item item-sofa hidden">🛋️</span>
+                <span id="decor-star" class="decor-item item-chime hidden">🎐</span>
+                <span id="decor-bed" class="decor-item item-bed hidden">🛏️</span>
               </div>
 
               <!-- KARAKTER KUCING SVG HIDUP -->
@@ -133,42 +133,30 @@
                 <div id="particle-area" class="particle-area"></div>
                 <div id="pet-bubble" class="pet-bubble hidden">Meow~ 💙</div>
                 
-                <!-- Ilustrasi Kucing Animasi -->
                 <svg id="mochi-svg" class="mochi-svg" viewBox="0 0 140 130" width="125" height="115">
-                  <!-- Ekor Bergoyang -->
                   <path class="cat-tail" d="M 98 92 Q 128 72 122 48 Q 118 38 110 46 Q 114 66 92 84" fill="#fde68a" stroke="#f59e0b" stroke-width="3" stroke-linecap="round"/>
-                  <!-- Badan Kucing -->
                   <ellipse cx="70" cy="88" rx="34" ry="28" fill="#ffffff" stroke="#cbd5e1" stroke-width="2.5"/>
-                  <!-- Kaki Depan -->
                   <ellipse cx="56" cy="112" rx="9" ry="7" fill="#ffffff" stroke="#cbd5e1" stroke-width="2"/>
                   <ellipse cx="84" cy="112" rx="9" ry="7" fill="#ffffff" stroke="#cbd5e1" stroke-width="2"/>
-                  <!-- Kepala Kucing -->
                   <g class="cat-head">
-                    <!-- Telinga Kiri & Kanan -->
                     <polygon points="38,44 32,14 60,30" fill="#ffffff" stroke="#cbd5e1" stroke-width="2.5" stroke-linejoin="round"/>
                     <polygon points="41,39 37,21 54,31" fill="#fbcfe8"/>
                     <polygon points="102,44 108,14 80,30" fill="#fde68a" stroke="#f59e0b" stroke-width="2.5" stroke-linejoin="round"/>
                     <polygon points="99,39 103,21 86,31" fill="#fbcfe8"/>
-                    <!-- Wajah -->
                     <ellipse cx="70" cy="54" rx="38" ry="30" fill="#ffffff" stroke="#cbd5e1" stroke-width="2.5"/>
-                    <!-- Bercak Lucu di Dahi -->
                     <path d="M 78 25 Q 98 28 104 45 Q 88 45 78 25" fill="#fde68a"/>
-                    <!-- Mata (Berkedip Otomatis) -->
                     <g id="cat-eyes-normal" class="cat-eyes">
                       <circle cx="54" cy="52" r="5.5" fill="#1e293b"/>
                       <circle cx="52" cy="50" r="2" fill="#ffffff"/>
                       <circle cx="86" cy="52" r="5.5" fill="#1e293b"/>
                       <circle cx="84" cy="50" r="2" fill="#ffffff"/>
                     </g>
-                    <!-- Mata Senang (^ ^) saat Dielus -->
                     <g id="cat-eyes-happy" class="hidden">
                       <path d="M 47 54 Q 54 44 61 54" fill="none" stroke="#1e293b" stroke-width="3" stroke-linecap="round"/>
                       <path d="M 79 54 Q 86 44 93 54" fill="none" stroke="#1e293b" stroke-width="3" stroke-linecap="round"/>
                     </g>
-                    <!-- Pipi Merona -->
                     <ellipse cx="44" cy="60" rx="6" ry="3.5" fill="#fda4af" opacity="0.75"/>
                     <ellipse cx="96" cy="60" rx="6" ry="3.5" fill="#fda4af" opacity="0.75"/>
-                    <!-- Hidung & Mulut (:3) -->
                     <polygon points="67,58 73,58 70,62" fill="#fb7185"/>
                     <path d="M 62 64 Q 66 69 70 63 Q 74 69 78 64" fill="none" stroke="#334155" stroke-width="2.2" stroke-linecap="round"/>
                   </g>
@@ -249,7 +237,7 @@
         </div>
       </section>
 
-      <!-- HALAMAN 2: ARCADE MINI-GAME (2 GAME SERU) -->
+      <!-- HALAMAN 2: ARCADE MINI-GAME -->
       <section id="page-arcade" class="page-view hidden">
         <div class="page-header">
           <div>
@@ -262,7 +250,7 @@
           </div>
         </div>
 
-        <!-- GAME 1: TANGKAP IKAN & BINTANG (INTERAKTIF REAL-TIME) -->
+        <!-- GAME 1: TANGKAP IKAN & BINTANG -->
         <div id="arcade-catch" class="panel-box arcade-box">
           <div class="catch-hud">
             <span>Skor: <b id="catch-score">0</b></span>

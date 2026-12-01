@@ -6,7 +6,6 @@
 }
 
 body {
-  /* Latar belakang cerah biru langit lembut & hijau mint */
   background: linear-gradient(135deg, #e0f2fe 0%, #f0fdf4 50%, #dcfce7 100%);
   color: #1e293b;
   min-height: 100vh;
@@ -205,15 +204,14 @@ h2, h1 { color: #0284c7; }
 .panel-title { color: #0284c7; font-size: 18px; margin-bottom: 6px; }
 .panel-desc { font-size: 13px; color: #64748b; margin-bottom: 18px; }
 
-/* RUANG TAMU INTERAKTIF 2.5D */
+/* RUANG TAMU INTERAKTIF 2.5D (TINGGI & LEGA) */
 .room-layout-grid { display: grid; grid-template-columns: 1.3fr 1fr; gap: 24px; }
 
 .room-stage {
   position: relative;
-  height: 290px;
+  height: 340px;
   border-radius: 20px;
   border: 2.5px solid #7dd3fc;
-  /* Dinding krem hangat & biru langit pastel */
   background: linear-gradient(180deg, #e0f2fe 0%, #fef9c3 100%);
   overflow: hidden;
   margin-bottom: 18px;
@@ -309,7 +307,38 @@ h2, h1 { color: #0284c7; }
   border-radius: 50%;
 }
 
-.decor-item { position: absolute; font-size: 42px; filter: drop-shadow(0 6px 6px rgba(0,0,0,0.12)); z-index: 2; }
+/* DEKORASI PROPORSIONAL & TIDAK BERTABRAKAN */
+.decor-item {
+  position: absolute;
+  filter: drop-shadow(0 6px 8px rgba(0, 0, 0, 0.14));
+  z-index: 2;
+  transition: transform 0.2s;
+  user-select: none;
+}
+
+.item-plant {
+  font-size: 62px;
+  left: 20px;
+  bottom: 48px;
+}
+
+.item-sofa {
+  font-size: 84px;
+  right: 20px;
+  bottom: 44px;
+}
+
+.item-chime {
+  font-size: 46px;
+  top: 20px;
+  right: 132px;
+}
+
+.item-bed {
+  font-size: 64px;
+  right: 118px;
+  bottom: 18px;
+}
 
 /* KARAKTER KUCING SVG HIDUP */
 .cat-walker {
@@ -327,7 +356,6 @@ h2, h1 { color: #0284c7; }
   filter: drop-shadow(0 6px 6px rgba(0,0,0,0.15));
 }
 
-/* Animasi Bernapas & Kepala Miring Lucu */
 .cat-head {
   transform-origin: 70px 65px;
   animation: headTilt 3.5s ease-in-out infinite;
@@ -338,7 +366,6 @@ h2, h1 { color: #0284c7; }
   50% { transform: rotate(4deg) translateY(2px); }
 }
 
-/* Animasi Ekor Bergoyang */
 .cat-tail {
   transform-origin: 96px 88px;
   animation: tailWag 2s ease-in-out infinite;
@@ -349,7 +376,6 @@ h2, h1 { color: #0284c7; }
   50% { transform: rotate(14deg); }
 }
 
-/* Animasi Kedip Mata Otomatis */
 .cat-eyes {
   transform-origin: 70px 52px;
   animation: eyeBlink 4s infinite;
@@ -360,7 +386,6 @@ h2, h1 { color: #0284c7; }
   97% { transform: scaleY(0.1); }
 }
 
-/* Animasi Lompat Senang */
 .cat-jump {
   animation: mochiJump 0.55s ease-out;
 }
@@ -471,7 +496,6 @@ h2, h1 { color: #0284c7; }
 
 .arcade-box { max-width: 680px; margin: 0 auto; text-align: center; }
 
-/* GAME TANGKAP IKAN */
 .catch-hud {
   display: flex;
   justify-content: space-between;
@@ -512,7 +536,6 @@ h2, h1 { color: #0284c7; }
   pointer-events: none;
 }
 
-/* MEMORY CARD */
 .memory-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-top: 16px; }
 .mem-card {
   aspect-ratio: 1;
