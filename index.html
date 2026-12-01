@@ -3,16 +3,16 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Your Safe Space 🤍</title>
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>💙</text></svg>">
+  <title>Cozy Space 💙</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🐾</text></svg>">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-  <!-- LAYER 1: HALAMAN LOGIN SIMPEL -->
+  <!-- HALAMAN LOGIN SIMPEL -->
   <div id="login-layer" class="card">
-    <div class="lock-icon">💙</div>
-    <h2>Ruang Tenang</h2>
+    <div class="lock-icon">🏡</div>
+    <h2>Cozy Virtual Space</h2>
     <p class="subtitle">Masukkan nama panggilanmu & tanggal spesial kita...</p>
 
     <div class="input-group">
@@ -25,35 +25,106 @@
       <input type="date" id="anniversary-date">
     </div>
 
-    <button class="primary-btn" onclick="checkLogin()">Masuk ke Ruang Tenang 🔑</button>
+    <button class="primary-btn" onclick="checkLogin()">Masuk ke Ruang Kita 🔑</button>
     <p id="login-error" class="error-msg hidden">Datanya belum cocok nih, coba cek lagi yaa 🥺</p>
   </div>
 
-  <!-- LAYER 2: HALAMAN UTAMA (SAFE SPACE) -->
+  <!-- HALAMAN UTAMA (VIRTUAL ROOM & GAME) -->
   <div id="app-layer" class="card hidden">
-    <header>
-      <div class="streak-badge">
-        <span>✨</span> <span id="streak-count">0</span> Hari Streak
+    <!-- Top Status Bar -->
+    <div class="top-bar">
+      <div class="badge">⭐ <span id="coin-count">50</span> Koin</div>
+      <div class="badge">Lv.<span id="pet-level">1</span> <span id="pet-title">Kitten</span></div>
+    </div>
+
+    <!-- JENDELA RUANG VIRTUAL (REAL-TIME SIANG/MALAM & DEKORASI) -->
+    <div id="room-stage" class="room-stage day-mode">
+      <div class="window-box" id="room-window">
+        <div id="sky-celestial" class="sun"></div>
       </div>
-      <h1>Hai Sayang 🌊</h1>
-      <p class="subtitle">Istirahat sejenak di sini. Gimana perasaanmu hari ini?</p>
-    </header>
 
-    <!-- Counter Durasi Hubungan -->
-    <div class="timer-card">
-      <p class="timer-title">Kita Sudah Bersama Selama:</p>
-      <div id="relationship-timer" class="timer-display">-- Hari -- Jam -- Mnt -- Detik</div>
+      <!-- Area Dekorasi yang Terbeli -->
+      <div class="decor-layer">
+        <span id="decor-plant" class="decor-item hidden" style="left: 16px; bottom: 18px;">🪴</span>
+        <span id="decor-lamp" class="decor-item hidden" style="right: 18px; bottom: 20px;">🛋️</span>
+        <span id="decor-star" class="decor-item hidden" style="left: 24px; top: 16px;">🎐</span>
+      </div>
+
+      <!-- Karakter Virtual Pet -->
+      <div class="pet-container" onclick="petAction('pet')">
+        <div id="pet-bubble" class="pet-bubble hidden">Meow! 💙</div>
+        <div id="pet-avatar" class="pet-avatar">🐱</div>
+        <p class="pet-hint">Klik aku buat dielus!</p>
+      </div>
     </div>
 
-    <!-- Tombol Check-In Harian -->
-    <div class="checkin-section">
-      <button id="checkin-btn" class="primary-btn" onclick="doCheckIn()">💙 Check-In Hari Ini</button>
-      <p id="checkin-status" class="status-text"></p>
+    <!-- Bar Kebahagiaan & Lapar Pet -->
+    <div class="stats-grid">
+      <div class="stat-box">
+        <span>❤️ Bahagia: <b id="happy-val">80</b>%</span>
+        <div class="bar-bg"><div id="happy-bar" class="bar-fill" style="width: 80%;"></div></div>
+      </div>
+      <div class="stat-box">
+        <span>🐟 Kenyang: <b id="hunger-val">70</b>%</span>
+        <div class="bar-bg"><div id="hunger-bar" class="bar-fill" style="width: 70%;"></div></div>
+      </div>
     </div>
 
-   <!-- PEMUTAR PLAYLIST SPOTIFY -->
+    <!-- Tombol Interaksi Pet -->
+    <div class="action-row">
+      <button class="action-btn" onclick="petAction('feed')">🐟 Kasih Makan (10⭐)</button>
+      <button class="action-btn" onclick="petAction('play')">🧶 Ajak Main</button>
+    </div>
+
+    <!-- NAVIGASI TAB FITUR -->
+    <div class="nav-tabs">
+      <button class="tab-btn active" onclick="switchTab('game', this)">🎮 Mini Game</button>
+      <button class="tab-btn" onclick="switchTab('shop', this)">🛍️ Dekorasi</button>
+      <button class="tab-btn" onclick="switchTab('gallery', this)">📸 Galeri Foto</button>
+    </div>
+
+    <!-- TAB 1: MINI GAME (MEMORY CARD PENGHASIL KOIN) -->
+    <div id="tab-game" class="tab-content">
+      <p class="section-desc">Cocokkan semua kartu untuk dapat <b>+30 Koin Bintang ⭐</b>!</p>
+      <div id="memory-grid" class="memory-grid"></div>
+      <button class="secondary-btn" style="margin-top: 10px;" onclick="initMemoryGame()">🔄 Acak Ulang Kartu</button>
+    </div>
+
+    <!-- TAB 2: TOKO DEKORASI KAMAR -->
+    <div id="tab-shop" class="tab-content hidden">
+      <p class="section-desc">Percantik kamar virtual kita pakai koin dari mini-game:</p>
+      <div class="shop-list">
+        <div class="shop-item">
+          <span>🪴 Tanaman Hias</span>
+          <button id="btn-plant" class="buy-btn" onclick="buyDecor('plant', 30, 'Tanaman Hias 🪴')">30 ⭐</button>
+        </div>
+        <div class="shop-item">
+          <span>🛋️ Sofa Empuk</span>
+          <button id="btn-lamp" class="buy-btn" onclick="buyDecor('lamp', 50, 'Sofa Empuk 🛋️')">50 ⭐</button>
+        </div>
+        <div class="shop-item">
+          <span>🎐 Lonceng Angin</span>
+          <button id="btn-star" class="buy-btn" onclick="buyDecor('star', 40, 'Lonceng Angin 🎐')">40 ⭐</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB 3: GALERI ALBUM FOTO KENANGAN -->
+    <div id="tab-gallery" class="tab-content hidden">
+      <p class="section-desc">Simpan foto kenangan atau screenshot lucu kita di sini:</p>
+      
+      <div class="upload-box">
+        <input type="file" id="photo-input" accept="image/*" hidden onchange="handlePhotoUpload(event)">
+        <input type="text" id="photo-caption" placeholder="Tulis keterangan foto singkat..." class="caption-input">
+        <button class="primary-btn" onclick="document.getElementById('photo-input').click()">➕ Pilih & Tambah Foto</button>
+      </div>
+
+      <div id="polaroid-grid" class="polaroid-grid"></div>
+    </div>
+
+    <!-- SPOTIFY PLAYLIST EMBED -->
     <div class="spotify-section">
-      <p class="spotify-title">🎧 Playlist Tenang Buat Kamu</p>
+      <p class="spotify-title">🎧 Playlist Tenang Buat Kita</p>
       <iframe 
         style="border-radius:14px" 
         src="https://open.spotify.com/embed/playlist/4aP38BQGbgoEF6zSMsb9y7?utm_source=generator&theme=0" 
@@ -65,53 +136,8 @@
         loading="lazy">
       </iframe>
     </div>
-   
 
-    <!-- FITUR BARU: BREATHING SPACE (TARIK NAPAS BARENG) -->
-    <div class="breath-section">
-      <h3>Ruang Napas Sejenak 🫁</h3>
-      <p class="breath-sub">Kalau pikiran lagi penuh, ikuti lingkaran ini pelan-pelan ya.</p>
-      <div class="breath-box">
-        <div id="breath-circle" class="breath-circle"></div>
-        <p id="breath-text" class="breath-text">Klik tombol di bawah untuk mulai</p>
-      </div>
-      <button id="breath-btn" class="secondary-btn" onclick="toggleBreathing()">Mulai Tarik Napas 🌬️</button>
-    </div>
-
-    <!-- Pilihan Mood -->
-    <div class="mood-section">
-      <h3>Lagi Ngerasa Gimana? 💭</h3>
-      <div class="mood-grid">
-        <button onclick="selectMood('capek')">😴 Capek / Lowbatt</button>
-        <button onclick="selectMood('overthinking')">🌧️ Overthinking</button>
-        <button onclick="selectMood('kangen')">🧸 Kangen Kamu</button>
-        <button onclick="selectMood('tenang')">🌙 Butuh Keheningan</button>
-      </div>
-
-      <!-- Respon Pesan Mood -->
-      <div id="response-card" class="response-card hidden">
-        <p id="response-text"></p>
-        <button onclick="closeCard()" class="close-btn">Simpan ke Hati 💙</button>
-      </div>
-    </div>
-
-    <!-- Quality Time & Presence Card -->
-    <div class="qt-section">
-      <h3>Quality Time & Presence Card 🤍</h3>
-      <p class="qt-sub">Pilih salah satu kalau kamu lagi pengen ditemenin atau butuh waktu bareng...</p>
-      
-      <div class="qt-grid">
-        <button onclick="requestQT('Nonton Film Bareng Online 🎬')">🎬 Nonton Bareng</button>
-        <button onclick="requestQT('Deep Talk Santai Sebelum Tidur 💬')">💬 Deep Talk</button>
-        <button onclick="requestQT('Quiet Call / Temenin Tanpa Ngobrol 🎧')">🎧 Quiet Call</button>
-        <button onclick="requestQT('Main Game Santai Bareng 🎮')">🎮 Game Bareng</button>
-      </div>
-
-      <p id="qt-status" class="status-text hidden"></p>
-    </div>
-
-    <!-- Tombol Logout -->
-    <button class="logout-btn" onclick="logout()">Keluar 🚪</button>
+    <button class="logout-btn" onclick="logout()">Keluar Ruang 🚪</button>
   </div>
 
   <script src="script.js"></script>
