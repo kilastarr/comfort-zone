@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Your Safe Space 🤍</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>💙</text></svg>">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- LAYER 1: HALAMAN LOGIN SIMPEL -->
+  <div id="login-layer" class="card">
+    <div class="lock-icon">💙</div>
+    <h2>Ruang Tenang</h2>
+    <p class="subtitle">Masukkan nama panggilanmu & tanggal spesial kita...</p>
+
+    <div class="input-group">
+      <label>Nama Kamu:</label>
+      <input type="text" id="partner-name" placeholder="Ketik nama panggilanmu...">
+    </div>
+
+    <div class="input-group">
+      <label>Tanggal Jadian Kita:</label>
+      <input type="date" id="anniversary-date">
+    </div>
+
+    <button class="primary-btn" onclick="checkLogin()">Masuk ke Ruang Tenang 🔑</button>
+    <p id="login-error" class="error-msg hidden">Datanya belum cocok nih, coba cek lagi yaa 🥺</p>
+  </div>
+
+  <!-- LAYER 2: HALAMAN UTAMA (SAFE SPACE) -->
+  <div id="app-layer" class="card hidden">
+    <header>
+      <div class="streak-badge">
+        <span>✨</span> <span id="streak-count">0</span> Hari Streak
+      </div>
+      <h1>Hai Sayang 🌊</h1>
+      <p class="subtitle">Istirahat sejenak di sini. Gimana perasaanmu hari ini?</p>
+    </header>
+
+    <!-- Counter Durasi Hubungan -->
+    <div class="timer-card">
+      <p class="timer-title">Kita Sudah Bersama Selama:</p>
+      <div id="relationship-timer" class="timer-display">-- Hari -- Jam -- Mnt -- Detik</div>
+    </div>
+
+    <!-- Tombol Check-In Harian -->
+    <div class="checkin-section">
+      <button id="checkin-btn" class="primary-btn" onclick="doCheckIn()">💙 Check-In Hari Ini</button>
+      <p id="checkin-status" class="status-text"></p>
+    </div>
+
+   <!-- PEMUTAR PLAYLIST SPOTIFY -->
+    <div class="spotify-section">
+      <p class="spotify-title">🎧 Playlist Tenang Buat Kamu</p>
+      <iframe 
+        style="border-radius:14px" 
+        src="https://open.spotify.com/embed/playlist/4aP38BQGbgoEF6zSMsb9y7?utm_source=generator&theme=0" 
+        width="100%" 
+        height="152" 
+        frameBorder="0" 
+        allowfullscreen="" 
+        allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" 
+        loading="lazy">
+      </iframe>
+    </div>
+   
+
+    <!-- FITUR BARU: BREATHING SPACE (TARIK NAPAS BARENG) -->
+    <div class="breath-section">
+      <h3>Ruang Napas Sejenak 🫁</h3>
+      <p class="breath-sub">Kalau pikiran lagi penuh, ikuti lingkaran ini pelan-pelan ya.</p>
+      <div class="breath-box">
+        <div id="breath-circle" class="breath-circle"></div>
+        <p id="breath-text" class="breath-text">Klik tombol di bawah untuk mulai</p>
+      </div>
+      <button id="breath-btn" class="secondary-btn" onclick="toggleBreathing()">Mulai Tarik Napas 🌬️</button>
+    </div>
+
+    <!-- Pilihan Mood -->
+    <div class="mood-section">
+      <h3>Lagi Ngerasa Gimana? 💭</h3>
+      <div class="mood-grid">
+        <button onclick="selectMood('capek')">😴 Capek / Lowbatt</button>
+        <button onclick="selectMood('overthinking')">🌧️ Overthinking</button>
+        <button onclick="selectMood('kangen')">🧸 Kangen Kamu</button>
+        <button onclick="selectMood('tenang')">🌙 Butuh Keheningan</button>
+      </div>
+
+      <!-- Respon Pesan Mood -->
+      <div id="response-card" class="response-card hidden">
+        <p id="response-text"></p>
+        <button onclick="closeCard()" class="close-btn">Simpan ke Hati 💙</button>
+      </div>
+    </div>
+
+    <!-- Quality Time & Presence Card -->
+    <div class="qt-section">
+      <h3>Quality Time & Presence Card 🤍</h3>
+      <p class="qt-sub">Pilih salah satu kalau kamu lagi pengen ditemenin atau butuh waktu bareng...</p>
+      
+      <div class="qt-grid">
+        <button onclick="requestQT('Nonton Film Bareng Online 🎬')">🎬 Nonton Bareng</button>
+        <button onclick="requestQT('Deep Talk Santai Sebelum Tidur 💬')">💬 Deep Talk</button>
+        <button onclick="requestQT('Quiet Call / Temenin Tanpa Ngobrol 🎧')">🎧 Quiet Call</button>
+        <button onclick="requestQT('Main Game Santai Bareng 🎮')">🎮 Game Bareng</button>
+      </div>
+
+      <p id="qt-status" class="status-text hidden"></p>
+    </div>
+
+    <!-- Tombol Logout -->
+    <button class="logout-btn" onclick="logout()">Keluar 🚪</button>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

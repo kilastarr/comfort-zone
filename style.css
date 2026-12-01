@@ -1,0 +1,324 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: 'Segoe UI', Roboto, sans-serif;
+}
+
+body {
+  background: linear-gradient(135deg, #0f172a, #1e293b);
+  color: #e2e8f0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  padding: 20px;
+}
+
+.card {
+  background: #1e293b;
+  width: 100%;
+  max-width: 400px;
+  border-radius: 24px;
+  padding: 24px;
+  box-shadow: 0 12px 32px rgba(15, 23, 42, 0.6);
+  border: 1px solid #334155;
+  text-align: center;
+  position: relative;
+}
+
+.lock-icon {
+  font-size: 36px;
+  margin-bottom: 10px;
+}
+
+h2, h1 {
+  color: #bae6fd;
+  font-size: 20px;
+  margin-bottom: 6px;
+}
+
+h3 {
+  font-size: 15px;
+  color: #bae6fd;
+  margin-bottom: 4px;
+}
+
+.subtitle {
+  font-size: 13px;
+  color: #94a3b8;
+  margin-bottom: 20px;
+}
+
+.input-group {
+  text-align: left;
+  margin-bottom: 14px;
+}
+
+.input-group label {
+  font-size: 12px;
+  color: #7dd3fc;
+  display: block;
+  margin-bottom: 6px;
+}
+
+.input-group input {
+  width: 100%;
+  padding: 12px;
+  border-radius: 12px;
+  border: 1px solid #475569;
+  background: #0f172a;
+  color: #f8fafc;
+  font-size: 14px;
+  outline: none;
+  transition: border-color 0.2s;
+}
+
+.input-group input:focus {
+  border-color: #38bdf8;
+}
+
+.primary-btn {
+  width: 100%;
+  padding: 12px;
+  background: linear-gradient(135deg, #7dd3fc, #93c5fd);
+  color: #0f172a;
+  font-weight: bold;
+  border: none;
+  border-radius: 14px;
+  cursor: pointer;
+  font-size: 14px;
+  margin-top: 10px;
+  transition: transform 0.15s, opacity 0.2s;
+}
+
+.primary-btn:hover {
+  opacity: 0.92;
+  transform: translateY(-1px);
+}
+
+.secondary-btn {
+  background: #0f172a;
+  color: #7dd3fc;
+  border: 1px solid #38bdf8;
+  padding: 8px 16px;
+  border-radius: 12px;
+  font-size: 12px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.secondary-btn:hover {
+  background: #38bdf8;
+  color: #0f172a;
+  font-weight: bold;
+}
+
+.error-msg {
+  color: #fda4af;
+  font-size: 12px;
+  margin-top: 12px;
+}
+
+.streak-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: #0f172a;
+  border: 1px solid #334155;
+  padding: 6px 14px;
+  border-radius: 20px;
+  font-weight: bold;
+  font-size: 13px;
+  color: #7dd3fc;
+  margin-bottom: 14px;
+}
+
+.timer-card {
+  background: #0f172a;
+  border: 1px solid #334155;
+  padding: 12px;
+  border-radius: 14px;
+  margin-bottom: 18px;
+}
+
+.timer-title {
+  font-size: 11px;
+  color: #94a3b8;
+  margin-bottom: 4px;
+}
+
+.timer-display {
+  font-size: 13px;
+  font-weight: bold;
+  color: #bae6fd;
+}
+
+.status-text {
+  font-size: 12px;
+  color: #6ee7b7;
+  margin-top: 8px;
+}
+
+/* Spotify Section */
+.spotify-section {
+  margin-top: 20px;
+  padding-top: 18px;
+  border-top: 1px solid #334155;
+  text-align: left;
+}
+
+.spotify-title {
+  font-size: 13px;
+  color: #bae6fd;
+  margin-bottom: 10px;
+  font-weight: 600;
+}
+
+/* Breathing Exercise Section */
+.breath-section {
+  margin-top: 22px;
+  padding-top: 18px;
+  border-top: 1px solid #334155;
+}
+
+.breath-sub {
+  font-size: 11px;
+  color: #94a3b8;
+  margin-bottom: 14px;
+}
+
+.breath-box {
+  background: #0f172a;
+  border: 1px solid #334155;
+  border-radius: 16px;
+  padding: 20px 10px;
+  margin-bottom: 12px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.breath-circle {
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  background: radial-gradient(circle, #7dd3fc, #0284c7);
+  box-shadow: 0 0 15px rgba(125, 211, 252, 0.4);
+  margin-bottom: 14px;
+  transition: transform 4s ease-in-out;
+}
+
+.breath-circle.inhale {
+  transform: scale(1.6);
+}
+
+.breath-text {
+  font-size: 12px;
+  color: #bae6fd;
+  font-weight: 500;
+}
+
+/* Mood Section */
+.mood-section {
+  margin-top: 22px;
+  padding-top: 18px;
+  border-top: 1px solid #334155;
+}
+
+.mood-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-top: 12px;
+}
+
+.mood-grid button {
+  background: #0f172a;
+  border: 1px solid #334155;
+  color: #e2e8f0;
+  padding: 12px 8px;
+  border-radius: 12px;
+  font-size: 12px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.mood-grid button:hover {
+  background: #334155;
+  border-color: #7dd3fc;
+}
+
+.response-card {
+  margin-top: 14px;
+  padding: 14px;
+  background: #0f172a;
+  border-radius: 14px;
+  border-left: 4px solid #7dd3fc;
+  text-align: left;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.close-btn {
+  margin-top: 10px;
+  background: transparent;
+  border: none;
+  color: #7dd3fc;
+  font-weight: bold;
+  cursor: pointer;
+  font-size: 11px;
+  display: block;
+  width: 100%;
+  text-align: right;
+}
+
+/* Quality Time Section */
+.qt-section {
+  margin-top: 22px;
+  padding-top: 18px;
+  border-top: 1px solid #334155;
+}
+
+.qt-sub {
+  font-size: 11px;
+  color: #94a3b8;
+  margin-bottom: 14px;
+  line-height: 1.4;
+}
+
+.qt-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.qt-grid button {
+  background: #0f172a;
+  border: 1px solid #334155;
+  color: #e2e8f0;
+  padding: 12px 8px;
+  border-radius: 12px;
+  font-size: 12px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.qt-grid button:hover {
+  background: #334155;
+  border-color: #7dd3fc;
+}
+
+.logout-btn {
+  margin-top: 24px;
+  background: transparent;
+  border: none;
+  color: #64748b;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.hidden {
+  display: none !important;
+}
