@@ -1,17 +1,20 @@
 // =================================================================
-// ⚙️ PENGATURAN LOGIN & DISCORD WEBHOOK (UBAH DI SINI)
+// ⚙️ PENGATURAN LOGIN, FIREBASE & DISCORD WEBHOOK (SUDAH LENGKAP)
 // =================================================================
 const AUTH_CONFIG = {
-  partnerNames: ["ale", "jalal", "sayang", "kila"], // Gunakan huruf kecil semua
+  partnerNames: ["ale", "jalal", "sayang"], // Gunakan huruf kecil semua
   anniversaryDate: "2026-06-06" // Format YYYY-MM-DD (Tanggal mulai jadian)
 };
 
-// Tempel URL Webhook Discord kamu di dalam tanda kutip di bawah ini:
-const DISCORD_WEBHOOK_URL = "TEMPEL_URL_WEBHOOK_DISCORD_KAMU_DI_SINI";
+// Link Firebase Realtime Database kamu (Sudah terpasang!)
+const FIREBASE_DB_URL = "https://cozy-space-85bc8-default-rtdb.asia-southeast1.firebasedatabase.app/shared_room.json";
+
+// Link Discord Webhook kamu (Sudah terpasang!)
+const DISCORD_WEBHOOK_URL = "https://discord.com/api/webhooks/1577309112998305882/6D1F1PLJL1JHJI40fvE-Bz0OQuFCIOsK28S35e0sGss1ELxN4APwZ0bzuNkTwNLSPnh6";
 
 // =================================================================
 
-let gameData = JSON.parse(localStorage.getItem('cozy_space_data')) || {
+let gameData = {
   coins: 50,
   xp: 0,
   happy: 80,
@@ -23,14 +26,56 @@ let gameData = JSON.parse(localStorage.getItem('cozy_space_data')) || {
 };
 
 let timerInterval = null;
+let syncInterval = null;
+let isSaving = false;
 
-function saveData() {
-  localStorage.setItem('cozy_space_data', JSON.stringify(gameData));
-  renderUI();
+// --- SINKRONISASI REAL-TIME KE FIREBASE CLOUD ---
+async function loadCloudData() {
+  if (isSaving) return;
+  try {
+    const res = await fetch(FIREBASE_DB_URL);
+    const cloudData = await res.json();
+    
+    if (cloudData) {
+      gameData = {
+        coins: cloudData.coins ?? 50,
+        xp: cloudData.xp ?? 0,
+        happy: cloudData.happy ?? 80,
+        hunger: cloudData.hunger ?? 70,
+        streak: cloudData.streak ?? 0,
+        lastCheckIn: cloudData.lastCheckIn ?? null,
+        decor: cloudData.decor || { plant: false, lamp: false, star: false, bed: false },
+        photos: Array.isArray(cloudData.photos) ? cloudData.photos : []
+      };
+      renderUI();
+    } else {
+      await saveData();
+    }
+  } catch (err) {
+    console.log("Gagal memuat data cloud:", err);
+  }
 }
 
+async function saveData() {
+  isSaving = true;
+  renderUI();
+  
+  try {
+    await fetch(FIREBASE_DB_URL, {
+      method: "PUT",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(gameData)
+    });
+  } catch (err) {
+    console.log("Gagal menyimpan ke cloud:", err);
+  } finally {
+    isSaving = false;
+  }
+}
+
+// --- KIRIM NOTIFIKASI LIVE KE DISCORD ---
 function sendDiscordNotif(judul, deskripsi) {
-  if (!DISCORD_WEBHOOK_URL || DISCORD_WEBHOOK_URL.includes("TEMPEL_URL")) return;
+  if (!DISCORD_WEBHOOK_URL) return;
 
   fetch(DISCORD_WEBHOOK_URL, {
     method: "POST",
@@ -60,17 +105,22 @@ function checkLogin() {
   }
 }
 
-function showAppScreen() {
+async function showAppScreen() {
   document.getElementById('login-layer').classList.add('hidden');
   document.getElementById('app-layer').classList.remove('hidden');
+  
   startRelationshipTimer();
-  renderUI();
   initMemoryGame();
+  
+  await loadCloudData();
+  if (syncInterval) clearInterval(syncInterval);
+  syncInterval = setInterval(loadCloudData, 3000);
 }
 
 function logout() {
   localStorage.removeItem('is_logged_in');
   if (timerInterval) clearInterval(timerInterval);
+  if (syncInterval) clearInterval(syncInterval);
   document.getElementById('app-layer').classList.add('hidden');
   document.getElementById('login-layer').classList.remove('hidden');
 }
@@ -173,7 +223,6 @@ function renderUI() {
   document.getElementById('coin-count').innerText = gameData.coins;
   document.getElementById('streak-count').innerText = gameData.streak || 0;
 
-  // Cek tombol check-in harian
   const checkinBtn = document.getElementById('checkin-btn');
   const todayStr = new Date().toDateString();
   if (gameData.lastCheckIn === todayStr) {
@@ -469,7 +518,7 @@ function handlePhotoUpload(event) {
     const img = new Image();
     img.onload = function() {
       const canvas = document.createElement('canvas');
-      const maxWidth = 400;
+      const maxWidth = 350;
       const scale = maxWidth / img.width;
       canvas.width = maxWidth;
       canvas.height = img.height * scale;
@@ -477,7 +526,8 @@ function handlePhotoUpload(event) {
       const ctx = canvas.getContext('2d');
       ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
 
-      const compressedDataUrl = canvas.toDataURL('image/jpeg', 0.75);
+      const compressedDataUrl = canvas.toDataURL('image/jpeg', 0.7);
+      if (!Array.isArray(gameData.photos)) gameData.photos = [];
       gameData.photos.unshift({ src: compressedDataUrl, caption: caption });
       captionInput.value = '';
       saveData();
@@ -492,6 +542,8 @@ function handlePhotoUpload(event) {
 function renderGallery() {
   const grid = document.getElementById('polaroid-grid');
   grid.innerHTML = '';
+
+  if (!Array.isArray(gameData.photos)) return;
 
   gameData.photos.forEach((photo, index) => {
     const card = document.createElement('div');
