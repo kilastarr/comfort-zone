@@ -1,0 +1,28 @@
+name: Daily Cozy Space Discord Reminder
+
+on:
+  schedule:
+    # Berjalan otomatis setiap hari jam 12:00 UTC (Jam 20:00 WITA / 19:00 WIB)
+    - cron: '0 12 * * *'
+  workflow_dispatch: # Tombol manual untuk tes kirim sekarang
+
+jobs:
+  send-discord-reminder:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Kirim Pengingat ke Discord
+        env:
+          WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
+        run: |
+          curl -H "Content-Type: application/json" \
+          -d '{
+            "embeds": [{
+              "title": "🏡 Waktunya Mampir ke Cozy Space! 💙",
+              "description": "Haii kalian! Jangan lupa login hari ini buat check-in streak, kasih makan kucing virtualnya, dan main mini-game bareng ya! 🐾✨\n\n👉 **[Klik di Sini untuk Masuk ke Ruang Kita](https://comfort-zone-one.vercel.app)**",
+              "color": 8246268,
+              "footer": {
+                "text": "Cozy Space Reminder • Selamat beristirahat malam ini 🌙"
+              }
+            }]
+          }' \
+          "$WEBHOOK_URL"
