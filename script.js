@@ -16,7 +16,7 @@ let gameData = JSON.parse(localStorage.getItem('cozy_space_data')) || {
   xp: 0,
   happy: 80,
   hunger: 70,
-  decor: { plant: false, lamp: false, star: false },
+  decor: { plant: false, lamp: false, star: false, bed: false },
   photos: []
 };
 
@@ -35,8 +35,8 @@ function sendDiscordNotif(judul, deskripsi) {
       embeds: [{
         title: judul,
         description: deskripsi,
-        color: 3654813,
-        footer: { text: "Cozy Space Live Update 🌿💙" }
+        color: 3849464,
+        footer: { text: "Cozy Cottage Live Update 🌿💙" }
       }]
     })
   }).catch(err => console.log("Notif Discord dilewati:", err));
@@ -49,7 +49,7 @@ function checkLogin() {
   if (AUTH_CONFIG.partnerNames.includes(pName) && dateVal === AUTH_CONFIG.anniversaryDate) {
     localStorage.setItem('is_logged_in', 'true');
     document.getElementById('login-error').classList.add('hidden');
-    sendDiscordNotif("🔑 Login ke Cozy Space!", `**${pName.toUpperCase()}** baru saja masuk ke ruang virtual kalian! 🏡✨`);
+    sendDiscordNotif("🔑 Masuk ke Cozy Cottage!", `**${pName.toUpperCase()}** baru saja membuka ruang virtual kalian! 🌻✨`);
     showAppScreen();
   } else {
     document.getElementById('login-error').classList.remove('hidden');
@@ -59,7 +59,6 @@ function checkLogin() {
 function showAppScreen() {
   document.getElementById('login-layer').classList.add('hidden');
   document.getElementById('app-layer').classList.remove('hidden');
-  updateDayNightCycle();
   renderUI();
   initMemoryGame();
 }
@@ -70,58 +69,48 @@ function logout() {
   document.getElementById('login-layer').classList.remove('hidden');
 }
 
-function updateDayNightCycle() {
-  const hour = new Date().getHours();
+// --- KUCING BERJALAN KE POSISI KLIK ---
+function moveCatToClick(event) {
   const stage = document.getElementById('room-stage');
-  const celestial = document.getElementById('sky-celestial');
-
-  if (hour >= 6 && hour < 18) {
-    stage.classList.add('day-mode');
-    stage.classList.remove('night-mode');
-    celestial.className = 'sun';
-  } else {
-    stage.classList.add('night-mode');
-    stage.classList.remove('day-mode');
-    celestial.className = 'moon';
-  }
+  const walker = document.getElementById('cat-walker');
+  const rect = stage.getBoundingClientRect();
+  
+  let clickX = event.clientX - rect.left;
+  // Batasi agar kucing tidak keluar dari pinggir ruangan
+  clickX = Math.max(65, Math.min(rect.width - 65, clickX));
+  
+  walker.style.left = clickX + 'px';
+  showBubble("Tap tap~ 🐾");
 }
 
-// --- EKSPRESI WAJAH KUCING OTOMATIS ---
-function getBaseCatEmoji(level) {
-  if (gameData.hunger < 30) return '😿'; // Sedih kalau lapar
-  if (gameData.happy < 40) return '😾'; // Cemberut kalau bosan
-  if (level >= 5) return '🦁';
-  if (level >= 3) return '😸';
-  return '🐱';
-}
+// --- EKSPRESI KUCING SVG ---
+function triggerCatReaction(particleIcons) {
+  const svg = document.getElementById('mochi-svg');
+  const eyesNormal = document.getElementById('cat-eyes-normal');
+  const eyesHappy = document.getElementById('cat-eyes-happy');
 
-function triggerCatReaction(tempEmoji, particleIcons) {
-  const avatar = document.getElementById('pet-avatar');
-  const level = Math.floor(gameData.xp / 50) + 1;
+  // Ubah mata jadi melengkung senang (^ ^) & lompat
+  eyesNormal.classList.add('hidden');
+  eyesHappy.classList.remove('hidden');
+  svg.classList.remove('cat-jump');
+  void svg.offsetWidth;
+  svg.classList.add('cat-jump');
 
-  // Ubah ekspresi wajah sementara & lompat senang
-  avatar.innerText = tempEmoji;
-  avatar.classList.remove('idle-anim');
-  void avatar.offsetWidth; // reset animasi
-  avatar.classList.add('jump-anim');
-
-  // Munculkan partikel hati/bintang melayang
+  // Munculkan partikel melayang
   const area = document.getElementById('particle-area');
   particleIcons.forEach((icon, i) => {
     const p = document.createElement('span');
     p.className = 'floating-particle';
     p.innerText = icon;
-    p.style.setProperty('--tx', `${(i - 1) * 28}px`);
+    p.style.setProperty('--tx', `${(i - 1) * 32}px`);
     area.appendChild(p);
     setTimeout(() => p.remove(), 1200);
   });
 
-  // Kembalikan ke ekspresi normal setelah 1.4 detik
   setTimeout(() => {
-    avatar.classList.remove('jump-anim');
-    avatar.classList.add('idle-anim');
-    avatar.innerText = getBaseCatEmoji(level);
-  }, 1400);
+    eyesHappy.classList.add('hidden');
+    eyesNormal.classList.remove('hidden');
+  }, 1500);
 }
 
 function renderUI() {
@@ -130,23 +119,20 @@ function renderUI() {
   const level = Math.floor(gameData.xp / 50) + 1;
   document.getElementById('pet-level').innerText = level;
   
-  const avatar = document.getElementById('pet-avatar');
   const title = document.getElementById('pet-title');
-  avatar.innerText = getBaseCatEmoji(level);
-
-  if (level >= 5) title.innerText = 'King Cat 👑';
-  else if (level >= 3) title.innerText = 'Happy Cat 🌿';
-  else title.innerText = 'Little Kitten 🐾';
+  if (level >= 5) title.innerText = 'Super Mochi 👑';
+  else if (level >= 3) title.innerText = 'Playful Mochi 🌿';
+  else title.innerText = 'Baby Mochi 🐾';
 
   document.getElementById('happy-val').innerText = gameData.happy + '%';
   document.getElementById('happy-bar').style.width = gameData.happy + '%';
   document.getElementById('hunger-val').innerText = gameData.hunger + '%';
   document.getElementById('hunger-bar').style.width = gameData.hunger + '%';
 
-  ['plant', 'lamp', 'star'].forEach(item => {
+  ['plant', 'lamp', 'star', 'bed'].forEach(item => {
     const el = document.getElementById(`decor-${item}`);
     const btn = document.getElementById(`btn-${item}`);
-    if (gameData.decor[item]) {
+    if (gameData.decor && gameData.decor[item]) {
       el.classList.remove('hidden');
       btn.innerText = 'Terpasang ✓';
       btn.disabled = true;
@@ -163,58 +149,58 @@ function showBubble(msg) {
   setTimeout(() => bubble.classList.add('hidden'), 2200);
 }
 
-function petAction(type) {
+function petAction(type, event) {
+  if (event) event.stopPropagation(); // Supaya tidak memicu pindah posisi saat mengelus
   const oldLevel = Math.floor(gameData.xp / 50) + 1;
 
   if (type === 'pet') {
     gameData.happy = Math.min(100, gameData.happy + 5);
     gameData.xp += 5;
-    const quotes = ["Purrr~ Sayang kamu 💙", "Hehe geli tau! 😻", "Semangat terus yaa! 🌿", "Meow! Peluk jauh 🥰"];
+    const quotes = ["Purrr~ Sayang kamu 💙", "Hehe geli tau! 😻", "Jangan capek-capek ya! 🌿", "Meow! Peluk hangat 🥰"];
     showBubble(quotes[Math.floor(Math.random() * quotes.length)]);
-    triggerCatReaction('😻', ['💙', '💚', '✨']);
+    triggerCatReaction(['💙', '💚', '✨']);
   } else if (type === 'feed') {
     if (gameData.coins < 10) {
-      showBubble("Koin kurang! Main di Arcade dulu yuk 🎮");
-      triggerCatReaction('😿', ['💧']);
+      showBubble("Koin kurang! Yuk main di Arcade 🕹️");
       return;
     }
     gameData.coins -= 10;
     gameData.hunger = Math.min(100, gameData.hunger + 25);
     gameData.xp += 15;
-    showBubble("Nyam nyam ikan enak! 🐟✨");
-    triggerCatReaction('😽', ['🐟', '💙', '⭐']);
-    sendDiscordNotif("🐟 Kucing Virtual Dikasih Makan!", "Kucing kalian baru saja dikasih makan dan kenyangnya naik! 💙");
+    showBubble("Nyam nyam ikan segar! 🐟✨");
+    triggerCatReaction(['🐟', '💙', '⭐']);
+    sendDiscordNotif("🐟 Si Mochi Dikasih Makan!", "Kucing virtual kalian baru saja makan ikan segar dan kenyangnya naik! 💙");
   } else if (type === 'play') {
     gameData.happy = Math.min(100, gameData.happy + 15);
     gameData.hunger = Math.max(0, gameData.hunger - 10);
     gameData.xp += 10;
-    showBubble("Yeay main benang wol! 🧶");
-    triggerCatReaction('😹', ['🧶', '💚', '✨']);
+    showBubble("Asyik main bola benang! 🧶");
+    triggerCatReaction(['🧶', '💚', '✨']);
   }
 
   const newLevel = Math.floor(gameData.xp / 50) + 1;
   if (newLevel > oldLevel) {
-    sendDiscordNotif("🎉 Pet Naik Level!", `Kucing virtual kalian sekarang naik ke **Level ${newLevel}**! 🐾✨`);
+    sendDiscordNotif("🎉 Mochi Naik Level!", `Si Mochi sekarang naik ke **Level ${newLevel}**! 🐾✨`);
   }
 
   saveData();
 }
 
 function buyDecor(item, price, itemName) {
+  if (!gameData.decor) gameData.decor = {};
   if (gameData.coins >= price && !gameData.decor[item]) {
     gameData.coins -= price;
     gameData.decor[item] = true;
-    showBubble("Yeay kamar makin cantik! 🏡✨");
-    triggerCatReaction('😻', ['✨', '💚', '💙']);
-    sendDiscordNotif("🛍️ Dekorasi Kamar Baru!", `Baru saja membeli **${itemName}** untuk mempercantik kamar Cozy Space! ✨`);
+    showBubble("Yeay rumah makin cantik! 🏡✨");
+    triggerCatReaction(['✨', '💚', '💙']);
+    sendDiscordNotif("🛍️ Dekorasi Baru!", `Baru saja membeli **${itemName}** untuk mempercantik Cozy Cottage! ✨`);
     saveData();
   } else {
     showBubble("Koin belum cukup ⭐");
-    triggerCatReaction('😿', ['⭐']);
   }
 }
 
-// --- NAVIGASI HALAMAN DASHBOARD ---
+// --- NAVIGASI HALAMAN ---
 function switchPage(pageName, btnEl) {
   document.querySelectorAll('.page-view').forEach(el => el.classList.add('hidden'));
   document.querySelectorAll('.nav-item').forEach(el => el.classList.remove('active'));
@@ -223,7 +209,128 @@ function switchPage(pageName, btnEl) {
   btnEl.classList.add('active');
 }
 
-// --- MINI GAME: MEMORY CARD ---
+function switchArcadeGame(gameName, btnEl) {
+  document.getElementById('arcade-catch').classList.add('hidden');
+  document.getElementById('arcade-memory').classList.add('hidden');
+  document.querySelectorAll('.tab-pill').forEach(el => el.classList.remove('active'));
+
+  document.getElementById(`arcade-${gameName}`).classList.remove('hidden');
+  btnEl.classList.add('active');
+}
+
+// --- GAME 1: TANGKAP IKAN & BINTANG (INTERAKTIF) ---
+let catchInterval = null;
+let spawnInterval = null;
+let catchScore = 0;
+let catchTimeLeft = 30;
+let isCatchPlaying = false;
+
+function moveBasket(e) {
+  if (!isCatchPlaying) return;
+  const arena = document.getElementById('catch-arena');
+  const player = document.getElementById('catch-player');
+  const rect = arena.getBoundingClientRect();
+  let x = Math.max(30, Math.min(rect.width - 30, e.clientX - rect.left));
+  player.style.left = x + 'px';
+}
+
+function moveBasketTouch(e) {
+  if (!isCatchPlaying || !e.touches[0]) return;
+  const arena = document.getElementById('catch-arena');
+  const player = document.getElementById('catch-player');
+  const rect = arena.getBoundingClientRect();
+  let x = Math.max(30, Math.min(rect.width - 30, e.touches[0].clientX - rect.left));
+  player.style.left = x + 'px';
+}
+
+function startCatchGame() {
+  if (isCatchPlaying) return;
+  isCatchPlaying = true;
+  catchScore = 0;
+  catchTimeLeft = 30;
+  document.getElementById('catch-score').innerText = catchScore;
+  document.getElementById('catch-timer').innerText = catchTimeLeft;
+  document.getElementById('start-catch-btn').disabled = true;
+
+  const arena = document.getElementById('catch-arena');
+  arena.querySelectorAll('.falling-item').forEach(el => el.remove());
+
+  catchInterval = setInterval(() => {
+    catchTimeLeft--;
+    document.getElementById('catch-timer').innerText = catchTimeLeft;
+    if (catchTimeLeft <= 0) endCatchGame();
+  }, 1000);
+
+  spawnInterval = setInterval(spawnFallingItem, 650);
+}
+
+function spawnFallingItem() {
+  if (!isCatchPlaying) return;
+  const arena = document.getElementById('catch-arena');
+  const player = document.getElementById('catch-player');
+
+  const items = [
+    { icon: '🐟', points: 5 },
+    { icon: '🐟', points: 5 },
+    { icon: '⭐', points: 10 },
+    { icon: '🌵', points: -10 }
+  ];
+  const chosen = items[Math.floor(Math.random() * items.length)];
+
+  const el = document.createElement('div');
+  el.className = 'falling-item';
+  el.innerText = chosen.icon;
+  el.style.left = (Math.random() * 85 + 7) + '%';
+  arena.appendChild(el);
+
+  let posY = -20;
+  const fallLoop = setInterval(() => {
+    if (!isCatchPlaying) {
+      clearInterval(fallLoop);
+      el.remove();
+      return;
+    }
+
+    posY += 5;
+    el.style.top = posY + 'px';
+
+    // Cek Tabrakan dengan Keranjang Kucing
+    const itemRect = el.getBoundingClientRect();
+    const playerRect = player.getBoundingClientRect();
+
+    if (
+      itemRect.bottom >= playerRect.top &&
+      itemRect.top <= playerRect.bottom &&
+      itemRect.right >= playerRect.left &&
+      itemRect.left <= playerRect.right
+    ) {
+      catchScore = Math.max(0, catchScore + chosen.points);
+      document.getElementById('catch-score').innerText = catchScore;
+      clearInterval(fallLoop);
+      el.remove();
+    } else if (posY > 320) {
+      clearInterval(fallLoop);
+      el.remove();
+    }
+  }, 25);
+}
+
+function endCatchGame() {
+  isCatchPlaying = false;
+  clearInterval(catchInterval);
+  clearInterval(spawnInterval);
+  document.getElementById('start-catch-btn').disabled = false;
+
+  const earnedCoins = Math.max(10, Math.floor(catchScore / 2));
+  gameData.coins += earnedCoins;
+  gameData.xp += 15;
+  saveData();
+
+  alert(`Waktu habis! Skor kamu: ${catchScore}\nKamu mendapatkan +${earnedCoins} Koin Bintang ⭐!`);
+  sendDiscordNotif("🐟 Main Tangkap Ikan!", `Baru saja main Tangkap Ikan dengan skor **${catchScore}** dan dapat **+${earnedCoins} Koin Bintang ⭐**!`);
+}
+
+// --- GAME 2: MEMORY CARD ---
 const cardIcons = ['💙', '🌿', '🧸', '🎧', '🌊', '⭐'];
 let cards = [];
 let flippedCards = [];
@@ -267,7 +374,7 @@ function flipCard(card) {
         gameData.coins += 30;
         gameData.xp += 20;
         showBubble("Menang! Dapat +30 Koin ⭐");
-        sendDiscordNotif("🎮 Menang Mini-Game!", "Yeay! Berhasil menyelesaikan Memory Card dan dapat **+30 Koin Bintang ⭐**!");
+        sendDiscordNotif("🃏 Menang Tebak Kartu!", "Berhasil menyelesaikan semua kartu dan dapat **+30 Koin Bintang ⭐**!");
         saveData();
       }
     } else {
@@ -308,7 +415,7 @@ function handlePhotoUpload(event) {
       captionInput.value = '';
       saveData();
       showBubble("Foto tersimpan di album! 📸");
-      sendDiscordNotif("📸 Foto Kenangan Baru!", `Ada foto baru ditambahkan ke album Polaroid Cozy Space:\n> *"${caption}"*`);
+      sendDiscordNotif("📸 Foto Kenangan Baru!", `Ada foto baru ditambahkan ke album Polaroid:\n> *"${caption}"*`);
     };
     img.src = e.target.result;
   };

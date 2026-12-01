@@ -3,44 +3,44 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Cozy Space Dashboard 🌿💙</title>
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🐱</text></svg>">
+  <title>Cozy Garden & Pet 🌿💙</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🐾</text></svg>">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-  <!-- HALAMAN LOGIN -->
+  <!-- HALAMAN LOGIN CERAH -->
   <div id="login-layer" class="login-wrapper">
     <div class="login-card">
-      <div class="lock-icon">🌿</div>
-      <h2>Cozy Virtual Space</h2>
-      <p class="subtitle">Masukkan nama panggilanmu & tanggal spesial kita...</p>
+      <div class="login-badge">☀️ Selamat Datang di Taman Kita</div>
+      <h2>Cozy Virtual Cottage</h2>
+      <p class="subtitle">Masukkan nama panggilanmu & tanggal jadian kita...</p>
 
       <div class="input-group">
-        <label>Nama Kamu:</label>
+        <label>Nama Panggilan Kamu:</label>
         <input type="text" id="partner-name" placeholder="Ketik nama panggilanmu...">
       </div>
 
       <div class="input-group">
-        <label>Tanggal Jadian Kita:</label>
+        <label>Tanggal Spesial Kita:</label>
         <input type="date" id="anniversary-date">
       </div>
 
-      <button class="primary-btn" onclick="checkLogin()">Masuk ke Ruang Kita 🔑</button>
+      <button class="primary-btn" onclick="checkLogin()">Buka Pintu Rumah 🏡</button>
       <p id="login-error" class="error-msg hidden">Datanya belum cocok nih, coba cek lagi yaa 🥺</p>
     </div>
   </div>
 
-  <!-- DASHBOARD UTAMA (CERAH: SKY BLUE & MINT GREEN) -->
+  <!-- DASHBOARD UTAMA -->
   <div id="app-layer" class="dashboard-container hidden">
     
-    <!-- SIDEBAR KIRI -->
+    <!-- SIDEBAR NAVIGASI -->
     <aside class="sidebar">
       <div class="brand-header">
-        <span class="brand-logo">🏡</span>
+        <div class="brand-icon">🌻</div>
         <div>
-          <h3>Cozy Space</h3>
-          <p class="brand-sub">Our Little Garden 🌿💙</p>
+          <h3>Cozy Cottage</h3>
+          <p class="brand-sub">Blue Sky & Green Garden</p>
         </div>
       </div>
 
@@ -51,29 +51,28 @@
         </div>
         <div class="wallet-divider"></div>
         <div class="wallet-item">
-          <span>Level Pet</span>
+          <span>Level Kucing</span>
           <strong>Lv.<span id="pet-level">1</span></strong>
         </div>
       </div>
 
-      <!-- Menu Halaman Terpisah -->
       <nav class="side-nav">
         <button class="nav-item active" onclick="switchPage('room', this)">
-          <span>🐾</span> Ruang Virtual & Dekor
+          <span>🐱</span> Ruang Tamu & Kucing
         </button>
         <button class="nav-item" onclick="switchPage('arcade', this)">
-          <span>🎮</span> Arcade Mini-Game
+          <span>🕹️</span> Arcade Mini-Game
         </button>
         <button class="nav-item" onclick="switchPage('gallery', this)">
-          <span>📸</span> Album Kenangan
+          <span>📸</span> Album Polaroid
         </button>
       </nav>
 
-      <!-- Spotify Player (Tema Cerah) -->
+      <!-- Spotify Player -->
       <div class="sidebar-spotify">
-        <p class="spotify-label">🎧 Playlist Kita</p>
+        <p class="spotify-label">🎧 Musik Santai Kita</p>
         <iframe 
-          style="border-radius:14px" 
+          style="border-radius:16px" 
           src="https://open.spotify.com/embed/playlist/4aP38BQGbgoEF6zSMsb9y7?utm_source=generator" 
           width="100%" 
           height="152" 
@@ -84,46 +83,96 @@
         </iframe>
       </div>
 
-      <button class="logout-btn" onclick="logout()">🚪 Keluar Ruang</button>
+      <button class="logout-btn" onclick="logout()">🚪 Keluar</button>
     </aside>
 
-    <!-- AREA KONTEN KANAN -->
+    <!-- KONTEN UTAMA -->
     <main class="main-content">
 
-      <!-- HALAMAN 1: RUANG VIRTUAL & TOKO DEKORASI -->
+      <!-- HALAMAN 1: RUANG TAMU INTERAKTIF & KUCING SVG HIDUP -->
       <section id="page-room" class="page-view">
         <div class="page-header">
           <div>
-            <h1>Ruang Virtual Kita ☀️</h1>
-            <p class="subtitle">Rawat kucing virtual yang ekspresif dan hias ruangan bersama.</p>
+            <h1>Ruang Bermain Si Mochi 🐾</h1>
+            <p class="subtitle">Klik lantai kamar untuk memanggilnya berjalan, atau klik tubuhnya untuk mengelus!</p>
           </div>
-          <div class="pet-rank-badge" id="pet-title">Kitten</div>
+          <div class="pet-rank-badge" id="pet-title">Baby Mochi</div>
         </div>
 
         <div class="room-layout-grid">
-          <!-- Kolom Kiri: Stage Kamar & Kucing Hidup -->
-          <div class="panel-box">
-            <div id="room-stage" class="room-stage day-mode">
-              <!-- Awan & Jendela -->
-              <div class="cloud cloud-1">☁️</div>
-              <div class="cloud cloud-2">☁️</div>
-              <div class="window-box" id="room-window">
-                <div id="sky-celestial" class="sun"></div>
+          <!-- Area Kamar 2.5D Interaktif -->
+          <div class="panel-box room-panel">
+            <div id="room-stage" class="room-stage" onclick="moveCatToClick(event)">
+              <!-- Dinding & Jendela Pemandangan Taman -->
+              <div class="wall-decor">
+                <div class="sunny-window">
+                  <div class="win-sun"></div>
+                  <div class="win-cloud">☁️</div>
+                  <div class="win-hill"></div>
+                  <div class="win-cross-v"></div>
+                  <div class="win-cross-h"></div>
+                </div>
+                <div class="wall-shelf">📚 🪴 🧸</div>
               </div>
 
-              <!-- Area Dekorasi yang Terbeli -->
+              <!-- Lantai Kayu & Karpet Pastel -->
+              <div class="room-floor">
+                <div class="cozy-rug"></div>
+              </div>
+
+              <!-- Dekorasi yang Terbeli -->
               <div class="decor-layer">
-                <span id="decor-plant" class="decor-item hidden" style="left: 28px; bottom: 26px;">🪴</span>
-                <span id="decor-lamp" class="decor-item hidden" style="right: 32px; bottom: 28px;">🛋️</span>
-                <span id="decor-star" class="decor-item hidden" style="left: 36px; top: 24px;">🎐</span>
+                <span id="decor-plant" class="decor-item hidden" style="left: 24px; bottom: 52px;">🌿</span>
+                <span id="decor-lamp" class="decor-item hidden" style="right: 26px; bottom: 54px;">🛋️</span>
+                <span id="decor-star" class="decor-item hidden" style="left: 34px; top: 20px;">🎐</span>
+                <span id="decor-bed" class="decor-item hidden" style="right: 95px; bottom: 42px;">🛏️</span>
               </div>
 
-              <!-- Karakter Virtual Pet Ekspresif -->
-              <div class="pet-container" onclick="petAction('pet')">
+              <!-- KARAKTER KUCING SVG HIDUP -->
+              <div id="cat-walker" class="cat-walker" style="left: 50%;" onclick="petAction('pet', event)">
                 <div id="particle-area" class="particle-area"></div>
-                <div id="pet-bubble" class="pet-bubble hidden">Meow! 💙</div>
-                <div id="pet-avatar" class="pet-avatar idle-anim">🐱</div>
-                <p class="pet-hint">Klik aku buat dielus! ✨</p>
+                <div id="pet-bubble" class="pet-bubble hidden">Meow~ 💙</div>
+                
+                <!-- Ilustrasi Kucing Animasi -->
+                <svg id="mochi-svg" class="mochi-svg" viewBox="0 0 140 130" width="125" height="115">
+                  <!-- Ekor Bergoyang -->
+                  <path class="cat-tail" d="M 98 92 Q 128 72 122 48 Q 118 38 110 46 Q 114 66 92 84" fill="#fde68a" stroke="#f59e0b" stroke-width="3" stroke-linecap="round"/>
+                  <!-- Badan Kucing -->
+                  <ellipse cx="70" cy="88" rx="34" ry="28" fill="#ffffff" stroke="#cbd5e1" stroke-width="2.5"/>
+                  <!-- Kaki Depan -->
+                  <ellipse cx="56" cy="112" rx="9" ry="7" fill="#ffffff" stroke="#cbd5e1" stroke-width="2"/>
+                  <ellipse cx="84" cy="112" rx="9" ry="7" fill="#ffffff" stroke="#cbd5e1" stroke-width="2"/>
+                  <!-- Kepala Kucing -->
+                  <g class="cat-head">
+                    <!-- Telinga Kiri & Kanan -->
+                    <polygon points="38,44 32,14 60,30" fill="#ffffff" stroke="#cbd5e1" stroke-width="2.5" stroke-linejoin="round"/>
+                    <polygon points="41,39 37,21 54,31" fill="#fbcfe8"/>
+                    <polygon points="102,44 108,14 80,30" fill="#fde68a" stroke="#f59e0b" stroke-width="2.5" stroke-linejoin="round"/>
+                    <polygon points="99,39 103,21 86,31" fill="#fbcfe8"/>
+                    <!-- Wajah -->
+                    <ellipse cx="70" cy="54" rx="38" ry="30" fill="#ffffff" stroke="#cbd5e1" stroke-width="2.5"/>
+                    <!-- Bercak Lucu di Dahi -->
+                    <path d="M 78 25 Q 98 28 104 45 Q 88 45 78 25" fill="#fde68a"/>
+                    <!-- Mata (Berkedip Otomatis) -->
+                    <g id="cat-eyes-normal" class="cat-eyes">
+                      <circle cx="54" cy="52" r="5.5" fill="#1e293b"/>
+                      <circle cx="52" cy="50" r="2" fill="#ffffff"/>
+                      <circle cx="86" cy="52" r="5.5" fill="#1e293b"/>
+                      <circle cx="84" cy="50" r="2" fill="#ffffff"/>
+                    </g>
+                    <!-- Mata Senang (^ ^) saat Dielus -->
+                    <g id="cat-eyes-happy" class="hidden">
+                      <path d="M 47 54 Q 54 44 61 54" fill="none" stroke="#1e293b" stroke-width="3" stroke-linecap="round"/>
+                      <path d="M 79 54 Q 86 44 93 54" fill="none" stroke="#1e293b" stroke-width="3" stroke-linecap="round"/>
+                    </g>
+                    <!-- Pipi Merona -->
+                    <ellipse cx="44" cy="60" rx="6" ry="3.5" fill="#fda4af" opacity="0.75"/>
+                    <ellipse cx="96" cy="60" rx="6" ry="3.5" fill="#fda4af" opacity="0.75"/>
+                    <!-- Hidung & Mulut (:3) -->
+                    <polygon points="67,58 73,58 70,62" fill="#fb7185"/>
+                    <path d="M 62 64 Q 66 69 70 63 Q 74 69 78 64" fill="none" stroke="#334155" stroke-width="2.2" stroke-linecap="round"/>
+                  </g>
+                </svg>
               </div>
             </div>
 
@@ -139,39 +188,39 @@
               </div>
             </div>
 
-            <!-- Tombol Aksi -->
+            <!-- Tombol Interaksi -->
             <div class="action-row">
-              <button class="action-btn feed-btn" onclick="petAction('feed')">🐟 Kasih Makan (10⭐)</button>
-              <button class="action-btn play-btn" onclick="petAction('play')">🧶 Ajak Bermain</button>
+              <button class="action-btn feed-btn" onclick="petAction('feed')">🐟 Kasih Ikan (10⭐)</button>
+              <button class="action-btn play-btn" onclick="petAction('play')">🧶 Main Bola Benang</button>
             </div>
           </div>
 
           <!-- Kolom Kanan: Toko Dekorasi -->
           <div class="panel-box">
-            <h3 class="panel-title">🛍️ Toko Dekorasi Kamar</h3>
-            <p class="panel-desc">Kumpulkan Koin Bintang dari halaman Arcade untuk mempercantik ruangan:</p>
+            <h3 class="panel-title">🛍️ Toko Dekorasi Rumah</h3>
+            <p class="panel-desc">Mainkan game di menu Arcade untuk dapat koin dan beli perabotan:</p>
             
             <div class="shop-list">
               <div class="shop-item">
                 <div class="shop-info">
-                  <span class="shop-icon">🪴</span>
+                  <span class="shop-icon">🌿</span>
                   <div>
-                    <strong>Tanaman Monstera</strong>
-                    <small>Bikin sudut ruangan makin hijau & sejuk</small>
+                    <strong>Tanaman Taman</strong>
+                    <small>Menambah nuansa hijau segar di ruangan</small>
                   </div>
                 </div>
-                <button id="btn-plant" class="buy-btn" onclick="buyDecor('plant', 30, 'Tanaman Monstera 🪴')">30 ⭐</button>
+                <button id="btn-plant" class="buy-btn" onclick="buyDecor('plant', 30, 'Tanaman Taman 🌿')">30 ⭐</button>
               </div>
 
               <div class="shop-item">
                 <div class="shop-info">
                   <span class="shop-icon">🛋️</span>
                   <div>
-                    <strong>Sofa Empuk</strong>
-                    <small>Tempat tidur siang favorit si kucing</small>
+                    <strong>Sofa Pastel</strong>
+                    <small>Sofa empuk buat santai berdua</small>
                   </div>
                 </div>
-                <button id="btn-lamp" class="buy-btn" onclick="buyDecor('lamp', 50, 'Sofa Empuk 🛋️')">50 ⭐</button>
+                <button id="btn-lamp" class="buy-btn" onclick="buyDecor('lamp', 50, 'Sofa Pastel 🛋️')">50 ⭐</button>
               </div>
 
               <div class="shop-item">
@@ -179,28 +228,60 @@
                   <span class="shop-icon">🎐</span>
                   <div>
                     <strong>Lonceng Angin</strong>
-                    <small>Hiasan gantung estetik di dekat jendela</small>
+                    <small>Hiasan gantung dekat jendela</small>
                   </div>
                 </div>
                 <button id="btn-star" class="buy-btn" onclick="buyDecor('star', 40, 'Lonceng Angin 🎐')">40 ⭐</button>
+              </div>
+
+              <div class="shop-item">
+                <div class="shop-info">
+                  <span class="shop-icon">🛏️</span>
+                  <div>
+                    <strong>Kasur Empuk Mochi</strong>
+                    <small>Tempat tidur khusus buat si kucing</small>
+                  </div>
+                </div>
+                <button id="btn-bed" class="buy-btn" onclick="buyDecor('bed', 60, 'Kasur Empuk Mochi 🛏️')">60 ⭐</button>
               </div>
             </div>
           </div>
         </div>
       </section>
 
-      <!-- HALAMAN 2: ARCADE MINI-GAME -->
+      <!-- HALAMAN 2: ARCADE MINI-GAME (2 GAME SERU) -->
       <section id="page-arcade" class="page-view hidden">
         <div class="page-header">
           <div>
-            <h1>Arcade Mini-Game 🎮</h1>
-            <p class="subtitle">Mainkan game untuk mengumpulkan Koin Bintang ⭐</p>
+            <h1>Arcade Taman Bermain 🕹️</h1>
+            <p class="subtitle">Pilih permainan seru untuk mengumpulkan Koin Bintang ⭐</p>
           </div>
-          <button class="secondary-btn" onclick="initMemoryGame()">🔄 Acak Ulang Kartu</button>
+          <div class="game-selector">
+            <button class="tab-pill active" onclick="switchArcadeGame('catch', this)">🐟 Tangkap Ikan (Aksi)</button>
+            <button class="tab-pill" onclick="switchArcadeGame('memory', this)">🃏 Tebak Kartu</button>
+          </div>
         </div>
 
-        <div class="panel-box arcade-box">
-          <p class="panel-desc">Temukan semua pasangan kartu yang sama untuk mendapatkan hadiah <b>+30 Koin Bintang ⭐</b>!</p>
+        <!-- GAME 1: TANGKAP IKAN & BINTANG (INTERAKTIF REAL-TIME) -->
+        <div id="arcade-catch" class="panel-box arcade-box">
+          <div class="catch-hud">
+            <span>Skor: <b id="catch-score">0</b></span>
+            <span>Waktu: <b id="catch-timer">30</b>d</span>
+            <button id="start-catch-btn" class="primary-btn" style="width: auto; padding: 8px 18px;" onclick="startCatchGame()">▶ Mulai Main</button>
+          </div>
+          <p class="panel-desc" style="margin-top: 8px;">Gerakkan mouse atau geser jari di area langit untuk menangkap <b>🐟 (+5)</b> dan <b>⭐ (+10)</b>. Hindari <b>🌵 (-10)</b>!</p>
+          
+          <div id="catch-arena" class="catch-arena" onmousemove="moveBasket(event)" ontouchmove="moveBasketTouch(event)">
+            <div id="catch-player" class="catch-player" style="left: 50%;">🐱🧺</div>
+          </div>
+        </div>
+
+        <!-- GAME 2: MEMORY CARD -->
+        <div id="arcade-memory" class="panel-box arcade-box hidden">
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;">
+            <p class="panel-desc" style="margin: 0;">Cocokkan semua kartu untuk dapat <b>+30 Koin ⭐</b>!</p>
+            <button class="secondary-btn" onclick="initMemoryGame()">🔄 Acak Kartu</button>
+          </div>
           <div id="memory-grid" class="memory-grid"></div>
         </div>
       </section>
@@ -210,7 +291,7 @@
         <div class="page-header">
           <div>
             <h1>Album Polaroid Kita 📸</h1>
-            <p class="subtitle">Simpan momen, foto lucu, atau screenshot berkesan di sini.</p>
+            <p class="subtitle">Abadikan momen manis dan screenshot lucu di papan kenangan.</p>
           </div>
         </div>
 

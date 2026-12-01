@@ -6,8 +6,8 @@
 }
 
 body {
-  /* Latar belakang cerah perpaduan biru langit lembut & mint segar */
-  background: linear-gradient(135deg, #e0f2fe 0%, #dcfce7 100%);
+  /* Latar belakang cerah biru langit lembut & hijau mint */
+  background: linear-gradient(135deg, #e0f2fe 0%, #f0fdf4 50%, #dcfce7 100%);
   color: #1e293b;
   min-height: 100vh;
 }
@@ -22,78 +22,83 @@ body {
 }
 
 .login-card {
-  background: rgba(255, 255, 255, 0.92);
-  backdrop-filter: blur(10px);
+  background: #ffffff;
   width: 100%;
-  max-width: 400px;
-  border-radius: 26px;
-  padding: 30px;
+  max-width: 420px;
+  border-radius: 28px;
+  padding: 32px;
   border: 2px solid #bae6fd;
   text-align: center;
-  box-shadow: 0 18px 40px rgba(14, 116, 144, 0.12);
+  box-shadow: 0 20px 45px rgba(2, 132, 199, 0.12);
 }
 
-.lock-icon { font-size: 44px; margin-bottom: 10px; }
-h2, h1 { color: #0369a1; }
+.login-badge {
+  display: inline-block;
+  background: #dcfce7;
+  color: #15803d;
+  font-size: 12px;
+  font-weight: 700;
+  padding: 6px 14px;
+  border-radius: 20px;
+  margin-bottom: 12px;
+}
+
+h2, h1 { color: #0284c7; }
 .subtitle { font-size: 13px; color: #64748b; margin-top: 4px; margin-bottom: 20px; }
 
 .input-group { text-align: left; margin-bottom: 14px; }
-.input-group label { font-size: 12px; font-weight: 600; color: #0284c7; display: block; margin-bottom: 6px; }
+.input-group label { font-size: 12px; font-weight: 700; color: #0369a1; display: block; margin-bottom: 6px; }
 .input-group input, .caption-input {
   width: 100%;
-  padding: 12px;
-  border-radius: 12px;
+  padding: 12px 14px;
+  border-radius: 14px;
   border: 1.5px solid #bae6fd;
   background: #f8fafc;
   color: #0f172a;
   font-size: 14px;
   outline: none;
-  transition: border-color 0.2s;
 }
-.input-group input:focus, .caption-input:focus { border-color: #34d399; }
+.input-group input:focus, .caption-input:focus { border-color: #10b981; background: #ffffff; }
 
 .primary-btn {
   width: 100%;
-  padding: 12px 18px;
-  /* Gradasi Biru Langit ke Hijau Mint Cerah */
-  background: linear-gradient(135deg, #38bdf8, #34d399);
+  padding: 13px 20px;
+  background: linear-gradient(135deg, #38bdf8, #10b981);
   color: #ffffff;
   font-weight: bold;
   border: none;
-  border-radius: 12px;
+  border-radius: 14px;
   cursor: pointer;
   font-size: 14px;
-  box-shadow: 0 6px 15px rgba(56, 189, 248, 0.3);
-  transition: transform 0.15s, opacity 0.2s;
+  box-shadow: 0 6px 16px rgba(16, 185, 129, 0.25);
+  transition: transform 0.15s;
 }
-.primary-btn:hover { opacity: 0.95; transform: translateY(-1px); }
+.primary-btn:hover { transform: translateY(-2px); }
 
 .secondary-btn {
   background: #ffffff;
   color: #0284c7;
   border: 1.5px solid #38bdf8;
-  padding: 10px 16px;
+  padding: 9px 16px;
   border-radius: 12px;
   font-size: 13px;
-  font-weight: 600;
+  font-weight: 700;
   cursor: pointer;
 }
-.secondary-btn:hover { background: #e0f2fe; }
 
-.error-msg { color: #e11d48; font-size: 12px; margin-top: 12px; font-weight: 500; }
+.error-msg { color: #e11d48; font-size: 12px; margin-top: 12px; font-weight: 600; }
 
 /* LAYOUT DASHBOARD LEGA */
 .dashboard-container {
   display: grid;
-  grid-template-columns: 300px 1fr;
+  grid-template-columns: 310px 1fr;
   min-height: 100vh;
 }
 
-/* SIDEBAR KIRI (PUTIH BERSIH & ADEM) */
+/* SIDEBAR CERAH */
 .sidebar {
-  background: rgba(255, 255, 255, 0.85);
-  backdrop-filter: blur(12px);
-  border-right: 1.5px solid #bae6fd;
+  background: #ffffff;
+  border-right: 2px solid #e0f2fe;
   padding: 24px 20px;
   display: flex;
   flex-direction: column;
@@ -101,28 +106,28 @@ h2, h1 { color: #0369a1; }
 }
 
 .brand-header { display: flex; align-items: center; gap: 12px; }
-.brand-logo {
+.brand-icon {
   font-size: 30px;
-  background: linear-gradient(135deg, #e0f2fe, #d1fae5);
-  padding: 8px;
-  border-radius: 14px;
+  background: linear-gradient(135deg, #e0f2fe, #dcfce7);
+  padding: 10px;
+  border-radius: 16px;
 }
-.brand-header h3 { color: #0369a1; font-size: 18px; }
-.brand-sub { font-size: 12px; color: #059669; font-weight: 500; }
+.brand-header h3 { color: #0284c7; font-size: 19px; }
+.brand-sub { font-size: 12px; color: #16a34a; font-weight: 600; }
 
 .wallet-card {
   display: flex;
   justify-content: space-around;
   align-items: center;
-  background: linear-gradient(135deg, #f0f9ff, #ecfdf5);
+  background: linear-gradient(135deg, #f0f9ff, #f0fdf4);
   padding: 14px;
-  border-radius: 16px;
-  border: 1.5px solid #a7f3d0;
+  border-radius: 18px;
+  border: 1.5px solid #bbf7d0;
 }
 .wallet-item { display: flex; flex-direction: column; align-items: center; gap: 4px; }
-.wallet-item span { font-size: 11px; color: #64748b; font-weight: 600; }
-.wallet-item strong { font-size: 16px; color: #0284c7; }
-.wallet-divider { width: 1.5px; height: 30px; background: #bae6fd; }
+.wallet-item span { font-size: 11px; color: #64748b; font-weight: 700; }
+.wallet-item strong { font-size: 17px; color: #0284c7; }
+.wallet-divider { width: 1.5px; height: 32px; background: #bae6fd; }
 
 .side-nav { display: flex; flex-direction: column; gap: 8px; }
 .nav-item {
@@ -132,19 +137,19 @@ h2, h1 { color: #0369a1; }
   background: transparent;
   border: none;
   color: #475569;
-  padding: 12px 16px;
+  padding: 13px 16px;
   border-radius: 14px;
   font-size: 14px;
-  font-weight: 600;
+  font-weight: 700;
   cursor: pointer;
   text-align: left;
   transition: all 0.2s;
 }
-.nav-item:hover { background: #e0f2fe; color: #0369a1; }
+.nav-item:hover { background: #f0f9ff; color: #0284c7; }
 .nav-item.active {
   background: linear-gradient(135deg, #38bdf8, #34d399);
   color: #ffffff;
-  box-shadow: 0 4px 12px rgba(52, 211, 153, 0.25);
+  box-shadow: 0 4px 12px rgba(56, 189, 248, 0.3);
 }
 
 .sidebar-spotify { margin-top: auto; }
@@ -152,20 +157,20 @@ h2, h1 { color: #0369a1; }
 
 .logout-btn {
   background: #f8fafc;
-  border: 1.5px solid #cbd5e1;
+  border: 1.5px solid #e2e8f0;
   color: #64748b;
   padding: 10px;
   border-radius: 12px;
   font-size: 13px;
-  font-weight: 600;
+  font-weight: 700;
   cursor: pointer;
 }
 .logout-btn:hover { color: #e11d48; border-color: #fda4af; background: #fff1f2; }
 
-/* AREA KONTEN UTAMA (KANAN) */
+/* KONTEN UTAMA */
 .main-content {
   padding: 32px 40px;
-  max-width: 1100px;
+  max-width: 1150px;
   width: 100%;
   margin: 0 auto;
 }
@@ -173,206 +178,254 @@ h2, h1 { color: #0369a1; }
 .page-header {
   display: flex;
   justify-content: space-between;
-  align-items: flex-start;
+  align-items: center;
   margin-bottom: 24px;
-  border-bottom: 1.5px solid #bae6fd;
+  border-bottom: 2px solid #bae6fd;
   padding-bottom: 16px;
 }
 
 .pet-rank-badge {
-  background: #d1fae5;
-  border: 1.5px solid #34d399;
-  color: #065f46;
-  padding: 6px 16px;
+  background: #dcfce7;
+  border: 1.5px solid #4ade80;
+  color: #15803d;
+  padding: 7px 18px;
   border-radius: 20px;
   font-size: 13px;
-  font-weight: bold;
+  font-weight: 800;
 }
 
 .panel-box {
-  background: rgba(255, 255, 255, 0.9);
-  border: 1.5px solid #bae6fd;
+  background: #ffffff;
+  border: 2px solid #e0f2fe;
   border-radius: 24px;
   padding: 24px;
-  box-shadow: 0 10px 25px rgba(14, 116, 144, 0.06);
+  box-shadow: 0 12px 28px rgba(2, 132, 199, 0.06);
 }
 
-.panel-title { color: #0369a1; font-size: 17px; margin-bottom: 6px; }
+.panel-title { color: #0284c7; font-size: 18px; margin-bottom: 6px; }
 .panel-desc { font-size: 13px; color: #64748b; margin-bottom: 18px; }
 
-/* GRID RUANG VIRTUAL & DEKORASI */
-.room-layout-grid { display: grid; grid-template-columns: 1.2fr 1fr; gap: 24px; }
+/* RUANG TAMU INTERAKTIF 2.5D */
+.room-layout-grid { display: grid; grid-template-columns: 1.3fr 1fr; gap: 24px; }
 
 .room-stage {
   position: relative;
-  height: 260px;
+  height: 290px;
   border-radius: 20px;
-  border: 2px solid #7dd3fc;
+  border: 2.5px solid #7dd3fc;
+  /* Dinding krem hangat & biru langit pastel */
+  background: linear-gradient(180deg, #e0f2fe 0%, #fef9c3 100%);
   overflow: hidden;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: flex-end;
-  padding-bottom: 18px;
   margin-bottom: 18px;
-}
-
-/* Langit Biru Cerah + Lantai Rumput Hijau Segar */
-.room-stage.day-mode {
-  background: linear-gradient(to bottom, #7dd3fc 0%, #e0f2fe 66%, #86efac 66%, #4ade80 100%);
-}
-
-/* Mode Malam Tetap Lembut & Hangat (Bukan Hitam Pekat) */
-.room-stage.night-mode {
-  background: linear-gradient(to bottom, #1e3a8a 0%, #3b82f6 66%, #15803d 66%, #166534 100%);
-}
-
-.cloud {
-  position: absolute;
-  font-size: 26px;
-  opacity: 0.85;
-  animation: floatCloud 18s linear infinite;
-}
-.cloud-1 { top: 20px; left: 10%; }
-.cloud-2 { top: 48px; left: 55%; font-size: 20px; animation-duration: 24s; }
-
-@keyframes floatCloud {
-  0% { transform: translateX(-20px); }
-  50% { transform: translateX(30px); }
-  100% { transform: translateX(-20px); }
-}
-
-.window-box {
-  position: absolute;
-  top: 20px;
-  right: 26px;
-  width: 64px;
-  height: 64px;
-  border-radius: 16px;
-  border: 3px solid #ffffff;
-  background: rgba(255, 255, 255, 0.35);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
-.sun { width: 32px; height: 32px; background: #facc15; border-radius: 50%; box-shadow: 0 0 18px #fde047; }
-.moon { width: 28px; height: 28px; background: #fef08a; border-radius: 50%; box-shadow: 0 0 14px #fef08a; }
-
-.decor-item { position: absolute; font-size: 40px; filter: drop-shadow(0 6px 6px rgba(0,0,0,0.15)); }
-
-/* KUCING VIRTUAL EKSPRESIF & ANIMASI HIDUP */
-.pet-container {
-  position: relative;
   cursor: pointer;
-  z-index: 2;
+}
+
+.wall-decor {
+  position: relative;
+  width: 100%;
+  height: 68%;
+}
+
+/* Jendela Taman Cerah */
+.sunny-window {
+  position: absolute;
+  top: 22px;
+  right: 32px;
+  width: 86px;
+  height: 78px;
+  background: #7dd3fc;
+  border: 4px solid #ffffff;
+  border-radius: 14px;
+  overflow: hidden;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+}
+
+.win-sun {
+  position: absolute;
+  top: 10px;
+  right: 12px;
+  width: 22px;
+  height: 22px;
+  background: #facc15;
+  border-radius: 50%;
+  box-shadow: 0 0 12px #fde047;
+}
+
+.win-cloud {
+  position: absolute;
+  top: 14px;
+  left: 8px;
+  font-size: 18px;
+  animation: cloudMove 10s ease-in-out infinite;
+}
+
+@keyframes cloudMove {
+  0%, 100% { transform: translateX(0); }
+  50% { transform: translateX(14px); }
+}
+
+.win-hill {
+  position: absolute;
+  bottom: -10px;
+  left: -10px;
+  width: 110px;
+  height: 32px;
+  background: #4ade80;
+  border-radius: 50%;
+}
+
+.win-cross-v { position: absolute; left: 50%; top: 0; width: 3px; height: 100%; background: #ffffff; transform: translateX(-50%); }
+.win-cross-h { position: absolute; top: 50%; left: 0; width: 100%; height: 3px; background: #ffffff; transform: translateY(-50%); }
+
+.wall-shelf {
+  position: absolute;
+  top: 34px;
+  left: 32px;
+  background: #fde68a;
+  border-bottom: 4px solid #f59e0b;
+  padding: 4px 14px;
+  border-radius: 8px;
+  font-size: 18px;
+}
+
+/* Lantai Kayu Hangat & Karpet Hijau Mint */
+.room-floor {
+  position: absolute;
+  bottom: 0;
+  width: 100%;
+  height: 32%;
+  background: linear-gradient(180deg, #fed7aa 0%, #fdba74 100%);
+  border-top: 3px solid #fb923c;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.cozy-rug {
+  width: 65%;
+  height: 55px;
+  background: #bbf7d0;
+  border: 3px dashed #34d399;
+  border-radius: 50%;
+}
+
+.decor-item { position: absolute; font-size: 42px; filter: drop-shadow(0 6px 6px rgba(0,0,0,0.12)); z-index: 2; }
+
+/* KARAKTER KUCING SVG HIDUP */
+.cat-walker {
+  position: absolute;
+  bottom: 24px;
+  transform: translateX(-50%);
+  transition: left 0.8s ease-in-out;
+  z-index: 5;
+  cursor: pointer;
   user-select: none;
-  text-align: center;
 }
 
-.pet-avatar {
-  font-size: 78px;
-  display: inline-block;
-  filter: drop-shadow(0 8px 8px rgba(0,0,0,0.18));
-  transition: transform 0.2s;
+.mochi-svg {
+  overflow: visible;
+  filter: drop-shadow(0 6px 6px rgba(0,0,0,0.15));
 }
 
-/* Animasi Bernapas / Mengangguk Pelan */
-.idle-anim {
-  animation: catBreath 2.6s ease-in-out infinite;
+/* Animasi Bernapas & Kepala Miring Lucu */
+.cat-head {
+  transform-origin: 70px 65px;
+  animation: headTilt 3.5s ease-in-out infinite;
 }
 
-@keyframes catBreath {
-  0%, 100% { transform: scale(1, 1) translateY(0); }
-  50% { transform: scale(1.05, 0.96) translateY(2px); }
+@keyframes headTilt {
+  0%, 100% { transform: rotate(0deg) translateY(0); }
+  50% { transform: rotate(4deg) translateY(2px); }
 }
 
-/* Animasi Melompat Senang saat Dielus/Bermain */
-.jump-anim {
-  animation: catJump 0.5s ease-out;
+/* Animasi Ekor Bergoyang */
+.cat-tail {
+  transform-origin: 96px 88px;
+  animation: tailWag 2s ease-in-out infinite;
 }
 
-@keyframes catJump {
-  0% { transform: translateY(0) scale(1); }
-  40% { transform: translateY(-22px) scale(1.15) rotate(-5deg); }
-  70% { transform: translateY(-8px) scale(1.08) rotate(5deg); }
+@keyframes tailWag {
+  0%, 100% { transform: rotate(0deg); }
+  50% { transform: rotate(14deg); }
+}
+
+/* Animasi Kedip Mata Otomatis */
+.cat-eyes {
+  transform-origin: 70px 52px;
+  animation: eyeBlink 4s infinite;
+}
+
+@keyframes eyeBlink {
+  0%, 94%, 100% { transform: scaleY(1); }
+  97% { transform: scaleY(0.1); }
+}
+
+/* Animasi Lompat Senang */
+.cat-jump {
+  animation: mochiJump 0.55s ease-out;
+}
+
+@keyframes mochiJump {
+  0% { transform: translateY(0); }
+  45% { transform: translateY(-28px) scale(1.08); }
   100% { transform: translateY(0) scale(1); }
 }
 
-/* Partikel Hati & Bintang Melayang */
-.particle-area {
-  position: absolute;
-  top: -10px;
-  left: 50%;
-  transform: translateX(-50%);
-  pointer-events: none;
-}
-
+.particle-area { position: absolute; top: -15px; left: 50%; transform: translateX(-50%); pointer-events: none; }
 .floating-particle {
   position: absolute;
-  font-size: 20px;
+  font-size: 22px;
   animation: floatUp 1.2s ease-out forwards;
 }
-
 @keyframes floatUp {
   0% { opacity: 1; transform: translate(0, 0) scale(0.8); }
-  100% { opacity: 0; transform: translate(var(--tx), -55px) scale(1.3); }
+  100% { opacity: 0; transform: translate(var(--tx), -60px) scale(1.3); }
 }
 
 .pet-bubble {
   position: absolute;
-  top: -38px;
+  top: -36px;
   left: 50%;
   transform: translateX(-50%);
   background: #ffffff;
-  color: #0369a1;
-  border: 1.5px solid #7dd3fc;
+  color: #0284c7;
+  border: 2px solid #38bdf8;
   font-size: 12px;
-  font-weight: bold;
+  font-weight: 800;
   padding: 5px 14px;
-  border-radius: 14px;
+  border-radius: 16px;
   white-space: nowrap;
   box-shadow: 0 4px 12px rgba(0,0,0,0.1);
 }
 
-.pet-hint {
-  font-size: 11px;
-  font-weight: 600;
-  color: #065f46;
-  background: rgba(255, 255, 255, 0.85);
-  padding: 3px 12px;
-  border-radius: 12px;
-  margin-top: 4px;
-}
-
+/* STATUS & TOMBOL AKSI */
 .stats-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 14px; }
 .stat-box {
   background: #f0f9ff;
   padding: 12px;
   border-radius: 14px;
-  border: 1px solid #bae6fd;
+  border: 1.5px solid #bae6fd;
   font-size: 12px;
   color: #0369a1;
 }
 .stat-top { display: flex; justify-content: space-between; margin-bottom: 6px; }
-.bar-bg { width: 100%; height: 9px; background: #e2e8f0; border-radius: 6px; overflow: hidden; }
+.bar-bg { width: 100%; height: 10px; background: #e2e8f0; border-radius: 6px; overflow: hidden; }
 .bar-fill { height: 100%; transition: width 0.3s; border-radius: 6px; }
 .blue-fill { background: linear-gradient(90deg, #38bdf8, #0284c7); }
-.green-fill { background: linear-gradient(90deg, #4ade80, #10b981); }
+.green-fill { background: linear-gradient(90deg, #4ade80, #16a34a); }
 
 .action-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
 .action-btn {
-  padding: 12px;
+  padding: 13px;
   border-radius: 14px;
   font-size: 13px;
-  font-weight: 700;
+  font-weight: 800;
   cursor: pointer;
-  border: none;
   transition: transform 0.15s;
 }
 .action-btn:hover { transform: translateY(-2px); }
-.feed-btn { background: #e0f2fe; color: #0369a1; border: 1.5px solid #7dd3fc; }
-.play-btn { background: #d1fae5; color: #065f46; border: 1.5px solid #6ee7b7; }
+.feed-btn { background: #e0f2fe; color: #0369a1; border: 2px solid #7dd3fc; }
+.play-btn { background: #dcfce7; color: #15803d; border: 2px solid #86efac; }
 
 /* TOKO DEKORASI */
 .shop-list { display: flex; flex-direction: column; gap: 12px; }
@@ -391,7 +444,7 @@ h2, h1 { color: #0369a1; }
 .shop-info small { font-size: 12px; color: #64748b; }
 
 .buy-btn {
-  background: linear-gradient(135deg, #38bdf8, #34d399);
+  background: linear-gradient(135deg, #38bdf8, #10b981);
   color: #ffffff;
   border: none;
   padding: 8px 16px;
@@ -402,12 +455,68 @@ h2, h1 { color: #0369a1; }
 }
 .buy-btn:disabled { background: #cbd5e1; color: #64748b; cursor: default; }
 
-/* ARCADE MINI GAME */
-.arcade-box { max-width: 620px; margin: 0 auto; text-align: center; }
+/* ARCADE MINI GAMES */
+.game-selector { display: flex; gap: 8px; }
+.tab-pill {
+  background: #ffffff;
+  border: 1.5px solid #bae6fd;
+  color: #0284c7;
+  padding: 8px 16px;
+  border-radius: 20px;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.tab-pill.active { background: #0284c7; color: #ffffff; border-color: #0284c7; }
+
+.arcade-box { max-width: 680px; margin: 0 auto; text-align: center; }
+
+/* GAME TANGKAP IKAN */
+.catch-hud {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: #f0f9ff;
+  padding: 12px 18px;
+  border-radius: 16px;
+  border: 1.5px solid #bae6fd;
+  font-size: 15px;
+  color: #0369a1;
+}
+
+.catch-arena {
+  position: relative;
+  height: 320px;
+  background: linear-gradient(180deg, #bae6fd 0%, #e0f2fe 85%, #86efac 85%, #4ade80 100%);
+  border-radius: 18px;
+  border: 2px solid #38bdf8;
+  overflow: hidden;
+  cursor: ew-resize;
+  touch-action: none;
+}
+
+.catch-player {
+  position: absolute;
+  bottom: 14px;
+  transform: translateX(-50%);
+  font-size: 38px;
+  user-select: none;
+  pointer-events: none;
+}
+
+.falling-item {
+  position: absolute;
+  top: -30px;
+  font-size: 28px;
+  user-select: none;
+  pointer-events: none;
+}
+
+/* MEMORY CARD */
 .memory-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-top: 16px; }
 .mem-card {
   aspect-ratio: 1;
-  background: linear-gradient(135deg, #e0f2fe, #d1fae5);
+  background: linear-gradient(135deg, #e0f2fe, #dcfce7);
   border: 2px solid #7dd3fc;
   border-radius: 16px;
   font-size: 34px;
@@ -416,34 +525,31 @@ h2, h1 { color: #0369a1; }
   justify-content: center;
   cursor: pointer;
   user-select: none;
-  transition: transform 0.15s;
 }
-.mem-card:hover { transform: translateY(-2px); }
-.mem-card.flipped, .mem-card.matched { background: #ffffff; border-color: #34d399; box-shadow: 0 4px 12px rgba(52, 211, 153, 0.2); }
+.mem-card.flipped, .mem-card.matched { background: #ffffff; border-color: #34d399; }
 
-/* GALERI POLAROID LEBAR */
+/* GALERI POLAROID */
 .upload-panel { display: flex; gap: 12px; margin-bottom: 24px; align-items: center; }
 .upload-btn { width: auto; white-space: nowrap; }
 
 .polaroid-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 18px; }
 .polaroid-card {
   background: #ffffff;
-  color: #0f172a;
   padding: 12px 12px 18px 12px;
-  border-radius: 12px;
+  border-radius: 14px;
   border: 1.5px solid #bae6fd;
-  box-shadow: 0 8px 20px rgba(14, 116, 144, 0.08);
+  box-shadow: 0 8px 20px rgba(2, 132, 199, 0.08);
   position: relative;
   text-align: center;
 }
 .polaroid-card img { width: 100%; height: 160px; object-fit: cover; border-radius: 8px; }
-.polaroid-card p { font-size: 13px; font-weight: 600; margin-top: 10px; color: #0369a1; }
+.polaroid-card p { font-size: 13px; font-weight: 700; margin-top: 10px; color: #0369a1; }
 
 .del-photo {
   position: absolute;
   top: 6px;
   right: 6px;
-  background: rgba(255, 255, 255, 0.9);
+  background: #ffffff;
   color: #e11d48;
   border: 1px solid #fda4af;
   border-radius: 50%;
@@ -455,8 +561,7 @@ h2, h1 { color: #0369a1; }
 
 .hidden { display: none !important; }
 
-/* RESPONSIF UNTUK LAYAR HP */
-@media (max-width: 820px) {
+@media (max-width: 850px) {
   .dashboard-container { grid-template-columns: 1fr; }
   .room-layout-grid { grid-template-columns: 1fr; }
   .main-content { padding: 20px; }
