@@ -17,8 +17,8 @@
       <p class="subtitle">Masukkan nama panggilanmu & tanggal jadian kita...</p>
 
       <div class="input-group">
-        <label>Nama Panggilan Kamu:</label>
-        <input type="text" id="partner-name" placeholder="Ketik nama panggilanmu...">
+        <label>Nama Panggilan Kamu (Kila / Ale):</label>
+        <input type="text" id="partner-name" placeholder="Ketik Kila atau Ale...">
       </div>
 
       <div class="input-group">
@@ -40,7 +40,7 @@
         <div class="brand-icon">🌻</div>
         <div>
           <h3>Cozy Cottage</h3>
-          <p class="brand-sub">Blue Sky & Green Garden</p>
+          <p class="brand-sub" id="welcome-user-label">Halo, Selamat Datang! 💙</p>
         </div>
       </div>
 
@@ -57,7 +57,7 @@
         </div>
       </div>
 
-      <!-- COUNTER DURASI JADIAN (SUDAH BERAPA HARI) -->
+      <!-- COUNTER DURASI JADIAN -->
       <div class="love-timer-box">
         <span class="timer-label">💙 Kita Sudah Bersama Selama:</span>
         <div id="relationship-timer" class="timer-value">-- Hari -- Jam -- Mnt</div>
@@ -101,14 +101,17 @@
         <div class="page-header">
           <div>
             <h1>Ruang Bermain Si Mochi 🐾</h1>
-            <p class="subtitle">Jangan lupa check-in harian biar streak kita nggak putus ya!</p>
+            <p class="subtitle">Kedua pasangan harus check-in di hari yang sama agar api streak menyala!</p>
           </div>
           
-          <!-- AREA STREAK & CHECK-IN HARIAN -->
+          <!-- AREA DUAL CO-OP STREAK & CHECK-IN -->
           <div class="header-actions">
-            <div class="streak-pill">🔥 <span id="streak-count">0</span> Hari Streak</div>
-            <button id="checkin-btn" class="checkin-btn" onclick="doCheckIn()">✨ Check-In (+15⭐)</button>
-            <div class="pet-rank-badge" id="pet-title">Baby Mochi</div>
+            <div class="dual-status-box">
+              <span id="status-kila" class="user-chip">👩 Kila: ⏳</span>
+              <span id="status-ale" class="user-chip">🧑 Ale: ⏳</span>
+            </div>
+            <div id="streak-pill" class="streak-pill unlit">🩶 <span id="streak-count">0</span> Hari</div>
+            <button id="checkin-btn" class="checkin-btn" onclick="doCheckIn()">✨ Check-In Sekarang</button>
           </div>
         </div>
 
@@ -196,7 +199,10 @@
 
           <!-- Kolom Kanan: Toko Dekorasi -->
           <div class="panel-box">
-            <h3 class="panel-title">🛍️ Toko Dekorasi Rumah</h3>
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px;">
+              <h3 class="panel-title" style="margin: 0;">🛍️ Toko Dekorasi</h3>
+              <span class="pet-rank-badge" id="pet-title">Baby Mochi</span>
+            </div>
             <p class="panel-desc">Mainkan game di menu Arcade untuk dapat koin dan beli perabotan:</p>
             
             <div class="shop-list">

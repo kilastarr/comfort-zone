@@ -1,18 +1,21 @@
 // =================================================================
-// ⚙️ PENGATURAN LOGIN, FIREBASE & DISCORD WEBHOOK (SUDAH LENGKAP)
+// ⚙️ PENGATURAN LOGIN, FIREBASE & DISCORD WEBHOOK
 // =================================================================
 const AUTH_CONFIG = {
-  partnerNames: ["ale", "jalal", "sayang"], // Gunakan huruf kecil semua
-  anniversaryDate: "2026-06-06" // Format YYYY-MM-DD (Tanggal mulai jadian)
+  kilaNames: ["kila", "nabhita", "ila", "akhilla"], // Nama panggilan Kila
+  aleNames: ["ale", "jalal", "sayang"],             // Nama panggilan Ale
+  anniversaryDate: "2026-06-06"                     // Format YYYY-MM-DD
 };
 
-// Link Firebase Realtime Database kamu (Sudah terpasang!)
+// Link Firebase Realtime Database kamu
 const FIREBASE_DB_URL = "https://cozy-space-85bc8-default-rtdb.asia-southeast1.firebasedatabase.app/shared_room.json";
 
-// Link Discord Webhook kamu (Sudah terpasang!)
+// Link Discord Webhook kamu
 const DISCORD_WEBHOOK_URL = "https://discord.com/api/webhooks/1577309112998305882/6D1F1PLJL1JHJI40fvE-Bz0OQuFCIOsK28S35e0sGss1ELxN4APwZ0bzuNkTwNLSPnh6";
 
 // =================================================================
+
+let currentUserRole = localStorage.getItem('user_role') || null; // 'kila' atau 'ale'
 
 let gameData = {
   coins: 50,
@@ -20,7 +23,9 @@ let gameData = {
   happy: 80,
   hunger: 70,
   streak: 0,
-  lastCheckIn: null,
+  lastLitDate: null, // Tanggal terakhir api streak menyala (keduanya check-in)
+  checkinKila: null, // Tanggal terakhir Kila klik check-in
+  checkinAle: null,  // Tanggal terakhir Ale klik check-in
   decor: { plant: false, lamp: false, star: false, bed: false },
   photos: []
 };
@@ -43,7 +48,9 @@ async function loadCloudData() {
         happy: cloudData.happy ?? 80,
         hunger: cloudData.hunger ?? 70,
         streak: cloudData.streak ?? 0,
-        lastCheckIn: cloudData.lastCheckIn ?? null,
+        lastLitDate: cloudData.lastLitDate ?? null,
+        checkinKila: cloudData.checkinKila ?? null,
+        checkinAle: cloudData.checkinAle ?? null,
         decor: cloudData.decor || { plant: false, lamp: false, star: false, bed: false },
         photos: Array.isArray(cloudData.photos) ? cloudData.photos : []
       };
@@ -73,7 +80,6 @@ async function saveData() {
   }
 }
 
-// --- KIRIM NOTIFIKASI LIVE KE DISCORD ---
 function sendDiscordNotif(judul, deskripsi) {
   if (!DISCORD_WEBHOOK_URL) return;
 
@@ -91,14 +97,23 @@ function sendDiscordNotif(judul, deskripsi) {
   }).catch(err => console.log("Notif Discord dilewati:", err));
 }
 
+// --- LOGIN IDENTITAS (KILA / ALE) ---
 function checkLogin() {
   const pName = document.getElementById('partner-name').value.trim().toLowerCase();
   const dateVal = document.getElementById('anniversary-date').value;
 
-  if (AUTH_CONFIG.partnerNames.includes(pName) && dateVal === AUTH_CONFIG.anniversaryDate) {
+  let detectedRole = null;
+  if (AUTH_CONFIG.kilaNames.includes(pName)) detectedRole = 'kila';
+  else if (AUTH_CONFIG.aleNames.includes(pName)) detectedRole = 'ale';
+
+  if (detectedRole && dateVal === AUTH_CONFIG.anniversaryDate) {
+    currentUserRole = detectedRole;
     localStorage.setItem('is_logged_in', 'true');
+    localStorage.setItem('user_role', detectedRole);
     document.getElementById('login-error').classList.add('hidden');
-    sendDiscordNotif("🔑 Masuk ke Cozy Cottage!", `**${pName.toUpperCase()}** baru saja membuka ruang virtual kalian! 🌻✨`);
+    
+    const displayName = detectedRole === 'kila' ? 'Kila 👩' : 'Ale 🧑';
+    sendDiscordNotif("🔑 Login ke Cozy Cottage!", `**${displayName}** baru saja masuk ke ruang virtual kalian! 🌻✨`);
     showAppScreen();
   } else {
     document.getElementById('login-error').classList.remove('hidden');
@@ -108,6 +123,11 @@ function checkLogin() {
 async function showAppScreen() {
   document.getElementById('login-layer').classList.add('hidden');
   document.getElementById('app-layer').classList.remove('hidden');
+
+  const welcomeLabel = document.getElementById('welcome-user-label');
+  if (welcomeLabel) {
+    welcomeLabel.innerText = currentUserRole === 'kila' ? 'Halo, Kila! 👩💙' : 'Halo, Ale! 🧑💙';
+  }
   
   startRelationshipTimer();
   initMemoryGame();
@@ -119,13 +139,14 @@ async function showAppScreen() {
 
 function logout() {
   localStorage.removeItem('is_logged_in');
+  localStorage.removeItem('user_role');
   if (timerInterval) clearInterval(timerInterval);
   if (syncInterval) clearInterval(syncInterval);
   document.getElementById('app-layer').classList.add('hidden');
   document.getElementById('login-layer').classList.remove('hidden');
 }
 
-// --- COUNTER DURASI JADIAN (HARI, JAM, MENIT, DETIK) ---
+// --- COUNTER DURASI JADIAN ---
 function startRelationshipTimer() {
   const startDate = new Date(AUTH_CONFIG.anniversaryDate);
 
@@ -149,33 +170,60 @@ function startRelationshipTimer() {
   timerInterval = setInterval(updateTimer, 1000);
 }
 
-// --- CHECK-IN & STREAK HARIAN ---
-function doCheckIn() {
+// --- DUAL CO-OP CHECK-IN & STREAK (HARUS BERDUA!) ---
+async function doCheckIn() {
+  // Tarik data terbaru dulu dari Firebase biar akurat
+  await loadCloudData();
+
   const today = new Date();
   const todayStr = today.toDateString();
 
-  if (gameData.lastCheckIn === todayStr) return;
-
-  if (gameData.lastCheckIn) {
-    const lastDate = new Date(gameData.lastCheckIn);
-    const diffDays = Math.ceil(Math.abs(today - lastDate) / (1000 * 60 * 60 * 24));
-    if (diffDays === 1) {
-      gameData.streak = (gameData.streak || 0) + 1;
-    } else if (diffDays > 1) {
-      gameData.streak = 1;
-    }
-  } else {
-    gameData.streak = 1;
+  // Catat check-in sesuai siapa yang sedang login
+  if (currentUserRole === 'kila') {
+    if (gameData.checkinKila === todayStr) return;
+    gameData.checkinKila = todayStr;
+  } else if (currentUserRole === 'ale') {
+    if (gameData.checkinAle === todayStr) return;
+    gameData.checkinAle = todayStr;
   }
 
-  gameData.lastCheckIn = todayStr;
-  gameData.coins += 15;
-  gameData.xp += 10;
+  const kilaDone = gameData.checkinKila === todayStr;
+  const aleDone = gameData.checkinAle === todayStr;
 
-  showBubble(`Check-in berhasil! Streak ${gameData.streak} hari 🔥`);
-  triggerCatReaction(['🔥', '⭐', '💙']);
-  sendDiscordNotif("🔥 Daily Check-In Streak!", `Berhasil check-in hari ini! Streak kalian sekarang **${gameData.streak} Hari** berturut-turut (+15 Koin ⭐)!`);
-  saveData();
+  // Cek apakah KEDUANYA sudah check-in hari ini
+  if (kilaDone && aleDone && gameData.lastLitDate !== todayStr) {
+    if (gameData.lastLitDate) {
+      const lastDate = new Date(gameData.lastLitDate);
+      const diffDays = Math.ceil(Math.abs(today - lastDate) / (1000 * 60 * 60 * 24));
+      gameData.streak = (diffDays === 1) ? (gameData.streak || 0) + 1 : 1;
+    } else {
+      gameData.streak = 1;
+    }
+
+    gameData.lastLitDate = todayStr;
+    gameData.coins += 20;
+    gameData.xp += 15;
+
+    showBubble(`YEAY! Keduanya hadir! Streak ${gameData.streak} hari menyala 🔥`);
+    triggerCatReaction(['🔥', '💙', '⭐']);
+    sendDiscordNotif(
+      "🔥 API STREAK MENYALA!",
+      `Kila & Ale sama-sama sudah check-in hari ini! Streak kalian menyala **${gameData.streak} Hari** berturut-turut (+20 Koin ⭐)!`
+    );
+  } else {
+    // Baru salah satu yang check-in
+    const whoChecked = currentUserRole === 'kila' ? 'Kila' : 'Ale';
+    const waitingFor = currentUserRole === 'kila' ? 'Ale' : 'Kila';
+    
+    showBubble(`Check-in berhasil! Menunggu ${waitingFor} buat nyalain api ⏳`);
+    triggerCatReaction(['⏳', '💙']);
+    sendDiscordNotif(
+      `⏳ ${whoChecked} Sudah Check-In!`,
+      `**${whoChecked}** sudah hadir di Cozy Cottage hari ini! Menunggu **${waitingFor}** ikut check-in supaya api streak menyala 🔥`
+    );
+  }
+
+  await saveData();
 }
 
 // --- KUCING BERJALAN KE POSISI KLIK ---
@@ -191,7 +239,6 @@ function moveCatToClick(event) {
   showBubble("Tap tap~ 🐾");
 }
 
-// --- EKSPRESI KUCING SVG ---
 function triggerCatReaction(particleIcons) {
   const svg = document.getElementById('mochi-svg');
   const eyesNormal = document.getElementById('cat-eyes-normal');
@@ -223,14 +270,49 @@ function renderUI() {
   document.getElementById('coin-count').innerText = gameData.coins;
   document.getElementById('streak-count').innerText = gameData.streak || 0;
 
-  const checkinBtn = document.getElementById('checkin-btn');
   const todayStr = new Date().toDateString();
-  if (gameData.lastCheckIn === todayStr) {
-    checkinBtn.innerText = '✓ Sudah Check-In Hari Ini';
-    checkinBtn.disabled = true;
-  } else {
-    checkinBtn.innerText = '✨ Check-In (+15⭐)';
-    checkinBtn.disabled = false;
+  const kilaDone = gameData.checkinKila === todayStr;
+  const aleDone = gameData.checkinAle === todayStr;
+
+  // Update Chip Status Kehadiran Kila & Ale
+  const statusKilaEl = document.getElementById('status-kila');
+  const statusAleEl = document.getElementById('status-ale');
+  if (statusKilaEl) {
+    statusKilaEl.innerText = kilaDone ? '👩 Kila: ✅' : '👩 Kila: ⏳';
+    statusKilaEl.className = kilaDone ? 'user-chip checked' : 'user-chip';
+  }
+  if (statusAleEl) {
+    statusAleEl.innerText = aleDone ? '🧑 Ale: ✅' : '🧑 Ale: ⏳';
+    statusAleEl.className = aleDone ? 'user-chip checked' : 'user-chip';
+  }
+
+  // Update Status Api Streak (Menyala 🔥 vs Redup 🩶)
+  const streakPill = document.getElementById('streak-pill');
+  if (streakPill) {
+    if (kilaDone && aleDone) {
+      streakPill.className = 'streak-pill lit';
+      streakPill.innerHTML = `🔥 <span id="streak-count">${gameData.streak || 0}</span> Hari Menyala!`;
+    } else {
+      streakPill.className = 'streak-pill unlit';
+      streakPill.innerHTML = `🩶 <span id="streak-count">${gameData.streak || 0}</span> Hari (Menunggu Berdua)`;
+    }
+  }
+
+  // Update Tombol Check-In sesuai user yang sedang login
+  const checkinBtn = document.getElementById('checkin-btn');
+  const iAmDone = (currentUserRole === 'kila' && kilaDone) || (currentUserRole === 'ale' && aleDone);
+  if (checkinBtn) {
+    if (kilaDone && aleDone) {
+      checkinBtn.innerText = '🔥 Streak Hari Ini Aktif!';
+      checkinBtn.disabled = true;
+    } else if (iAmDone) {
+      const partnerName = currentUserRole === 'kila' ? 'Ale' : 'Kila';
+      checkinBtn.innerText = `⏳ Menunggu ${partnerName}...`;
+      checkinBtn.disabled = true;
+    } else {
+      checkinBtn.innerText = '✨ Check-In Sekarang';
+      checkinBtn.disabled = false;
+    }
   }
   
   const level = Math.floor(gameData.xp / 50) + 1;
@@ -263,7 +345,7 @@ function showBubble(msg) {
   const bubble = document.getElementById('pet-bubble');
   bubble.innerText = msg;
   bubble.classList.remove('hidden');
-  setTimeout(() => bubble.classList.add('hidden'), 2200);
+  setTimeout(() => bubble.classList.add('hidden'), 2400);
 }
 
 function petAction(type, event) {
@@ -563,7 +645,8 @@ function deletePhoto(index) {
 }
 
 window.onload = function() {
-  if (localStorage.getItem('is_logged_in') === 'true') {
+  if (localStorage.getItem('is_logged_in') === 'true' && localStorage.getItem('user_role')) {
+    currentUserRole = localStorage.getItem('user_role');
     showAppScreen();
   }
 };

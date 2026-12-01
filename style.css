@@ -112,7 +112,7 @@ h2, h1 { color: #0284c7; }
   border-radius: 16px;
 }
 .brand-header h3 { color: #0284c7; font-size: 19px; }
-.brand-sub { font-size: 12px; color: #16a34a; font-weight: 600; }
+.brand-sub { font-size: 12px; color: #16a34a; font-weight: 700; }
 
 .wallet-card {
   display: flex;
@@ -206,7 +206,7 @@ h2, h1 { color: #0284c7; }
   padding-bottom: 16px;
 }
 
-/* BADGE STREAK & TOMBOL CHECK-IN */
+/* DUAL CO-OP STREAK & CHECK-IN */
 .header-actions {
   display: flex;
   align-items: center;
@@ -214,14 +214,50 @@ h2, h1 { color: #0284c7; }
   flex-wrap: wrap;
 }
 
+.dual-status-box {
+  display: flex;
+  gap: 6px;
+  background: #ffffff;
+  padding: 5px 10px;
+  border-radius: 20px;
+  border: 1.5px solid #bae6fd;
+}
+
+.user-chip {
+  font-size: 12px;
+  font-weight: 700;
+  color: #475569;
+  padding: 2px 8px;
+  border-radius: 12px;
+  background: #f1f5f9;
+}
+
+.user-chip.checked {
+  background: #dcfce7;
+  color: #15803d;
+}
+
 .streak-pill {
-  background: #fef3c7;
-  border: 1.5px solid #f59e0b;
-  color: #b45309;
   padding: 7px 14px;
   border-radius: 20px;
   font-size: 13px;
   font-weight: 800;
+  transition: all 0.3s;
+}
+
+/* Api Belum Menyala (Menunggu Keduanya) */
+.streak-pill.unlit {
+  background: #f1f5f9;
+  border: 1.5px solid #cbd5e1;
+  color: #64748b;
+}
+
+/* Api Menyala Terang (Keduanya Sudah Check-In!) */
+.streak-pill.lit {
+  background: #fef3c7;
+  border: 1.5px solid #f59e0b;
+  color: #b45309;
+  box-shadow: 0 0 14px rgba(245, 158, 11, 0.35);
 }
 
 .checkin-btn {
@@ -249,9 +285,9 @@ h2, h1 { color: #0284c7; }
   background: #dcfce7;
   border: 1.5px solid #4ade80;
   color: #15803d;
-  padding: 7px 16px;
+  padding: 5px 14px;
   border-radius: 20px;
-  font-size: 13px;
+  font-size: 12px;
   font-weight: 800;
 }
 
