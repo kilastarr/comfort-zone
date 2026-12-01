@@ -25,7 +25,6 @@ function saveData() {
   renderUI();
 }
 
-// --- KIRIM NOTIFIKASI REAL-TIME KE DISCORD ---
 function sendDiscordNotif(judul, deskripsi) {
   if (!DISCORD_WEBHOOK_URL || DISCORD_WEBHOOK_URL.includes("TEMPEL_URL")) return;
 
@@ -36,14 +35,13 @@ function sendDiscordNotif(judul, deskripsi) {
       embeds: [{
         title: judul,
         description: deskripsi,
-        color: 8246268,
-        footer: { text: "Cozy Space Live Update 💙" }
+        color: 3654813,
+        footer: { text: "Cozy Space Live Update 🌿💙" }
       }]
     })
   }).catch(err => console.log("Notif Discord dilewati:", err));
 }
 
-// --- LOGIN & LOGOUT ---
 function checkLogin() {
   const pName = document.getElementById('partner-name').value.trim().toLowerCase();
   const dateVal = document.getElementById('anniversary-date').value;
@@ -72,7 +70,6 @@ function logout() {
   document.getElementById('login-layer').classList.remove('hidden');
 }
 
-// --- SIKLUS SIANG & MALAM OTOMATIS ---
 function updateDayNightCycle() {
   const hour = new Date().getHours();
   const stage = document.getElementById('room-stage');
@@ -89,7 +86,44 @@ function updateDayNightCycle() {
   }
 }
 
-// --- RENDER TAMPILAN GAME & PET ---
+// --- EKSPRESI WAJAH KUCING OTOMATIS ---
+function getBaseCatEmoji(level) {
+  if (gameData.hunger < 30) return '😿'; // Sedih kalau lapar
+  if (gameData.happy < 40) return '😾'; // Cemberut kalau bosan
+  if (level >= 5) return '🦁';
+  if (level >= 3) return '😸';
+  return '🐱';
+}
+
+function triggerCatReaction(tempEmoji, particleIcons) {
+  const avatar = document.getElementById('pet-avatar');
+  const level = Math.floor(gameData.xp / 50) + 1;
+
+  // Ubah ekspresi wajah sementara & lompat senang
+  avatar.innerText = tempEmoji;
+  avatar.classList.remove('idle-anim');
+  void avatar.offsetWidth; // reset animasi
+  avatar.classList.add('jump-anim');
+
+  // Munculkan partikel hati/bintang melayang
+  const area = document.getElementById('particle-area');
+  particleIcons.forEach((icon, i) => {
+    const p = document.createElement('span');
+    p.className = 'floating-particle';
+    p.innerText = icon;
+    p.style.setProperty('--tx', `${(i - 1) * 28}px`);
+    area.appendChild(p);
+    setTimeout(() => p.remove(), 1200);
+  });
+
+  // Kembalikan ke ekspresi normal setelah 1.4 detik
+  setTimeout(() => {
+    avatar.classList.remove('jump-anim');
+    avatar.classList.add('idle-anim');
+    avatar.innerText = getBaseCatEmoji(level);
+  }, 1400);
+}
+
 function renderUI() {
   document.getElementById('coin-count').innerText = gameData.coins;
   
@@ -98,20 +132,15 @@ function renderUI() {
   
   const avatar = document.getElementById('pet-avatar');
   const title = document.getElementById('pet-title');
-  if (level >= 5) {
-    avatar.innerText = '🦁';
-    title.innerText = 'King Cat';
-  } else if (level >= 3) {
-    avatar.innerText = '🐈';
-    title.innerText = 'Fluffy Cat';
-  } else {
-    avatar.innerText = '🐱';
-    title.innerText = 'Kitten';
-  }
+  avatar.innerText = getBaseCatEmoji(level);
 
-  document.getElementById('happy-val').innerText = gameData.happy;
+  if (level >= 5) title.innerText = 'King Cat 👑';
+  else if (level >= 3) title.innerText = 'Happy Cat 🌿';
+  else title.innerText = 'Little Kitten 🐾';
+
+  document.getElementById('happy-val').innerText = gameData.happy + '%';
   document.getElementById('happy-bar').style.width = gameData.happy + '%';
-  document.getElementById('hunger-val').innerText = gameData.hunger;
+  document.getElementById('hunger-val').innerText = gameData.hunger + '%';
   document.getElementById('hunger-bar').style.width = gameData.hunger + '%';
 
   ['plant', 'lamp', 'star'].forEach(item => {
@@ -127,12 +156,11 @@ function renderUI() {
   renderGallery();
 }
 
-// --- INTERAKSI VIRTUAL PET ---
 function showBubble(msg) {
   const bubble = document.getElementById('pet-bubble');
   bubble.innerText = msg;
   bubble.classList.remove('hidden');
-  setTimeout(() => bubble.classList.add('hidden'), 2000);
+  setTimeout(() => bubble.classList.add('hidden'), 2200);
 }
 
 function petAction(type) {
@@ -141,23 +169,27 @@ function petAction(type) {
   if (type === 'pet') {
     gameData.happy = Math.min(100, gameData.happy + 5);
     gameData.xp += 5;
-    const quotes = ["Purrr~ Sayang kamu 💙", "Hehe geli tau!", "Jangan capek-capek ya!", "Meow! 🥰"];
+    const quotes = ["Purrr~ Sayang kamu 💙", "Hehe geli tau! 😻", "Semangat terus yaa! 🌿", "Meow! Peluk jauh 🥰"];
     showBubble(quotes[Math.floor(Math.random() * quotes.length)]);
+    triggerCatReaction('😻', ['💙', '💚', '✨']);
   } else if (type === 'feed') {
     if (gameData.coins < 10) {
-      showBubble("Koin kurang! Main game dulu yuk 🎮");
+      showBubble("Koin kurang! Main di Arcade dulu yuk 🎮");
+      triggerCatReaction('😿', ['💧']);
       return;
     }
     gameData.coins -= 10;
     gameData.hunger = Math.min(100, gameData.hunger + 25);
     gameData.xp += 15;
-    showBubble("Nyam nyam enak! 🐟✨");
+    showBubble("Nyam nyam ikan enak! 🐟✨");
+    triggerCatReaction('😽', ['🐟', '💙', '⭐']);
     sendDiscordNotif("🐟 Kucing Virtual Dikasih Makan!", "Kucing kalian baru saja dikasih makan dan kenyangnya naik! 💙");
   } else if (type === 'play') {
     gameData.happy = Math.min(100, gameData.happy + 15);
     gameData.hunger = Math.max(0, gameData.hunger - 10);
     gameData.xp += 10;
-    showBubble("Asyik main bareng! 🧶");
+    showBubble("Yeay main benang wol! 🧶");
+    triggerCatReaction('😹', ['🧶', '💚', '✨']);
   }
 
   const newLevel = Math.floor(gameData.xp / 50) + 1;
@@ -168,30 +200,31 @@ function petAction(type) {
   saveData();
 }
 
-// --- TOKO DEKORASI ---
 function buyDecor(item, price, itemName) {
   if (gameData.coins >= price && !gameData.decor[item]) {
     gameData.coins -= price;
     gameData.decor[item] = true;
-    showBubble("Yeay kamar makin bagus! 🏡✨");
+    showBubble("Yeay kamar makin cantik! 🏡✨");
+    triggerCatReaction('😻', ['✨', '💚', '💙']);
     sendDiscordNotif("🛍️ Dekorasi Kamar Baru!", `Baru saja membeli **${itemName}** untuk mempercantik kamar Cozy Space! ✨`);
     saveData();
   } else {
     showBubble("Koin belum cukup ⭐");
+    triggerCatReaction('😿', ['⭐']);
   }
 }
 
-// --- NAVIGASI TAB ---
-function switchTab(tabName, btnEl) {
-  document.querySelectorAll('.tab-content').forEach(el => el.classList.add('hidden'));
-  document.querySelectorAll('.tab-btn').forEach(el => el.classList.remove('active'));
+// --- NAVIGASI HALAMAN DASHBOARD ---
+function switchPage(pageName, btnEl) {
+  document.querySelectorAll('.page-view').forEach(el => el.classList.add('hidden'));
+  document.querySelectorAll('.nav-item').forEach(el => el.classList.remove('active'));
   
-  document.getElementById(`tab-${tabName}`).classList.remove('hidden');
+  document.getElementById(`page-${pageName}`).classList.remove('hidden');
   btnEl.classList.add('active');
 }
 
 // --- MINI GAME: MEMORY CARD ---
-const cardIcons = ['💙', '🌙', '🧸', '🎧', '🌊', '⭐'];
+const cardIcons = ['💙', '🌿', '🧸', '🎧', '🌊', '⭐'];
 let cards = [];
 let flippedCards = [];
 let matchedCount = 0;
@@ -249,7 +282,7 @@ function flipCard(card) {
   }
 }
 
-// --- GALERI FOTO KENANGAN (DENGAN KOMPRESI OTOMATIS) ---
+// --- GALERI FOTO KENANGAN ---
 function handlePhotoUpload(event) {
   const file = event.target.files[0];
   if (!file) return;
@@ -262,7 +295,7 @@ function handlePhotoUpload(event) {
     const img = new Image();
     img.onload = function() {
       const canvas = document.createElement('canvas');
-      const maxWidth = 300;
+      const maxWidth = 400;
       const scale = maxWidth / img.width;
       canvas.width = maxWidth;
       canvas.height = img.height * scale;
@@ -270,7 +303,7 @@ function handlePhotoUpload(event) {
       const ctx = canvas.getContext('2d');
       ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
 
-      const compressedDataUrl = canvas.toDataURL('image/jpeg', 0.7);
+      const compressedDataUrl = canvas.toDataURL('image/jpeg', 0.75);
       gameData.photos.unshift({ src: compressedDataUrl, caption: caption });
       captionInput.value = '';
       saveData();
@@ -303,7 +336,6 @@ function deletePhoto(index) {
   saveData();
 }
 
-// Cek Status Login saat halaman dibuka
 window.onload = function() {
   if (localStorage.getItem('is_logged_in') === 'true') {
     showAppScreen();
