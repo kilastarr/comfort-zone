@@ -2,7 +2,7 @@
 // ⚙️ PENGATURAN LOGIN & DISCORD WEBHOOK (UBAH DI SINI)
 // =================================================================
 const AUTH_CONFIG = {
-  partnerNames: ["ale", "jalal", "sayang"], // Gunakan huruf kecil semua
+  partnerNames: ["ale", "jalal", "sayang", "kila"], // Gunakan huruf kecil semua
   anniversaryDate: "2026-06-06" // Format YYYY-MM-DD (Tanggal mulai jadian)
 };
 
