@@ -44,6 +44,7 @@
         </div>
       </div>
 
+      <!-- Koin & Level -->
       <div class="wallet-card">
         <div class="wallet-item">
           <span>Koin Bintang</span>
@@ -54,6 +55,12 @@
           <span>Level Kucing</span>
           <strong>Lv.<span id="pet-level">1</span></strong>
         </div>
+      </div>
+
+      <!-- COUNTER DURASI JADIAN (SUDAH BERAPA HARI) -->
+      <div class="love-timer-box">
+        <span class="timer-label">💙 Kita Sudah Bersama Selama:</span>
+        <div id="relationship-timer" class="timer-value">-- Hari -- Jam -- Mnt</div>
       </div>
 
       <nav class="side-nav">
@@ -94,16 +101,21 @@
         <div class="page-header">
           <div>
             <h1>Ruang Bermain Si Mochi 🐾</h1>
-            <p class="subtitle">Klik lantai kamar untuk memanggilnya berjalan, atau klik tubuhnya untuk mengelus!</p>
+            <p class="subtitle">Jangan lupa check-in harian biar streak kita nggak putus ya!</p>
           </div>
-          <div class="pet-rank-badge" id="pet-title">Baby Mochi</div>
+          
+          <!-- AREA STREAK & CHECK-IN HARIAN -->
+          <div class="header-actions">
+            <div class="streak-pill">🔥 <span id="streak-count">0</span> Hari Streak</div>
+            <button id="checkin-btn" class="checkin-btn" onclick="doCheckIn()">✨ Check-In (+15⭐)</button>
+            <div class="pet-rank-badge" id="pet-title">Baby Mochi</div>
+          </div>
         </div>
 
         <div class="room-layout-grid">
           <!-- Area Kamar 2.5D Interaktif -->
           <div class="panel-box room-panel">
             <div id="room-stage" class="room-stage" onclick="moveCatToClick(event)">
-              <!-- Dinding & Jendela Pemandangan Taman -->
               <div class="wall-decor">
                 <div class="sunny-window">
                   <div class="win-sun"></div>
@@ -115,12 +127,11 @@
                 <div class="wall-shelf">📚 🪴 🧸</div>
               </div>
 
-              <!-- Lantai Kayu & Karpet Pastel -->
               <div class="room-floor">
                 <div class="cozy-rug"></div>
               </div>
 
-              <!-- Dekorasi yang Terbeli (Rapi & Proporsional) -->
+              <!-- Dekorasi yang Terbeli -->
               <div class="decor-layer">
                 <span id="decor-plant" class="decor-item item-plant hidden">🪴</span>
                 <span id="decor-lamp" class="decor-item item-sofa hidden">🛋️</span>
@@ -250,7 +261,6 @@
           </div>
         </div>
 
-        <!-- GAME 1: TANGKAP IKAN & BINTANG -->
         <div id="arcade-catch" class="panel-box arcade-box">
           <div class="catch-hud">
             <span>Skor: <b id="catch-score">0</b></span>
@@ -264,7 +274,6 @@
           </div>
         </div>
 
-        <!-- GAME 2: MEMORY CARD -->
         <div id="arcade-memory" class="panel-box arcade-box hidden">
           <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;">
             <p class="panel-desc" style="margin: 0;">Cocokkan semua kartu untuk dapat <b>+30 Koin ⭐</b>!</p>

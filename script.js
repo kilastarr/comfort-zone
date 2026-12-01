@@ -3,7 +3,7 @@
 // =================================================================
 const AUTH_CONFIG = {
   partnerNames: ["ale", "jalal", "sayang"], // Gunakan huruf kecil semua
-  anniversaryDate: "2026-06-06" // Format YYYY-MM-DD
+  anniversaryDate: "2026-06-06" // Format YYYY-MM-DD (Tanggal mulai jadian)
 };
 
 // Tempel URL Webhook Discord kamu di dalam tanda kutip di bawah ini:
@@ -16,9 +16,13 @@ let gameData = JSON.parse(localStorage.getItem('cozy_space_data')) || {
   xp: 0,
   happy: 80,
   hunger: 70,
+  streak: 0,
+  lastCheckIn: null,
   decor: { plant: false, lamp: false, star: false, bed: false },
   photos: []
 };
+
+let timerInterval = null;
 
 function saveData() {
   localStorage.setItem('cozy_space_data', JSON.stringify(gameData));
@@ -59,14 +63,69 @@ function checkLogin() {
 function showAppScreen() {
   document.getElementById('login-layer').classList.add('hidden');
   document.getElementById('app-layer').classList.remove('hidden');
+  startRelationshipTimer();
   renderUI();
   initMemoryGame();
 }
 
 function logout() {
   localStorage.removeItem('is_logged_in');
+  if (timerInterval) clearInterval(timerInterval);
   document.getElementById('app-layer').classList.add('hidden');
   document.getElementById('login-layer').classList.remove('hidden');
+}
+
+// --- COUNTER DURASI JADIAN (HARI, JAM, MENIT, DETIK) ---
+function startRelationshipTimer() {
+  const startDate = new Date(AUTH_CONFIG.anniversaryDate);
+
+  function updateTimer() {
+    const now = new Date();
+    const diffTime = Math.abs(now - startDate);
+
+    const days = Math.floor(diffTime / (1000 * 60 * 60 * 24));
+    const hours = Math.floor((diffTime / (1000 * 60 * 60)) % 24);
+    const minutes = Math.floor((diffTime / (1000 * 60)) % 60);
+    const seconds = Math.floor((diffTime / 1000) % 60);
+
+    const timerEl = document.getElementById('relationship-timer');
+    if (timerEl) {
+      timerEl.innerText = `${days} Hari ${hours} Jam ${minutes} Mnt ${seconds} Detik`;
+    }
+  }
+
+  updateTimer();
+  if (timerInterval) clearInterval(timerInterval);
+  timerInterval = setInterval(updateTimer, 1000);
+}
+
+// --- CHECK-IN & STREAK HARIAN ---
+function doCheckIn() {
+  const today = new Date();
+  const todayStr = today.toDateString();
+
+  if (gameData.lastCheckIn === todayStr) return;
+
+  if (gameData.lastCheckIn) {
+    const lastDate = new Date(gameData.lastCheckIn);
+    const diffDays = Math.ceil(Math.abs(today - lastDate) / (1000 * 60 * 60 * 24));
+    if (diffDays === 1) {
+      gameData.streak = (gameData.streak || 0) + 1;
+    } else if (diffDays > 1) {
+      gameData.streak = 1;
+    }
+  } else {
+    gameData.streak = 1;
+  }
+
+  gameData.lastCheckIn = todayStr;
+  gameData.coins += 15;
+  gameData.xp += 10;
+
+  showBubble(`Check-in berhasil! Streak ${gameData.streak} hari 🔥`);
+  triggerCatReaction(['🔥', '⭐', '💙']);
+  sendDiscordNotif("🔥 Daily Check-In Streak!", `Berhasil check-in hari ini! Streak kalian sekarang **${gameData.streak} Hari** berturut-turut (+15 Koin ⭐)!`);
+  saveData();
 }
 
 // --- KUCING BERJALAN KE POSISI KLIK ---
@@ -76,7 +135,6 @@ function moveCatToClick(event) {
   const rect = stage.getBoundingClientRect();
   
   let clickX = event.clientX - rect.left;
-  // Batasi agar kucing tidak keluar dari pinggir ruangan
   clickX = Math.max(65, Math.min(rect.width - 65, clickX));
   
   walker.style.left = clickX + 'px';
@@ -89,14 +147,12 @@ function triggerCatReaction(particleIcons) {
   const eyesNormal = document.getElementById('cat-eyes-normal');
   const eyesHappy = document.getElementById('cat-eyes-happy');
 
-  // Ubah mata jadi melengkung senang (^ ^) & lompat
   eyesNormal.classList.add('hidden');
   eyesHappy.classList.remove('hidden');
   svg.classList.remove('cat-jump');
   void svg.offsetWidth;
   svg.classList.add('cat-jump');
 
-  // Munculkan partikel melayang
   const area = document.getElementById('particle-area');
   particleIcons.forEach((icon, i) => {
     const p = document.createElement('span');
@@ -115,6 +171,18 @@ function triggerCatReaction(particleIcons) {
 
 function renderUI() {
   document.getElementById('coin-count').innerText = gameData.coins;
+  document.getElementById('streak-count').innerText = gameData.streak || 0;
+
+  // Cek tombol check-in harian
+  const checkinBtn = document.getElementById('checkin-btn');
+  const todayStr = new Date().toDateString();
+  if (gameData.lastCheckIn === todayStr) {
+    checkinBtn.innerText = '✓ Sudah Check-In Hari Ini';
+    checkinBtn.disabled = true;
+  } else {
+    checkinBtn.innerText = '✨ Check-In (+15⭐)';
+    checkinBtn.disabled = false;
+  }
   
   const level = Math.floor(gameData.xp / 50) + 1;
   document.getElementById('pet-level').innerText = level;
@@ -150,7 +218,7 @@ function showBubble(msg) {
 }
 
 function petAction(type, event) {
-  if (event) event.stopPropagation(); // Supaya tidak memicu pindah posisi saat mengelus
+  if (event) event.stopPropagation();
   const oldLevel = Math.floor(gameData.xp / 50) + 1;
 
   if (type === 'pet') {
@@ -218,7 +286,7 @@ function switchArcadeGame(gameName, btnEl) {
   btnEl.classList.add('active');
 }
 
-// --- GAME 1: TANGKAP IKAN & BINTANG (INTERAKTIF) ---
+// --- GAME 1: TANGKAP IKAN & BINTANG ---
 let catchInterval = null;
 let spawnInterval = null;
 let catchScore = 0;
@@ -294,7 +362,6 @@ function spawnFallingItem() {
     posY += 5;
     el.style.top = posY + 'px';
 
-    // Cek Tabrakan dengan Keranjang Kucing
     const itemRect = el.getBoundingClientRect();
     const playerRect = player.getBoundingClientRect();
 
