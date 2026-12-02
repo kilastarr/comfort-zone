@@ -11,27 +11,47 @@ const FIREBASE_DB_URL = "https://cozy-space-85bc8-default-rtdb.asia-southeast1.f
 const DISCORD_WEBHOOK_URL = "https://discord.com/api/webhooks/1577309112998305882/6D1F1PLJL1JHJI40fvE-Bz0OQuFCIOsK28S35e0sGss1ELxN4APwZ0bzuNkTwNLSPnh6";
 
 // =================================================================
-// 📚 BANK SOAL KUIS & TANTANGAN BAWAAN (ROTASI TERUS-MENERUS)
+// 📚 BANK SOAL KUIS & TANTANGAN (TANPA EMOJI BERLEBIH)
 // =================================================================
 const DEFAULT_QUIZZES = [
-  { q: "Kalau malem minggu santai, enaknya ngapain bareng?", a: "🎮 Mabar Roblox / Minecraft", b: "🎬 Nonton Film / Drakor Bareng" },
-  { q: "Minuman favorit buat nemenin nugas atau begadang?", a: "☕ Kopi Susu Gula Aren", b: "🍵 Matcha / Cokelat Dingin" },
-  { q: "Kalau liburan berdua nanti, lebih pilih ke mana?", a: "🌊 Pantai & Sunset", b: "⛰️ Pegunungan Sejuk & Camping" },
-  { q: "Tipe kencan jajan paling asyik menurut kita?", a: "🍜 Makan Berat (Mie / Nasgor)", b: "🍦 Jajan Cemilan & Es Krim" },
-  { q: "Kalau lagi kangen banget pas LDR, paling butuh apa?", a: "📞 Telepon / Sleepcall Lama", b: "📸 Kirim Pap & VN Lucu" },
-  { q: "Hewan peliharaan impian kita di masa depan?", a: "🐱 Kucing Gembul kayak Mochi", b: "🐶 Anjing Kecil yang Aktif" },
-  { q: "Lebih suka bangun pagi-pagi atau begadang ngobrol?", a: "☀️ Tim Bangun Pagi", b: "🌙 Tim Begadang Ngobrol" },
-  { q: "Kalau main game berdua, lebih suka game yang gimana?", a: "🏡 Bangun Rumah Santai (Heartopia)", b: "⚔️ Petualangan & Tantangan Seru" }
+  { q: "Kalau malam minggu santai, enaknya ngapain bareng?", a: "Mabar Roblox / Minecraft", b: "Nonton Film / Drakor Bareng" },
+  { q: "Minuman favorit buat nemenin nugas atau begadang?", a: "Kopi Susu Gula Aren", b: "Matcha / Cokelat Dingin" },
+  { q: "Kalau liburan berdua nanti, lebih pilih ke mana?", a: "Pantai & Sunset", b: "Pegunungan & Camping" },
+  { q: "Tipe kencan jajan paling pas menurut kita?", a: "Makan Berat (Mie / Nasgor)", b: "Jajan Cemilan & Es Krim" },
+  { q: "Kalau lagi kangen pas berjauhan, paling butuh apa?", a: "Telepon / Ngobrol Lama", b: "Kirim Foto & Pesan Suara" },
+  { q: "Hewan peliharaan impian kita di masa depan?", a: "Kucing Gembul seperti Mochi", b: "Anjing Kecil yang Aktif" },
+  { q: "Lebih suka bangun pagi atau begadang ngobrol?", a: "Tim Bangun Pagi", b: "Tim Begadang Ngobrol" },
+  { q: "Kalau main game berdua, lebih suka gaya bermain seperti apa?", a: "Bangun Rumah Santai", b: "Petualangan & Tantangan" }
 ];
 
 const DEFAULT_QUESTS = [
-  "Kirim 1 foto langit atau pemandangan di sekitarmu sekarang ke Album Polaroid 📸",
-  "Kalahkan skor Tangkap Ikan di menu Arcade minimal skor 40 🐟",
-  "Kirim pesan suara (VN) ke WhatsApp/Discord bilang 1 hal yang kamu syukuri hari ini 🎙️",
-  "Kasih makan si Mochi ikan segar dan elus dia sampai kenyang 100% 🐱",
-  "Selesaikan permainan Tebak Kartu di menu Arcade sampai menang 🃏",
-  "Tulis 1 pertanyaan Kuis Tebak Pikiran buatanmu sendiri untuk pasanganmu 🧠",
-  "Ceritakan 1 momen paling lucu yang pernah kita alami bareng di chat 💬"
+  "Unggah 1 foto langit atau pemandangan di sekitarmu sekarang ke Album Polaroid.",
+  "Raih skor minimal 40 di permainan Tangkap Ikan.",
+  "Kirim pesan suara singkat yang menceritakan 1 hal baik hari ini.",
+  "Beri makan Mochi dan ajak bermain sampai suasana hatinya penuh 100%.",
+  "Selesaikan permainan Kartu Memori sampai semua pasangan terbuka.",
+  "Buat 1 pertanyaan Tebak Pikiran baru untuk pasanganmu.",
+  "Ceritakan kembali 1 momen paling berkesan yang pernah kita lewati bersama."
+];
+
+// --- IKON SVG UNTUK MINI-GAME & KEBUN ---
+const SVG_ASSETS = {
+  fish: `<svg width="28" height="28" viewBox="0 0 24 24" fill="#8AB097" stroke="#365940" stroke-width="1.8"><path d="M6.5 12c.94-3.46 4.94-6 8.5-6 3.56 0 6.06 2.54 7 6-.94 3.47-3.44 6-7 6s-7.56-2.53-8.5-6Z"/><path d="M7 10.67C7 8 5.58 5.97 2.73 5.5c-1 1.5-1 5 .23 6.5-1.24 1.5-1.24 5-.23 6.5C5.58 18.03 7 16 7 13.33"/></svg>`,
+  star: `<svg width="26" height="26" viewBox="0 0 24 24" fill="#E9C46A" stroke="#9C7A24" stroke-width="1.8"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>`,
+  cactus: `<svg width="26" height="26" viewBox="0 0 24 24" fill="#C86D51" stroke="#8C432D" stroke-width="1.8"><path d="M12 2v20"/><path d="M12 10H8a2 2 0 0 1-2-2V6"/><path d="M12 14h4a2 2 0 0 0 2-2v-2"/></svg>`,
+  flowerStage1: `<svg width="80" height="95" viewBox="0 0 80 95" fill="none"><path d="M26 66h28l-4 22H30l-4-22z" fill="#C86D51" stroke="#8C432D" stroke-width="1.8"/><rect x="24" y="61" width="32" height="5" rx="2" fill="#D98266" stroke="#8C432D" stroke-width="1.8"/><path d="M40 61V48c-5 0-9-4-9-9 5 0 9 4 9 9Z" fill="#6FA37E" stroke="#365940" stroke-width="1.8"/></svg>`,
+  flowerStage2: `<svg width="80" height="95" viewBox="0 0 80 95" fill="none"><path d="M26 66h28l-4 22H30l-4-22z" fill="#C86D51" stroke="#8C432D" stroke-width="1.8"/><rect x="24" y="61" width="32" height="5" rx="2" fill="#D98266" stroke="#8C432D" stroke-width="1.8"/><path d="M40 61V34" stroke="#365940" stroke-width="2.2"/><path d="M40 48c-8 0-14-5-14-12 8 0 14 5 14 12Z" fill="#6FA37E" stroke="#365940" stroke-width="1.8"/><path d="M40 42c8 0 14-5 14-12-8 0-14 5-14 12Z" fill="#4D7C5D" stroke="#365940" stroke-width="1.8"/></svg>`,
+  flowerStage3: `<svg width="80" height="95" viewBox="0 0 80 95" fill="none"><path d="M26 66h28l-4 22H30l-4-22z" fill="#C86D51" stroke="#8C432D" stroke-width="1.8"/><rect x="24" y="61" width="32" height="5" rx="2" fill="#D98266" stroke="#8C432D" stroke-width="1.8"/><path d="M40 61V26" stroke="#365940" stroke-width="2.2"/><path d="M40 48c-8 0-14-5-14-12 8 0 14 5 14 12Z" fill="#6FA37E" stroke="#365940" stroke-width="1.8"/><path d="M40 44c8 0 14-5 14-12-8 0-14 5-14 12Z" fill="#4D7C5D" stroke="#365940" stroke-width="1.8"/><path d="M33 26c0-6 3-11 7-11s7 5 7 11H33z" fill="#E9C46A" stroke="#9C7A24" stroke-width="1.8"/></svg>`,
+  flowerStage4: `<svg width="80" height="95" viewBox="0 0 80 95" fill="none"><path d="M26 66h28l-4 22H30l-4-22z" fill="#C86D51" stroke="#8C432D" stroke-width="1.8"/><rect x="24" y="61" width="32" height="5" rx="2" fill="#D98266" stroke="#8C432D" stroke-width="1.8"/><path d="M40 61V26" stroke="#365940" stroke-width="2.2"/><path d="M40 48c-8 0-14-5-14-12 8 0 14 5 14 12Z" fill="#6FA37E" stroke="#365940" stroke-width="1.8"/><path d="M40 44c8 0 14-5 14-12-8 0-14 5-14 12Z" fill="#4D7C5D" stroke="#365940" stroke-width="1.8"/><circle cx="40" cy="20" r="13" fill="#E9C46A" stroke="#9C7A24" stroke-width="1.8"/><circle cx="40" cy="20" r="6" fill="#8C5E35"/></svg>`
+};
+
+const MEMORY_SVGS = [
+  `<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>`,
+  `<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 22v-9"/><path d="M12 13c-3 0-6-2.5-6-6 3.5 0 6 2.5 6 6Z"/><path d="M12 13c3 0 6-2.5 6-6-3.5 0-6 2.5-6 6Z"/></svg>`,
+  `<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/></svg>`,
+  `<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>`,
+  `<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M18 8h1a4 4 0 0 1 0 8h-1"/><path d="M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z"/><line x1="6" y1="1" x2="6" y2="4"/><line x1="10" y1="1" x2="10" y2="4"/><line x1="14" y1="1" x2="14" y2="4"/></svg>`,
+  `<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>`
 ];
 
 let currentUserRole = localStorage.getItem('user_role') || null;
@@ -47,18 +67,15 @@ let gameData = {
   checkinAle: null,
   decor: { plant: false, lamp: false, star: false, bed: false },
   photos: [],
-  // Kebun Bunga Co-Op
   flowerGrowth: 0,
   harvestCount: 0,
-  lastWaterDate: null, // Kila
-  lastSunDate: null,   // Ale
-  // Kuis Tebak Pikiran
+  lastWaterDate: null,
+  lastSunDate: null,
   activeQuiz: DEFAULT_QUIZZES[0],
   quizAnsKila: null,
   quizAnsAle: null,
   quizRewarded: false,
   customQuizzes: [],
-  // Tantangan Harian
   activeQuest: DEFAULT_QUESTS[0],
   questCompleted: false,
   customQuests: []
@@ -68,7 +85,7 @@ let timerInterval = null;
 let syncInterval = null;
 let isSaving = false;
 
-// --- SINKRONISASI REAL-TIME KE FIREBASE CLOUD ---
+// --- SINKRONISASI REAL-TIME KE FIREBASE ---
 async function loadCloudData() {
   if (isSaving) return;
   try {
@@ -134,14 +151,14 @@ function sendDiscordNotif(judul, deskripsi) {
       embeds: [{
         title: judul,
         description: deskripsi,
-        color: 3849464,
-        footer: { text: "Cozy Cottage Live Update 🌿💙" }
+        color: 5078109,
+        footer: { text: "Cozy Cottage • Live Update" }
       }]
     })
   }).catch(err => console.log("Notif Discord dilewati:", err));
 }
 
-// --- LOGIN IDENTITAS (KILA / ALE) ---
+// --- LOGIN IDENTITAS ---
 function checkLogin() {
   const pName = document.getElementById('partner-name').value.trim().toLowerCase();
   const dateVal = document.getElementById('anniversary-date').value;
@@ -156,8 +173,8 @@ function checkLogin() {
     localStorage.setItem('user_role', detectedRole);
     document.getElementById('login-error').classList.add('hidden');
     
-    const displayName = detectedRole === 'kila' ? 'Kila 👩' : 'Ale 🧑';
-    sendDiscordNotif("🔑 Login ke Cozy Cottage!", `**${displayName}** baru saja masuk ke ruang virtual kalian! 🌻✨`);
+    const displayName = detectedRole === 'kila' ? 'Kila' : 'Ale';
+    sendDiscordNotif("Masuk ke Cozy Cottage", `**${displayName}** baru saja membuka ruang virtual.`);
     showAppScreen();
   } else {
     document.getElementById('login-error').classList.remove('hidden');
@@ -170,7 +187,7 @@ async function showAppScreen() {
 
   const welcomeLabel = document.getElementById('welcome-user-label');
   if (welcomeLabel) {
-    welcomeLabel.innerText = currentUserRole === 'kila' ? 'Halo, Kila! 👩💙' : 'Halo, Ale! 🧑💙';
+    welcomeLabel.innerText = currentUserRole === 'kila' ? 'Halo, Kila' : 'Halo, Ale';
   }
   
   startRelationshipTimer();
@@ -190,7 +207,7 @@ function logout() {
   document.getElementById('login-layer').classList.remove('hidden');
 }
 
-// --- COUNTER DURASI JADIAN ---
+// --- COUNTER DURASI BERSAMA ---
 function startRelationshipTimer() {
   const startDate = new Date(AUTH_CONFIG.anniversaryDate);
   function updateTimer() {
@@ -203,7 +220,7 @@ function startRelationshipTimer() {
 
     const timerEl = document.getElementById('relationship-timer');
     if (timerEl) {
-      timerEl.innerText = `${days} Hari ${hours} Jam ${minutes} Mnt ${seconds} Detik`;
+      timerEl.innerText = `${days} Hari ${hours} Jam ${minutes} Mnt ${seconds} Dtk`;
     }
   }
   updateTimer();
@@ -241,44 +258,41 @@ async function doCheckIn() {
     gameData.coins += 20;
     gameData.xp += 15;
 
-    showBubble(`YEAY! Keduanya hadir! Streak ${gameData.streak} hari menyala 🔥`);
-    triggerCatReaction(['🔥', '💙', '⭐']);
+    showBubble(`Streak ${gameData.streak} hari menyala!`);
+    triggerCatReaction(['+20 Koin', 'Streak Aktif']);
     sendDiscordNotif(
-      "🔥 API STREAK MENYALA!",
-      `Kila & Ale sama-sama sudah check-in hari ini! Streak kalian menyala **${gameData.streak} Hari** berturut-turut (+20 Koin ⭐)!`
+      "Streak Harian Menyala",
+      `Kila & Ale sama-sama sudah check-in hari ini. Streak kalian aktif **${gameData.streak} Hari** berturut-turut (+20 Koin).`
     );
   } else {
     const whoChecked = currentUserRole === 'kila' ? 'Kila' : 'Ale';
     const waitingFor = currentUserRole === 'kila' ? 'Ale' : 'Kila';
-    showBubble(`Check-in berhasil! Menunggu ${waitingFor} buat nyalain api ⏳`);
-    triggerCatReaction(['⏳', '💙']);
+    showBubble(`Menunggu ${waitingFor} check-in...`);
+    triggerCatReaction(['Tercatat']);
     sendDiscordNotif(
-      `⏳ ${whoChecked} Sudah Check-In!`,
-      `**${whoChecked}** sudah hadir di Cozy Cottage hari ini! Menunggu **${waitingFor}** ikut check-in supaya api streak menyala 🔥`
+      `${whoChecked} Sudah Check-In`,
+      `**${whoChecked}** sudah hadir hari ini. Menunggu **${waitingFor}** untuk menyalakan streak harian.`
     );
   }
   await saveData();
 }
 
-// =================================================================
-// 🌻 FITUR BARU 1: KEBUN BUNGA VIRTUAL CO-OP
-// =================================================================
+// --- KEBUN BUNGA CO-OP ---
 async function careFlower() {
   await loadCloudData();
   const todayStr = new Date().toDateString();
-
   if (gameData.flowerGrowth >= 100) return;
 
   if (currentUserRole === 'kila') {
     if (gameData.lastWaterDate === todayStr) return;
     gameData.lastWaterDate = todayStr;
     gameData.flowerGrowth = Math.min(100, gameData.flowerGrowth + 25);
-    sendDiscordNotif("💧 Bunga Disiram Kila!", `Kila baru saja menyiram bunga virtual kalian! Pertumbuhan sekarang **${gameData.flowerGrowth}%** 🌱`);
+    sendDiscordNotif("Tanaman Disiram", `Kila menyiram tanaman bersama. Pertumbuhan saat ini **${gameData.flowerGrowth}%**.`);
   } else if (currentUserRole === 'ale') {
     if (gameData.lastSunDate === todayStr) return;
     gameData.lastSunDate = todayStr;
     gameData.flowerGrowth = Math.min(100, gameData.flowerGrowth + 25);
-    sendDiscordNotif("☀️ Bunga Dijemur Ale!", `Ale baru saja memberi cahaya matahari untuk bunga kalian! Pertumbuhan sekarang **${gameData.flowerGrowth}%** 🌻`);
+    sendDiscordNotif("Cahaya Matahari Diberikan", `Ale memberi cahaya matahari untuk tanaman bersama. Pertumbuhan saat ini **${gameData.flowerGrowth}%**.`);
   }
 
   gameData.xp += 10;
@@ -294,21 +308,18 @@ async function harvestFlower() {
   gameData.coins += 40;
   gameData.xp += 25;
 
-  alert("💐 Selamat! Bunga matahari kalian mekar sempurna dan dipanen! Dapat +40 Koin Bintang ⭐!");
-  sendDiscordNotif("💐 Panen Bunga Mekar!", `Kila & Ale berhasil memanen bunga matahari ke-**${gameData.harvestCount}** dan mendapat **+40 Koin Bintang ⭐**!`);
+  alert("Tanaman mekar sempurna dan berhasil dipanen (+40 Koin).");
+  sendDiscordNotif("Panen Bunga Mekar", `Kila & Ale berhasil memanen bunga ke-**${gameData.harvestCount}** dan memperoleh **+40 Koin**.`);
   await saveData();
 }
 
-// =================================================================
-// 🧠 FITUR BARU 2: KUIS TEBAK PIKIRAN (DINAMIS + BISA TAMBAH SOAL)
-// =================================================================
+// --- KUIS TEBAK PIKIRAN ---
 async function submitQuizAnswer(choice) {
   await loadCloudData();
 
   if (currentUserRole === 'kila') gameData.quizAnsKila = choice;
   else if (currentUserRole === 'ale') gameData.quizAnsAle = choice;
 
-  // Cek jika keduanya sudah menjawab
   if (gameData.quizAnsKila && gameData.quizAnsAle && !gameData.quizRewarded) {
     gameData.quizRewarded = true;
     const isMatch = gameData.quizAnsKila === gameData.quizAnsAle;
@@ -317,19 +328,19 @@ async function submitQuizAnswer(choice) {
       gameData.coins += 25;
       gameData.xp += 15;
       sendDiscordNotif(
-        "🧠 Kuis Tebak Pikiran COCOK!",
-        `Pertanyaan: *"${gameData.activeQuiz.q}"*\nKila & Ale sama-sama memilih **Pilihan ${choice}**! Dapat **+25 Koin Bintang ⭐**!`
+        "Jawaban Kuis Cocok",
+        `Pertanyaan: *"${gameData.activeQuiz.q}"*\nKila & Ale sama-sama memilih **Pilihan ${choice}** (+25 Koin).`
       );
     } else {
       sendDiscordNotif(
-        "🧠 Hasil Kuis Tebak Pikiran!",
-        `Pertanyaan: *"${gameData.activeQuiz.q}"*\nKila pilih **${gameData.quizAnsKila}**, sedangkan Ale pilih **${gameData.quizAnsAle}**! Yuk klik Ganti Soal buat ronde berikutnya 😄`
+        "Hasil Kuis Tebak Pikiran",
+        `Pertanyaan: *"${gameData.activeQuiz.q}"*\nKila memilih **${gameData.quizAnsKila}**, sedangkan Ale memilih **${gameData.quizAnsAle}**.`
       );
     }
   } else {
     const who = currentUserRole === 'kila' ? 'Kila' : 'Ale';
     const partner = currentUserRole === 'kila' ? 'Ale' : 'Kila';
-    sendDiscordNotif("🧠 Jawaban Kuis Masuk!", `**${who}** sudah mengunci jawaban di Kuis Tebak Pikiran! Giliran **${partner}** nebak sekarang 👀`);
+    sendDiscordNotif("Jawaban Kuis Masuk", `**${who}** sudah mengunci jawaban. Giliran **${partner}** menjawab.`);
   }
 
   await saveData();
@@ -338,7 +349,6 @@ async function submitQuizAnswer(choice) {
 async function nextRandomQuiz() {
   await loadCloudData();
   const allQuizzes = [...DEFAULT_QUIZZES, ...(gameData.customQuizzes || [])];
-  
   let nextQ = allQuizzes[Math.floor(Math.random() * allQuizzes.length)];
   if (allQuizzes.length > 1) {
     while (nextQ.q === gameData.activeQuiz.q) {
@@ -359,7 +369,7 @@ async function addCustomQuiz() {
   const optB = document.getElementById('new-q-b').value.trim();
 
   if (!qText || !optA || !optB) {
-    alert("Isi pertanyaan, Opsi A, dan Opsi B terlebih dahulu ya!");
+    alert("Lengkapi pertanyaan beserta Pilihan A dan B terlebih dahulu.");
     return;
   }
 
@@ -368,7 +378,6 @@ async function addCustomQuiz() {
   if (!Array.isArray(gameData.customQuizzes)) gameData.customQuizzes = [];
   gameData.customQuizzes.push(newQuizObj);
 
-  // Langsung jadikan pertanyaan aktif sekarang
   gameData.activeQuiz = newQuizObj;
   gameData.quizAnsKila = null;
   gameData.quizAnsAle = null;
@@ -379,13 +388,11 @@ async function addCustomQuiz() {
   document.getElementById('new-q-b').value = '';
 
   const author = currentUserRole === 'kila' ? 'Kila' : 'Ale';
-  sendDiscordNotif("✍️ Pertanyaan Kuis Baru!", `**${author}** baru saja membuat pertanyaan kuis:\n> *"${qText}"*`);
+  sendDiscordNotif("Pertanyaan Kuis Baru", `**${author}** menambahkan pertanyaan baru:\n> *"${qText}"*`);
   await saveData();
 }
 
-// =================================================================
-// 🎯 FITUR BARU 3: TANTANGAN HARIAN SI MOCHI (UPDATE TERUS)
-// =================================================================
+// --- TANTANGAN HARIAN ---
 async function completeDailyQuest() {
   await loadCloudData();
   if (gameData.questCompleted) return;
@@ -395,15 +402,14 @@ async function completeDailyQuest() {
   gameData.xp += 15;
 
   const finisher = currentUserRole === 'kila' ? 'Kila' : 'Ale';
-  alert("🎉 Misi selesai! Kalian mendapatkan +20 Koin Bintang ⭐!");
-  sendDiscordNotif("🎯 Tantangan Harian Selesai!", `**${finisher}** menandai misi selesai:\n> *"${gameData.activeQuest}"*\nHadiah **+20 Koin Bintang ⭐** berhasil diklaim!`);
+  alert("Misi selesai! Hadiah +20 Koin berhasil diklaim.");
+  sendDiscordNotif("Tantangan Harian Selesai", `**${finisher}** menyelesaikan misi:\n> *"${gameData.activeQuest}"*\nHadiah **+20 Koin** diklaim.`);
   await saveData();
 }
 
 async function nextRandomQuest() {
   await loadCloudData();
   const allQuests = [...DEFAULT_QUESTS, ...(gameData.customQuests || [])];
-
   let nextMisi = allQuests[Math.floor(Math.random() * allQuests.length)];
   if (allQuests.length > 1) {
     while (nextMisi === gameData.activeQuest) {
@@ -430,11 +436,11 @@ async function addCustomQuest() {
   inputEl.value = '';
 
   const author = currentUserRole === 'kila' ? 'Kila' : 'Ale';
-  sendDiscordNotif("🎯 Tantangan Baru dari Pasangan!", `**${author}** memasang tantangan baru:\n> *"${questText}"*`);
+  sendDiscordNotif("Tantangan Baru", `**${author}** membuat misi baru:\n> *"${questText}"*`);
   await saveData();
 }
 
-// --- KUCING BERJALAN & EKSPRESI ---
+// --- INTERAKSI KUCING ---
 function moveCatToClick(event) {
   const stage = document.getElementById('room-stage');
   const walker = document.getElementById('cat-walker');
@@ -442,10 +448,10 @@ function moveCatToClick(event) {
   let clickX = event.clientX - rect.left;
   clickX = Math.max(65, Math.min(rect.width - 65, clickX));
   walker.style.left = clickX + 'px';
-  showBubble("Tap tap~ 🐾");
+  showBubble("Tap tap...");
 }
 
-function triggerCatReaction(particleIcons) {
+function triggerCatReaction(labels) {
   const svg = document.getElementById('mochi-svg');
   const eyesNormal = document.getElementById('cat-eyes-normal');
   const eyesHappy = document.getElementById('cat-eyes-happy');
@@ -457,11 +463,11 @@ function triggerCatReaction(particleIcons) {
   svg.classList.add('cat-jump');
 
   const area = document.getElementById('particle-area');
-  particleIcons.forEach((icon, i) => {
+  labels.forEach((text, i) => {
     const p = document.createElement('span');
     p.className = 'floating-particle';
-    p.innerText = icon;
-    p.style.setProperty('--tx', `${(i - 1) * 32}px`);
+    p.innerText = text;
+    p.style.setProperty('--tx', `${(i - 0.5) * 45}px`);
     area.appendChild(p);
     setTimeout(() => p.remove(), 1200);
   });
@@ -472,10 +478,9 @@ function triggerCatReaction(particleIcons) {
   }, 1500);
 }
 
-// --- RENDER SEMUA TAMPILAN UI ---
+// --- RENDER TAMPILAN UI ---
 function renderUI() {
   document.getElementById('coin-count').innerText = gameData.coins;
-  document.getElementById('streak-count').innerText = gameData.streak || 0;
 
   const todayStr = new Date().toDateString();
   const kilaDone = gameData.checkinKila === todayStr;
@@ -484,22 +489,23 @@ function renderUI() {
   const statusKilaEl = document.getElementById('status-kila');
   const statusAleEl = document.getElementById('status-ale');
   if (statusKilaEl) {
-    statusKilaEl.innerText = kilaDone ? '👩 Kila: ✅' : '👩 Kila: ⏳';
+    statusKilaEl.innerText = kilaDone ? 'Kila: Hadir' : 'Kila: Menunggu';
     statusKilaEl.className = kilaDone ? 'user-chip checked' : 'user-chip';
   }
   if (statusAleEl) {
-    statusAleEl.innerText = aleDone ? '🧑 Ale: ✅' : '🧑 Ale: ⏳';
+    statusAleEl.innerText = aleDone ? 'Ale: Hadir' : 'Ale: Menunggu';
     statusAleEl.className = aleDone ? 'user-chip checked' : 'user-chip';
   }
 
   const streakPill = document.getElementById('streak-pill');
   if (streakPill) {
+    const flameIcon = `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/></svg>`;
     if (kilaDone && aleDone) {
       streakPill.className = 'streak-pill lit';
-      streakPill.innerHTML = `🔥 <span id="streak-count">${gameData.streak || 0}</span> Hari Menyala!`;
+      streakPill.innerHTML = `${flameIcon} <span id="streak-count">${gameData.streak || 0}</span> Hari Aktif`;
     } else {
       streakPill.className = 'streak-pill unlit';
-      streakPill.innerHTML = `🩶 <span id="streak-count">${gameData.streak || 0}</span> Hari (Menunggu Berdua)`;
+      streakPill.innerHTML = `${flameIcon} <span id="streak-count">${gameData.streak || 0}</span> Hari`;
     }
   }
 
@@ -507,14 +513,14 @@ function renderUI() {
   const iAmDone = (currentUserRole === 'kila' && kilaDone) || (currentUserRole === 'ale' && aleDone);
   if (checkinBtn) {
     if (kilaDone && aleDone) {
-      checkinBtn.innerText = '🔥 Streak Hari Ini Aktif!';
+      checkinBtn.innerText = 'Streak Hari Ini Aktif';
       checkinBtn.disabled = true;
     } else if (iAmDone) {
       const partnerName = currentUserRole === 'kila' ? 'Ale' : 'Kila';
-      checkinBtn.innerText = `⏳ Menunggu ${partnerName}...`;
+      checkinBtn.innerText = `Menunggu ${partnerName}`;
       checkinBtn.disabled = true;
     } else {
-      checkinBtn.innerText = '✨ Check-In Sekarang';
+      checkinBtn.innerText = 'Check-In Hari Ini';
       checkinBtn.disabled = false;
     }
   }
@@ -523,9 +529,9 @@ function renderUI() {
   document.getElementById('pet-level').innerText = level;
   
   const title = document.getElementById('pet-title');
-  if (level >= 5) title.innerText = 'Super Mochi 👑';
-  else if (level >= 3) title.innerText = 'Playful Mochi 🌿';
-  else title.innerText = 'Baby Mochi 🐾';
+  if (level >= 5) title.innerText = 'Super Mochi';
+  else if (level >= 3) title.innerText = 'Playful Mochi';
+  else title.innerText = 'Baby Mochi';
 
   document.getElementById('happy-val').innerText = gameData.happy + '%';
   document.getElementById('happy-bar').style.width = gameData.happy + '%';
@@ -537,29 +543,29 @@ function renderUI() {
     const btn = document.getElementById(`btn-${item}`);
     if (gameData.decor && gameData.decor[item]) {
       el.classList.remove('hidden');
-      btn.innerText = 'Terpasang ✓';
+      btn.innerText = 'Terpasang';
       btn.disabled = true;
     }
   });
 
-  // Render Kebun Bunga Co-Op
+  // Render Kebun Bunga SVG
   document.getElementById('harvest-count').innerText = gameData.harvestCount || 0;
   const growth = gameData.flowerGrowth || 0;
   document.getElementById('flower-bar').style.width = growth + '%';
   
-  const flowerEmoji = document.getElementById('flower-emoji');
+  const flowerIllus = document.getElementById('flower-illustration');
   const flowerLabel = document.getElementById('flower-stage-text');
   if (growth >= 100) {
-    flowerEmoji.innerText = '🌻';
-    flowerLabel.innerText = `Tahap 4/4: Mekar Sempurna! (${growth}/100 Poin)`;
+    flowerIllus.innerHTML = SVG_ASSETS.flowerStage4;
+    flowerLabel.innerText = `Tahap 4/4: Mekar Sempurna (${growth}/100 Poin)`;
   } else if (growth >= 50) {
-    flowerEmoji.innerText = '🌷';
+    flowerIllus.innerHTML = SVG_ASSETS.flowerStage3;
     flowerLabel.innerText = `Tahap 3/4: Kuncup Bunga (${growth}/100 Poin)`;
   } else if (growth >= 25) {
-    flowerEmoji.innerText = '🌿';
+    flowerIllus.innerHTML = SVG_ASSETS.flowerStage2;
     flowerLabel.innerText = `Tahap 2/4: Tunas Daun (${growth}/100 Poin)`;
   } else {
-    flowerEmoji.innerText = '🌱';
+    flowerIllus.innerHTML = SVG_ASSETS.flowerStage1;
     flowerLabel.innerText = `Tahap 1/4: Bibit Kecil (${growth}/100 Poin)`;
   }
 
@@ -567,9 +573,9 @@ function renderUI() {
   const sunnedToday = gameData.lastSunDate === todayStr;
   const waterChip = document.getElementById('water-status');
   const sunChip = document.getElementById('sun-status');
-  waterChip.innerText = wateredToday ? '💧 Air (Kila): Sudah ✅' : '💧 Air (Kila): Belum ⏳';
+  waterChip.innerText = wateredToday ? 'Air (Kila): Sudah' : 'Air (Kila): Belum';
   waterChip.className = wateredToday ? 'user-chip checked' : 'user-chip';
-  sunChip.innerText = sunnedToday ? '☀️ Cahaya (Ale): Sudah ✅' : '☀️ Cahaya (Ale): Belum ⏳';
+  sunChip.innerText = sunnedToday ? 'Cahaya (Ale): Sudah' : 'Cahaya (Ale): Belum';
   sunChip.className = sunnedToday ? 'user-chip checked' : 'user-chip';
 
   const careBtn = document.getElementById('care-flower-btn');
@@ -581,15 +587,15 @@ function renderUI() {
     careBtn.classList.remove('hidden');
     harvestBtn.classList.add('hidden');
     if (currentUserRole === 'kila') {
-      careBtn.innerText = wateredToday ? '✓ Sudah Disiram Hari Ini' : '💧 Siram Bunga (Tugas Kila)';
+      careBtn.innerText = wateredToday ? 'Sudah Disiram Hari Ini' : 'Siram Tanaman (Tugas Kila)';
       careBtn.disabled = wateredToday;
     } else {
-      careBtn.innerText = sunnedToday ? '✓ Sudah Dijemur Hari Ini' : '☀️ Beri Sinar Matahari (Tugas Ale)';
+      careBtn.innerText = sunnedToday ? 'Sudah Dijemur Hari Ini' : 'Beri Cahaya Matahari (Tugas Ale)';
       careBtn.disabled = sunnedToday;
     }
   }
 
-  // Render Kuis Tebak Pikiran
+  // Render Kuis
   if (gameData.activeQuiz) {
     document.getElementById('quiz-question').innerText = gameData.activeQuiz.q;
     const btnA = document.getElementById('quiz-opt-a');
@@ -606,16 +612,16 @@ function renderUI() {
       const textKila = gameData.quizAnsKila === 'A' ? gameData.activeQuiz.a : gameData.activeQuiz.b;
       const textAle = gameData.quizAnsAle === 'A' ? gameData.activeQuiz.a : gameData.activeQuiz.b;
       if (gameData.quizAnsKila === gameData.quizAnsAle) {
-        resBox.innerHTML = `🎉 <b>COCOK BANGET!</b> Kalian berdua sama-sama pilih: <b>${textKila}</b> (+25⭐)`;
+        resBox.innerHTML = `<b>Cocok!</b> Kalian berdua sama-sama memilih: <b>${textKila}</b> (+25 Koin)`;
       } else {
-        resBox.innerHTML = `😄 <b>Beda Pilihan!</b> Kila pilih <b>${textKila}</b>, Ale pilih <b>${textAle}</b>`;
+        resBox.innerHTML = `<b>Berbeda:</b> Kila memilih <b>${textKila}</b>, sedangkan Ale memilih <b>${textAle}</b>`;
       }
     } else if (gameData.quizAnsKila) {
-      resBox.innerText = "👩 Kila sudah menjawab! Menunggu Ale mengunci jawaban...";
+      resBox.innerText = "Kila sudah menjawab. Menunggu pilihan Ale...";
     } else if (gameData.quizAnsAle) {
-      resBox.innerText = "🧑 Ale sudah menjawab! Menunggu Kila mengunci jawaban...";
+      resBox.innerText = "Ale sudah menjawab. Menunggu pilihan Kila...";
     } else {
-      resBox.innerText = "Belum ada yang menjawab. Pilih jawabanmu diam-diam!";
+      resBox.innerText = "Belum ada yang menjawab. Pilih jawabanmu secara terpisah.";
     }
   }
 
@@ -623,10 +629,10 @@ function renderUI() {
   document.getElementById('quest-text').innerText = gameData.activeQuest || DEFAULT_QUESTS[0];
   const questBtn = document.getElementById('complete-quest-btn');
   if (gameData.questCompleted) {
-    questBtn.innerText = '✓ Misi Selesai!';
+    questBtn.innerText = 'Misi Selesai';
     questBtn.disabled = true;
   } else {
-    questBtn.innerText = '✅ Selesaikan Misi (+20⭐)';
+    questBtn.innerText = 'Selesaikan Misi (+20 Koin)';
     questBtn.disabled = false;
   }
 
@@ -647,31 +653,31 @@ function petAction(type, event) {
   if (type === 'pet') {
     gameData.happy = Math.min(100, gameData.happy + 5);
     gameData.xp += 5;
-    const quotes = ["Purrr~ Sayang kamu 💙", "Hehe geli tau! 😻", "Jangan capek-capek ya! 🌿", "Meow! Peluk hangat 🥰"];
+    const quotes = ["Purrr... senang sekali", "Jangan lupa istirahat ya", "Meow, peluk hangat", "Terima kasih sudah mampir"];
     showBubble(quotes[Math.floor(Math.random() * quotes.length)]);
-    triggerCatReaction(['💙', '💚', '✨']);
+    triggerCatReaction(['+5 Hati']);
   } else if (type === 'feed') {
     if (gameData.coins < 10) {
-      showBubble("Koin kurang! Yuk main di Arcade 🕹️");
+      showBubble("Koin kurang, main mini-game dulu ya");
       return;
     }
     gameData.coins -= 10;
     gameData.hunger = Math.min(100, gameData.hunger + 25);
     gameData.xp += 15;
-    showBubble("Nyam nyam ikan segar! 🐟✨");
-    triggerCatReaction(['🐟', '💙', '⭐']);
-    sendDiscordNotif("🐟 Si Mochi Dikasih Makan!", "Kucing virtual kalian baru saja makan ikan segar dan kenyangnya naik! 💙");
+    showBubble("Ikan segarnya enak sekali");
+    triggerCatReaction(['+25 Kenyang']);
+    sendDiscordNotif("Mochi Diberi Makan", "Kucing virtual kalian baru saja makan ikan segar.");
   } else if (type === 'play') {
     gameData.happy = Math.min(100, gameData.happy + 15);
     gameData.hunger = Math.max(0, gameData.hunger - 10);
     gameData.xp += 10;
-    showBubble("Asyik main bola benang! 🧶");
-    triggerCatReaction(['🧶', '💚', '✨']);
+    showBubble("Asyik bermain bersama");
+    triggerCatReaction(['+15 Hati']);
   }
 
   const newLevel = Math.floor(gameData.xp / 50) + 1;
   if (newLevel > oldLevel) {
-    sendDiscordNotif("🎉 Mochi Naik Level!", `Si Mochi sekarang naik ke **Level ${newLevel}**! 🐾✨`);
+    sendDiscordNotif("Mochi Naik Level", `Mochi sekarang naik ke **Level ${newLevel}**.`);
   }
   saveData();
 }
@@ -681,12 +687,12 @@ function buyDecor(item, price, itemName) {
   if (gameData.coins >= price && !gameData.decor[item]) {
     gameData.coins -= price;
     gameData.decor[item] = true;
-    showBubble("Yeay rumah makin cantik! 🏡✨");
-    triggerCatReaction(['✨', '💚', '💙']);
-    sendDiscordNotif("🛍️ Dekorasi Baru!", `Baru saja membeli **${itemName}** untuk mempercantik Cozy Cottage! ✨`);
+    showBubble("Ruangan jadi lebih nyaman");
+    triggerCatReaction(['Terpasang']);
+    sendDiscordNotif("Dekorasi Baru", `Baru saja menambahkan **${itemName}** ke dalam ruangan.`);
     saveData();
   } else {
-    showBubble("Koin belum cukup ⭐");
+    showBubble("Koin belum mencukupi");
   }
 }
 
@@ -706,7 +712,7 @@ function switchArcadeGame(gameName, btnEl) {
   btnEl.classList.add('active');
 }
 
-// --- GAME 1: TANGKAP IKAN & BINTANG ---
+// --- GAME 1: TANGKAP IKAN (SVG) ---
 let catchInterval = null;
 let spawnInterval = null;
 let catchScore = 0;
@@ -758,16 +764,16 @@ function spawnFallingItem() {
   const player = document.getElementById('catch-player');
 
   const items = [
-    { icon: '🐟', points: 5 },
-    { icon: '🐟', points: 5 },
-    { icon: '⭐', points: 10 },
-    { icon: '🌵', points: -10 }
+    { svg: SVG_ASSETS.fish, points: 5 },
+    { svg: SVG_ASSETS.fish, points: 5 },
+    { svg: SVG_ASSETS.star, points: 10 },
+    { svg: SVG_ASSETS.cactus, points: -10 }
   ];
   const chosen = items[Math.floor(Math.random() * items.length)];
 
   const el = document.createElement('div');
   el.className = 'falling-item';
-  el.innerText = chosen.icon;
+  el.innerHTML = chosen.svg;
   el.style.left = (Math.random() * 85 + 7) + '%';
   arena.appendChild(el);
 
@@ -794,7 +800,7 @@ function spawnFallingItem() {
       document.getElementById('catch-score').innerText = catchScore;
       clearInterval(fallLoop);
       el.remove();
-    } else if (posY > 320) {
+    } else if (posY > 310) {
       clearInterval(fallLoop);
       el.remove();
     }
@@ -812,12 +818,11 @@ function endCatchGame() {
   gameData.xp += 15;
   saveData();
 
-  alert(`Waktu habis! Skor kamu: ${catchScore}\nKamu mendapatkan +${earnedCoins} Koin Bintang ⭐!`);
-  sendDiscordNotif("🐟 Main Tangkap Ikan!", `Baru saja main Tangkap Ikan dengan skor **${catchScore}** dan dapat **+${earnedCoins} Koin Bintang ⭐**!`);
+  alert(`Waktu habis! Skor akhir: ${catchScore}\nKamu memperoleh +${earnedCoins} Koin.`);
+  sendDiscordNotif("Permainan Tangkap Ikan", `Selesai bermain dengan skor **${catchScore}** dan memperoleh **+${earnedCoins} Koin**.`);
 }
 
-// --- GAME 2: MEMORY CARD ---
-const cardIcons = ['💙', '🌿', '🧸', '🎧', '🌊', '⭐'];
+// --- GAME 2: KARTU MEMORI (SVG) ---
 let cards = [];
 let flippedCards = [];
 let matchedCount = 0;
@@ -828,14 +833,15 @@ function initMemoryGame() {
   flippedCards = [];
   matchedCount = 0;
 
-  cards = [...cardIcons, ...cardIcons].sort(() => Math.random() - 0.5);
+  const deck = MEMORY_SVGS.map((svg, idx) => ({ id: idx, svg }));
+  cards = [...deck, ...deck].sort(() => Math.random() - 0.5);
 
-  cards.forEach((icon, index) => {
+  cards.forEach((item) => {
     const card = document.createElement('div');
     card.className = 'mem-card';
-    card.dataset.icon = icon;
-    card.dataset.index = index;
-    card.innerText = '❓';
+    card.dataset.cardId = item.id;
+    card.dataset.svg = item.svg;
+    card.innerHTML = `<span style="font-size:16px;font-weight:700;color:#B5A895;">•</span>`;
     card.onclick = () => flipCard(card);
     grid.appendChild(card);
   });
@@ -845,12 +851,12 @@ function flipCard(card) {
   if (flippedCards.length >= 2 || card.classList.contains('flipped') || card.classList.contains('matched')) return;
 
   card.classList.add('flipped');
-  card.innerText = card.dataset.icon;
+  card.innerHTML = card.dataset.svg;
   flippedCards.push(card);
 
   if (flippedCards.length === 2) {
     const [c1, c2] = flippedCards;
-    if (c1.dataset.icon === c2.dataset.icon) {
+    if (c1.dataset.cardId === c2.dataset.cardId) {
       c1.classList.add('matched');
       c2.classList.add('matched');
       flippedCards = [];
@@ -859,23 +865,23 @@ function flipCard(card) {
       if (matchedCount === cards.length) {
         gameData.coins += 30;
         gameData.xp += 20;
-        showBubble("Menang! Dapat +30 Koin ⭐");
-        sendDiscordNotif("🃏 Menang Tebak Kartu!", "Berhasil menyelesaikan semua kartu dan dapat **+30 Koin Bintang ⭐**!");
+        showBubble("Semua kartu cocok (+30 Koin)");
+        sendDiscordNotif("Kartu Memori Selesai", "Berhasil mencocokkan semua kartu dan memperoleh **+30 Koin**.");
         saveData();
       }
     } else {
       setTimeout(() => {
         c1.classList.remove('flipped');
         c2.classList.remove('flipped');
-        c1.innerText = '❓';
-        c2.innerText = '❓';
+        c1.innerHTML = `<span style="font-size:16px;font-weight:700;color:#B5A895;">•</span>`;
+        c2.innerHTML = `<span style="font-size:16px;font-weight:700;color:#B5A895;">•</span>`;
         flippedCards = [];
       }, 700);
     }
   }
 }
 
-// --- GALERI FOTO KENANGAN ---
+// --- GALERI POLAROID ---
 function handlePhotoUpload(event) {
   const file = event.target.files[0];
   if (!file) return;
@@ -901,8 +907,8 @@ function handlePhotoUpload(event) {
       gameData.photos.unshift({ src: compressedDataUrl, caption: caption });
       captionInput.value = '';
       saveData();
-      showBubble("Foto tersimpan di album! 📸");
-      sendDiscordNotif("📸 Foto Kenangan Baru!", `Ada foto baru ditambahkan ke album Polaroid:\n> *"${caption}"*`);
+      showBubble("Foto tersimpan di album");
+      sendDiscordNotif("Foto Baru di Album", `Foto baru ditambahkan ke Album Polaroid:\n> *"${caption}"*`);
     };
     img.src = e.target.result;
   };
