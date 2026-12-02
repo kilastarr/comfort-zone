@@ -202,6 +202,9 @@ let gameData = {
   customQuizzes: [],
   activeQuest: DEFAULT_QUESTS[0],
   questCompleted: false,
+  questStatus: 'idle',
+  questProof: '',
+  questSubmittedBy: null,
   customQuests: []
 };
 
@@ -267,6 +270,9 @@ async function loadCloudData() {
         customQuizzes: Array.isArray(cloudData.customQuizzes) ? cloudData.customQuizzes : [],
         activeQuest: cloudData.activeQuest || DEFAULT_QUESTS[0],
         questCompleted: cloudData.questCompleted ?? false,
+        questStatus: cloudData.questStatus ?? 'idle',
+        questProof: cloudData.questProof ?? '',
+        questSubmittedBy: cloudData.questSubmittedBy ?? null,
         customQuests: Array.isArray(cloudData.customQuests) ? cloudData.customQuests : []
       };
       if (applyStatDecay()) {
@@ -660,17 +666,63 @@ async function addCustomQuiz() {
 }
 
 // --- TANTANGAN HARIAN ---
-async function completeDailyQuest() {
+function roleName(role) { return role === 'kila' ? 'Kila' : 'Ale'; }
+function partnerRole() { return currentUserRole === 'kila' ? 'ale' : 'kila'; }
+
+// Langkah 1: salah satu mengirim bukti bahwa misi sudah dikerjakan
+async function submitQuestProof() {
+  const inputEl = document.getElementById('quest-proof-input');
+  const proof = inputEl.value.trim();
+  if (!proof) {
+    alert("Tulis dulu singkat apa yang sudah kamu lakukan untuk misi ini.");
+    return;
+  }
+
   await loadCloudData();
-  if (gameData.questCompleted) return;
+  if (gameData.questCompleted || gameData.questStatus === 'pending') return;
+
+  gameData.questStatus = 'pending';
+  gameData.questProof = proof;
+  gameData.questSubmittedBy = currentUserRole;
+  inputEl.value = '';
+
+  sendDiscordNotif("Misi Menunggu Persetujuan", `**${roleName(currentUserRole)}** mengirim misi:\n> *"${gameData.activeQuest}"*\nBukti: *"${proof}"*\nMenunggu persetujuan **${roleName(partnerRole())}**.`);
+  await saveData();
+}
+
+// Langkah 2: pasangan menyetujui, baru koin masuk
+async function approveQuest() {
+  await loadCloudData();
+  if (gameData.questCompleted || gameData.questStatus !== 'pending') return;
+  if (gameData.questSubmittedBy === currentUserRole) {
+    alert("Misi ini kamu yang kirim, jadi pasanganmu yang perlu menyetujuinya.");
+    return;
+  }
 
   gameData.questCompleted = true;
+  gameData.questStatus = 'done';
   gameData.coins += 20;
   gameData.xp += 15;
 
-  const finisher = currentUserRole === 'kila' ? 'Kila' : 'Ale';
-  alert("Misi selesai! Hadiah +20 Koin berhasil diklaim.");
-  sendDiscordNotif("Tantangan Harian Selesai", `**${finisher}** menyelesaikan misi:\n> *"${gameData.activeQuest}"*\nHadiah **+20 Koin** diklaim.`);
+  sendDiscordNotif("Tantangan Harian Selesai", `**${roleName(currentUserRole)}** menyetujui misi dari **${roleName(gameData.questSubmittedBy)}**:\n> *"${gameData.activeQuest}"*\nHadiah **+20 Koin** masuk.`);
+  await saveData();
+}
+
+async function rejectQuest() {
+  await loadCloudData();
+  if (gameData.questStatus !== 'pending') return;
+  if (gameData.questSubmittedBy === currentUserRole) {
+    // pengirim boleh menarik kembali kirimannya
+    gameData.questStatus = 'idle';
+    gameData.questProof = '';
+    gameData.questSubmittedBy = null;
+    await saveData();
+    return;
+  }
+  gameData.questStatus = 'idle';
+  gameData.questProof = '';
+  gameData.questSubmittedBy = null;
+  sendDiscordNotif("Misi Belum Sesuai", `**${roleName(currentUserRole)}** meminta misi dikerjakan lagi:\n> *"${gameData.activeQuest}"*`);
   await saveData();
 }
 
@@ -686,6 +738,9 @@ async function nextRandomQuest() {
 
   gameData.activeQuest = nextMisi;
   gameData.questCompleted = false;
+  gameData.questStatus = 'idle';
+  gameData.questProof = '';
+  gameData.questSubmittedBy = null;
   await saveData();
 }
 
@@ -700,6 +755,9 @@ async function addCustomQuest() {
 
   gameData.activeQuest = questText;
   gameData.questCompleted = false;
+  gameData.questStatus = 'idle';
+  gameData.questProof = '';
+  gameData.questSubmittedBy = null;
   inputEl.value = '';
 
   const author = currentUserRole === 'kila' ? 'Kila' : 'Ale';
@@ -887,13 +945,31 @@ function renderUI() {
 
   // Render Tantangan Harian
   document.getElementById('quest-text').innerText = gameData.activeQuest || DEFAULT_QUESTS[0];
-  const questBtn = document.getElementById('complete-quest-btn');
-  if (gameData.questCompleted) {
-    questBtn.innerText = 'Misi Selesai';
-    questBtn.disabled = true;
+  const submitBox = document.getElementById('quest-submit-box');
+  const reviewBox = document.getElementById('quest-review-box');
+  const reviewText = document.getElementById('quest-review-text');
+  const reviewActions = document.getElementById('quest-review-actions');
+  const stateChip = document.getElementById('quest-state-chip');
+  const status = gameData.questCompleted ? 'done' : (gameData.questStatus || 'idle');
+
+  submitBox.classList.toggle('hidden', status !== 'idle');
+  reviewBox.classList.toggle('hidden', status !== 'pending');
+  stateChip.classList.toggle('checked', status === 'done');
+
+  if (status === 'done') {
+    stateChip.innerText = 'Misi Selesai';
+  } else if (status === 'pending') {
+    const mine = gameData.questSubmittedBy === currentUserRole;
+    const who = roleName(gameData.questSubmittedBy);
+    stateChip.innerText = 'Menunggu persetujuan';
+    reviewText.innerText = mine
+      ? `Kamu sudah mengirim: "${gameData.questProof}". Menunggu ${roleName(partnerRole())} menyetujui.`
+      : `${who} mengirim: "${gameData.questProof}". Sudah sesuai?`;
+    reviewActions.innerHTML = mine
+      ? `<button class="secondary-btn" onclick="rejectQuest()">Tarik Kembali</button>`
+      : `<button class="checkin-btn" onclick="approveQuest()">Setujui (+20 Koin)</button><button class="secondary-btn" onclick="rejectQuest()">Belum Sesuai</button>`;
   } else {
-    questBtn.innerText = 'Selesaikan Misi (+20 Koin)';
-    questBtn.disabled = false;
+    stateChip.innerText = 'Belum dikerjakan';
   }
 
   renderGallery();

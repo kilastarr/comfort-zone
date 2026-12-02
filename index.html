@@ -330,7 +330,22 @@
               <span class="quest-tag">MISI AKTIF (+20 KOIN)</span>
               <h4 id="quest-text" class="quest-title-text">Memuat misi...</h4>
             </div>
-            <button id="complete-quest-btn" class="checkin-btn" onclick="completeDailyQuest()">Selesaikan Misi</button>
+            <span id="quest-state-chip" class="user-chip">Belum dikerjakan</span>
+          </div>
+
+          <!-- Kirim bukti (belum ada yang mengirim) -->
+          <div id="quest-submit-box" style="display: flex; gap: 10px; margin-top: 12px;">
+            <input type="text" id="quest-proof-input" class="caption-input" placeholder="Ceritakan singkat apa yang sudah kamu lakukan...">
+            <button id="complete-quest-btn" class="checkin-btn" style="white-space: nowrap;" onclick="submitQuestProof()">Kirim Misi</button>
+          </div>
+
+          <!-- Menunggu persetujuan pasangan -->
+          <div id="quest-review-box" class="quiz-result hidden" style="margin-top: 12px;">
+            <p id="quest-review-text" style="margin-bottom: 8px;"></p>
+            <div id="quest-review-actions" style="display: flex; gap: 8px;">
+              <button class="checkin-btn" onclick="approveQuest()">Setujui (+20 Koin)</button>
+              <button class="secondary-btn" onclick="rejectQuest()">Belum Sesuai</button>
+            </div>
           </div>
 
           <div style="display: flex; gap: 10px; margin-top: 14px;">
