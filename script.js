@@ -404,9 +404,15 @@ function renderShopAndRoom() {
   slots.forEach(slotName => {
     const slotEl = document.getElementById(`slot-${slotName}`);
     const equippedId = gameData.equippedSlots ? gameData.equippedSlots[slotName] : null;
+    // Hanya render ulang & animasikan jika furnitur di slot ini berubah
+    if ((slotEl.dataset.item || '') === (equippedId || '')) return;
+    slotEl.dataset.item = equippedId || '';
     if (equippedId) {
       const itemObj = FURNITURE_CATALOG.find(f => f.id === equippedId);
       slotEl.innerHTML = itemObj ? itemObj.roomSvg : '';
+      slotEl.classList.remove('pop-in');
+      void slotEl.offsetWidth;
+      slotEl.classList.add('pop-in');
     } else {
       slotEl.innerHTML = '';
     }
@@ -910,6 +916,8 @@ function switchPage(pageName, btnEl) {
   document.querySelectorAll('.nav-item').forEach(el => el.classList.remove('active'));
   document.getElementById(`page-${pageName}`).classList.remove('hidden');
   btnEl.classList.add('active');
+  // Langsung ke atas halaman supaya tidak perlu scroll di HP
+  window.scrollTo({ top: 0, behavior: 'smooth' });
 }
 
 function switchArcadeGame(gameName, btnEl) {
@@ -918,6 +926,9 @@ function switchArcadeGame(gameName, btnEl) {
   document.querySelectorAll('.tab-pill').forEach(el => el.classList.remove('active'));
   document.getElementById(`arcade-${gameName}`).classList.remove('hidden');
   btnEl.classList.add('active');
+  btnEl.classList.remove('tab-pop');
+  void btnEl.offsetWidth;
+  btnEl.classList.add('tab-pop');
 }
 
 // --- GAME 1: TANGKAP IKAN (SVG) ---
