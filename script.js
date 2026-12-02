@@ -183,6 +183,7 @@ let gameData = {
   xp: 0,
   happy: 80,
   hunger: 70,
+  lastStatTick: null,
   streak: 0,
   lastLitDate: null,
   checkinKila: null,
@@ -208,6 +209,32 @@ let timerInterval = null;
 let syncInterval = null;
 let isSaving = false;
 
+// --- PENURUNAN STATUS MOCHI SEIRING WAKTU ---
+// Setiap 15 menit: kenyang turun 1, suasana hati turun 1 (turun 2 kalau Mochi lapar < 30%).
+// Dihitung dari timestamp yang tersimpan di cloud, jadi tetap jalan saat aplikasi ditutup
+// dan hasilnya sama di HP Kila maupun Ale (tidak turun dua kali).
+const STAT_TICK_MS = 15 * 60 * 1000;
+const STAT_MIN_HUNGER = 5;
+const STAT_MIN_HAPPY = 10;
+
+function applyStatDecay() {
+  const now = Date.now();
+  if (!gameData.lastStatTick) {
+    gameData.lastStatTick = now;
+    return true; // simpan timestamp awal
+  }
+  const ticks = Math.floor((now - gameData.lastStatTick) / STAT_TICK_MS);
+  if (ticks <= 0) return false;
+
+  for (let i = 0; i < ticks; i++) {
+    gameData.hunger = Math.max(STAT_MIN_HUNGER, gameData.hunger - 1);
+    const happyDrop = gameData.hunger < 30 ? 2 : 1;
+    gameData.happy = Math.max(STAT_MIN_HAPPY, gameData.happy - happyDrop);
+  }
+  gameData.lastStatTick += ticks * STAT_TICK_MS;
+  return true;
+}
+
 // --- SINKRONISASI REAL-TIME KE FIREBASE ---
 async function loadCloudData() {
   if (isSaving) return;
@@ -221,6 +248,7 @@ async function loadCloudData() {
         xp: cloudData.xp ?? 0,
         happy: cloudData.happy ?? 80,
         hunger: cloudData.hunger ?? 70,
+        lastStatTick: cloudData.lastStatTick ?? null,
         streak: cloudData.streak ?? 0,
         lastLitDate: cloudData.lastLitDate ?? null,
         checkinKila: cloudData.checkinKila ?? null,
@@ -241,7 +269,11 @@ async function loadCloudData() {
         questCompleted: cloudData.questCompleted ?? false,
         customQuests: Array.isArray(cloudData.customQuests) ? cloudData.customQuests : []
       };
-      renderUI();
+      if (applyStatDecay()) {
+        await saveData(); // saveData sudah memanggil renderUI
+      } else {
+        renderUI();
+      }
     } else {
       await saveData();
     }
@@ -876,6 +908,7 @@ function showBubble(msg) {
 
 function petAction(type, event) {
   if (event) event.stopPropagation();
+  applyStatDecay(); // pastikan aksi dihitung dari nilai terbaru
   const oldLevel = Math.floor(gameData.xp / 50) + 1;
 
   if (type === 'pet') {
