@@ -1,26 +1,28 @@
-name: Pengingat Harian Cozy Cottage
+name: Daily Cozy Space Discord Reminder
 
 on:
   schedule:
-    # GitHub menggunakan zona waktu UTC.
-    # 12:00 UTC = 20:00 WITA (Jam 8 Malam) / 19:00 WIB
-    - cron: '0 12 * * *'
-  workflow_dispatch: # Tombol manual untuk tes kirim kapan saja
+    # Berjalan otomatis setiap hari jam 12:07 UTC (Jam 20:07 WITA / 19:07 WIB)
+    - cron: '7 12 * * *'
+  workflow_dispatch: # Tombol manual untuk tes kirim sekarang
 
 jobs:
-  send-reminder:
+  send-discord-reminder:
     runs-on: ubuntu-latest
     steps:
       - name: Kirim Pengingat ke Discord
+        env:
+          WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
         run: |
           curl -H "Content-Type: application/json" \
-          -X POST \
           -d '{
             "embeds": [{
-              "title": "🌙 Pengingat Malam Cozy Cottage!",
-              "description": "Hai Kila & Ale! 💙 Jangan lupa buka Cozy Cottage hari ini ya:\n\n🔥 **Check-In Berdua** biar api streak tetap menyala!\n🌻 **Siram & Jemur Bunga** di kebun bersama\n🐟 **Kasih Makan Si Mochi** biar nggak kelaparan\n🧠 **Tebak Pikiran** ronde hari ini!",
-              "color": 3849464,
-              "footer": { "text": "Pengingat Otomatis Harian • Pukul 20:00 WITA 🌿" }
+              "title": "🏡 Waktunya Mampir ke Cozy Space! 💙",
+              "description": "Haii kalian! Jangan lupa login hari ini buat check-in streak, kasih makan kucing virtualnya, dan main mini-game bareng ya! 🐾✨\n\n👉 **[Klik di Sini untuk Masuk ke Ruang Kita](https://comfort-zone-one.vercel.app)**",
+              "color": 8246268,
+              "footer": {
+                "text": "Cozy Space Reminder • Selamat beristirahat malam ini 🌙"
+              }
             }]
           }' \
-          https://discord.com/api/webhooks/1577309112998305882/6D1F1PLJL1JHJI40fvE-Bz0OQuFCIOsK28S35e0sGss1ELxN4APwZ0bzuNkTwNLSPnh6
+          "$WEBHOOK_URL"
