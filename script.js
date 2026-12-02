@@ -11,7 +11,128 @@ const FIREBASE_DB_URL = "https://cozy-space-85bc8-default-rtdb.asia-southeast1.f
 const DISCORD_WEBHOOK_URL = "https://discord.com/api/webhooks/1577309112998305882/6D1F1PLJL1JHJI40fvE-Bz0OQuFCIOsK28S35e0sGss1ELxN4APwZ0bzuNkTwNLSPnh6";
 
 // =================================================================
-// 📚 BANK SOAL KUIS & TANTANGAN (TANPA EMOJI BERLEBIH)
+// 🛋️ KATALOG FURNITUR HARIAN (12 ITEM SVG BERWARNA, ROTASI TIAP HARI)
+// =================================================================
+const FURNITURE_CATALOG = [
+  // --- SLOT KIRI (SUDUT TANAMAN / LAMPU / RAK) ---
+  {
+    id: "monstera",
+    slot: "left",
+    name: "Tanaman Monstera",
+    desc: "Pot terakota dengan daun hijau segar",
+    price: 30,
+    iconSvg: `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#3E8E63" stroke-width="2"><path d="M12 22v-9"/><path d="M12 13c-3 0-6-2.5-6-6 3.5 0 6 2.5 6 6Z"/><path d="M12 13c3 0 6-2.5 6-6-3.5 0-6 2.5 6 6Z"/></svg>`,
+    roomSvg: `<svg width="64" height="82" viewBox="0 0 64 82" fill="none"><path d="M22 54h20l-3 22H25l-3-22z" fill="#D96B43" stroke="#8C3E20" stroke-width="1.8"/><rect x="20" y="50" width="24" height="5" rx="2" fill="#E8845E" stroke="#8C3E20" stroke-width="1.8"/><path d="M32 50C32 36 18 32 14 20c8-2 16 4 18 16" fill="#4E9A6F" stroke="#28593D" stroke-width="1.8"/><path d="M32 50C32 34 46 30 50 18c-8-2-16 4-18 16" fill="#3E8E63" stroke="#28593D" stroke-width="1.8"/><path d="M32 46V14c-6 4-8 14 0 22 8-8 6-18 0-22" fill="#68B589" stroke="#28593D" stroke-width="1.8"/></svg>`
+  },
+  {
+    id: "floor_lamp",
+    slot: "left",
+    name: "Lampu Lantai Madu",
+    desc: "Kap lampu kain kuning hangat",
+    price: 35,
+    iconSvg: `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#E59F3C" stroke-width="2"><path d="M8 2h8l2 7H6l2-7z"/><line x1="12" y1="9" x2="12" y2="21"/><line x1="8" y1="21" x2="16" y2="21"/></svg>`,
+    roomSvg: `<svg width="56" height="92" viewBox="0 0 56 92" fill="none"><polygon points="16,12 40,12 46,32 10,32" fill="#F4B942" stroke="#9C6B14" stroke-width="1.8"/><line x1="28" y1="32" x2="28" y2="82" stroke="#7A5230" stroke-width="3"/><ellipse cx="28" cy="83" rx="13" ry="4" fill="#A66B43" stroke="#6E4224" stroke-width="1.8"/></svg>`
+  },
+  {
+    id: "bookshelf_mini",
+    slot: "left",
+    name: "Rak Buku Kayu",
+    desc: "Rak kecil berisi koleksi novel",
+    price: 45,
+    iconSvg: `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#B5764A" stroke-width="2"><rect x="4" y="3" width="16" height="18" rx="2"/><line x1="4" y1="12" x2="20" y2="12"/></svg>`,
+    roomSvg: `<svg width="64" height="78" viewBox="0 0 64 78" fill="none"><rect x="10" y="14" width="44" height="58" rx="4" fill="#C48658" stroke="#734726" stroke-width="1.8"/><rect x="14" y="18" width="36" height="23" fill="#F5E8D7"/><rect x="14" y="45" width="36" height="23" fill="#F5E8D7"/><rect x="18" y="23" width="6" height="18" fill="#D96B43"/><rect x="25" y="25" width="6" height="16" fill="#4A89A8"/><rect x="32" y="22" width="6" height="19" fill="#3E8E63"/><rect x="20" y="50" width="7" height="18" fill="#E59F3C"/><rect x="28" y="52" width="7" height="16" fill="#D96B43"/></svg>`
+  },
+
+  // --- SLOT KANAN (SOFA / KURSI / MEJA SANTAI) ---
+  {
+    id: "linen_sofa",
+    slot: "right",
+    name: "Sofa Terakota",
+    desc: "Sofa empuk nuansa bata hangat",
+    price: 50,
+    iconSvg: `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#D96B43" stroke-width="2"><path d="M20 9V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v3"/><path d="M2 11v5a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-5a2 2 0 0 0-4 0v2H6v-2a2 2 0 0 0-4 0Z"/></svg>`,
+    roomSvg: `<svg width="118" height="72" viewBox="0 0 118 72" fill="none"><rect x="14" y="18" width="90" height="34" rx="10" fill="#E3825D" stroke="#8C3E20" stroke-width="1.8"/><rect x="6" y="30" width="14" height="28" rx="6" fill="#D96B43" stroke="#8C3E20" stroke-width="1.8"/><rect x="98" y="30" width="14" height="28" rx="6" fill="#D96B43" stroke="#8C3E20" stroke-width="1.8"/><rect x="16" y="42" width="86" height="16" rx="5" fill="#F29F7E" stroke="#8C3E20" stroke-width="1.8"/><line x1="22" y1="58" x2="20" y2="68" stroke="#6E4224" stroke-width="2.5" stroke-linecap="round"/><line x1="96" y1="58" x2="98" y2="68" stroke="#6E4224" stroke-width="2.5" stroke-linecap="round"/></svg>`
+  },
+  {
+    id: "sage_armchair",
+    slot: "right",
+    name: "Kursi Santai Sage",
+    desc: "Kursi baca warna hijau botanical",
+    price: 45,
+    iconSvg: `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#3E8E63" stroke-width="2"><path d="M6 10V6a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v4"/><rect x="4" y="10" width="16" height="8" rx="2"/><line x1="6" y1="18" x2="6" y2="21"/><line x1="18" y1="18" x2="18" y2="21"/></svg>`,
+    roomSvg: `<svg width="92" height="72" viewBox="0 0 92 72" fill="none"><rect x="18" y="14" width="56" height="36" rx="12" fill="#5CA67B" stroke="#28593D" stroke-width="1.8"/><rect x="10" y="28" width="14" height="28" rx="6" fill="#3E8E63" stroke="#28593D" stroke-width="1.8"/><rect x="68" y="28" width="14" height="28" rx="6" fill="#3E8E63" stroke="#28593D" stroke-width="1.8"/><rect x="18" y="42" width="56" height="15" rx="5" fill="#82C29D" stroke="#28593D" stroke-width="1.8"/><line x1="24" y1="57" x2="22" y2="68" stroke="#6E4224" stroke-width="2.5" stroke-linecap="round"/><line x1="68" y1="57" x2="70" y2="68" stroke="#6E4224" stroke-width="2.5" stroke-linecap="round"/></svg>`
+  },
+  {
+    id: "sky_beanbag",
+    slot: "right",
+    name: "Beanbag Biru Langit",
+    desc: "Bantal duduk besar yang nyaman",
+    price: 40,
+    iconSvg: `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#4A89A8" stroke-width="2"><path d="M5 17c-1-5 2-11 7-11s8 6 7 11c-.5 2.5-3 3-7 3s-6.5-.5-7-3z"/></svg>`,
+    roomSvg: `<svg width="94" height="66" viewBox="0 0 94 66" fill="none"><path d="M14 52C10 34 24 14 47 14s37 20 33 38c-2 8-14 10-33 10S16 60 14 52z" fill="#6BA6C4" stroke="#2E5A70" stroke-width="1.8"/><path d="M26 46c4-8 14-12 21-12s17 4 21 12" stroke="#9AC7DE" stroke-width="2.5" stroke-linecap="round"/></svg>`
+  },
+
+  // --- SLOT GANTUNG (LONCENG / TANAMAN GANTUNG / BINTANG) ---
+  {
+    id: "ceramic_chime",
+    slot: "hanging",
+    name: "Lonceng Keramik",
+    desc: "Hiasan gantung hijau di dekat jendela",
+    price: 35,
+    iconSvg: `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#3E8E63" stroke-width="2"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>`,
+    roomSvg: `<svg width="42" height="66" viewBox="0 0 42 66" fill="none"><line x1="21" y1="0" x2="21" y2="12" stroke="#7A5230" stroke-width="1.8"/><path d="M11 26c0-7 4.5-14 10-14s10 7 10 14H11z" fill="#5CA67B" stroke="#28593D" stroke-width="1.8"/><line x1="21" y1="26" x2="21" y2="48" stroke="#7A5230" stroke-width="1.5"/><rect x="16" y="44" width="10" height="16" rx="2" fill="#F4B942" stroke="#9C6B14" stroke-width="1.5"/></svg>`
+  },
+  {
+    id: "hanging_ivy",
+    slot: "hanging",
+    name: "Tanaman Gantung",
+    desc: "Pot rotan gantung berdaun rimbun",
+    price: 40,
+    iconSvg: `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#4E9A6F" stroke-width="2"><path d="M12 2v6"/><path d="M7 8h10l-1 6H8L7 8z"/><path d="M9 14c-2 3-2 6 0 8"/><path d="M15 14c2 3 2 6 0 8"/></svg>`,
+    roomSvg: `<svg width="52" height="72" viewBox="0 0 52 72" fill="none"><line x1="26" y1="0" x2="26" y2="16" stroke="#7A5230" stroke-width="1.6"/><line x1="26" y1="16" x2="14" y2="30" stroke="#7A5230" stroke-width="1.4"/><line x1="26" y1="16" x2="38" y2="30" stroke="#7A5230" stroke-width="1.4"/><path d="M12 30h28l-4 14H16l-4-14z" fill="#D96B43" stroke="#8C3E20" stroke-width="1.6"/><path d="M16 32c-6 4-8 14-4 22" stroke="#3E8E63" stroke-width="3" stroke-linecap="round"/><path d="M36 32c6 4 8 14 4 22" stroke="#4E9A6F" stroke-width="3" stroke-linecap="round"/><path d="M26 32c0 8-2 18 0 26" stroke="#3E8E63" stroke-width="3" stroke-linecap="round"/></svg>`
+  },
+  {
+    id: "star_garland",
+    slot: "hanging",
+    name: "Gantungan Bintang",
+    desc: "Ornamen bintang kuning keemasan",
+    price: 30,
+    iconSvg: `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#E59F3C" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>`,
+    roomSvg: `<svg width="46" height="68" viewBox="0 0 46 68" fill="none"><line x1="23" y1="0" x2="23" y2="24" stroke="#9C6B14" stroke-width="1.6"/><polygon points="23,22 26.5,30 35,31 28.5,37 30,45 23,41 16,45 17.5,37 11,31 19.5,30" fill="#F4B942" stroke="#9C6B14" stroke-width="1.6"/><circle cx="23" cy="54" r="3.5" fill="#D96B43"/></svg>`
+  },
+
+  // --- SLOT LANTAI (KASUR MOCHI / MAINAN / KERANJANG) ---
+  {
+    id: "rattan_bed",
+    slot: "floor",
+    name: "Kasur Rotan Mochi",
+    desc: "Tempat tidur empuk untuk Mochi",
+    price: 55,
+    iconSvg: `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#C48658" stroke-width="2"><ellipse cx="12" cy="14" rx="9" ry="5"/><path d="M5 14c0-2 3-3 7-3s7 1 7 3"/></svg>`,
+    roomSvg: `<svg width="78" height="42" viewBox="0 0 78 42" fill="none"><ellipse cx="39" cy="26" rx="35" ry="12" fill="#C48658" stroke="#734726" stroke-width="1.8"/><ellipse cx="39" cy="24" rx="27" ry="8" fill="#FCEAE3" stroke="#D96B43" stroke-width="1.5"/></svg>`
+  },
+  {
+    id: "cat_scratcher",
+    slot: "floor",
+    name: "Tiang Cakar Kucing",
+    desc: "Menara mainan dengan bola gantung",
+    price: 50,
+    iconSvg: `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#E59F3C" stroke-width="2"><rect x="5" y="18" width="14" height="3" rx="1"/><line x1="12" y1="6" x2="12" y2="18"/><circle cx="12" cy="5" r="2"/></svg>`,
+    roomSvg: `<svg width="62" height="68" viewBox="0 0 62 68" fill="none"><rect x="10" y="54" width="42" height="8" rx="3" fill="#C48658" stroke="#734726" stroke-width="1.8"/><rect x="26" y="18" width="10" height="36" fill="#E8C391" stroke="#8C6239" stroke-width="1.6"/><rect x="14" y="12" width="34" height="7" rx="3" fill="#5CA67B" stroke="#28593D" stroke-width="1.6"/><line x1="18" y1="19" x2="18" y2="30" stroke="#734726" stroke-width="1.5"/><circle cx="18" cy="33" r="4" fill="#D96B43"/></svg>`
+  },
+  {
+    id: "yarn_basket",
+    slot: "floor",
+    name: "Keranjang Bola Benang",
+    desc: "Wadah mainan warna-warni di lantai",
+    price: 35,
+    iconSvg: `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#4A89A8" stroke-width="2"><path d="M5 11h14l-2 9H7l-2-9z"/><circle cx="10" cy="8" r="3"/><circle cx="15" cy="9" r="2.5"/></svg>`,
+    roomSvg: `<svg width="64" height="46" viewBox="0 0 64 46" fill="none"><circle cx="24" cy="20" r="9" fill="#6BA6C4" stroke="#2E5A70" stroke-width="1.6"/><circle cx="38" cy="19" r="9" fill="#E59F3C" stroke="#9C6B14" stroke-width="1.6"/><circle cx="31" cy="15" r="8" fill="#D96B43" stroke="#8C3E20" stroke-width="1.6"/><path d="M12 22h40l-5 18H17l-5-18z" fill="#C48658" stroke="#734726" stroke-width="1.8"/></svg>`
+  }
+];
+
+// =================================================================
+// 📚 BANK SOAL KUIS & TANTANGAN
 // =================================================================
 const DEFAULT_QUIZZES = [
   { q: "Kalau malam minggu santai, enaknya ngapain bareng?", a: "Mabar Roblox / Minecraft", b: "Nonton Film / Drakor Bareng" },
@@ -36,25 +157,26 @@ const DEFAULT_QUESTS = [
 
 // --- IKON SVG UNTUK MINI-GAME & KEBUN ---
 const SVG_ASSETS = {
-  fish: `<svg width="28" height="28" viewBox="0 0 24 24" fill="#8AB097" stroke="#365940" stroke-width="1.8"><path d="M6.5 12c.94-3.46 4.94-6 8.5-6 3.56 0 6.06 2.54 7 6-.94 3.47-3.44 6-7 6s-7.56-2.53-8.5-6Z"/><path d="M7 10.67C7 8 5.58 5.97 2.73 5.5c-1 1.5-1 5 .23 6.5-1.24 1.5-1.24 5-.23 6.5C5.58 18.03 7 16 7 13.33"/></svg>`,
-  star: `<svg width="26" height="26" viewBox="0 0 24 24" fill="#E9C46A" stroke="#9C7A24" stroke-width="1.8"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>`,
-  cactus: `<svg width="26" height="26" viewBox="0 0 24 24" fill="#C86D51" stroke="#8C432D" stroke-width="1.8"><path d="M12 2v20"/><path d="M12 10H8a2 2 0 0 1-2-2V6"/><path d="M12 14h4a2 2 0 0 0 2-2v-2"/></svg>`,
-  flowerStage1: `<svg width="80" height="95" viewBox="0 0 80 95" fill="none"><path d="M26 66h28l-4 22H30l-4-22z" fill="#C86D51" stroke="#8C432D" stroke-width="1.8"/><rect x="24" y="61" width="32" height="5" rx="2" fill="#D98266" stroke="#8C432D" stroke-width="1.8"/><path d="M40 61V48c-5 0-9-4-9-9 5 0 9 4 9 9Z" fill="#6FA37E" stroke="#365940" stroke-width="1.8"/></svg>`,
-  flowerStage2: `<svg width="80" height="95" viewBox="0 0 80 95" fill="none"><path d="M26 66h28l-4 22H30l-4-22z" fill="#C86D51" stroke="#8C432D" stroke-width="1.8"/><rect x="24" y="61" width="32" height="5" rx="2" fill="#D98266" stroke="#8C432D" stroke-width="1.8"/><path d="M40 61V34" stroke="#365940" stroke-width="2.2"/><path d="M40 48c-8 0-14-5-14-12 8 0 14 5 14 12Z" fill="#6FA37E" stroke="#365940" stroke-width="1.8"/><path d="M40 42c8 0 14-5 14-12-8 0-14 5-14 12Z" fill="#4D7C5D" stroke="#365940" stroke-width="1.8"/></svg>`,
-  flowerStage3: `<svg width="80" height="95" viewBox="0 0 80 95" fill="none"><path d="M26 66h28l-4 22H30l-4-22z" fill="#C86D51" stroke="#8C432D" stroke-width="1.8"/><rect x="24" y="61" width="32" height="5" rx="2" fill="#D98266" stroke="#8C432D" stroke-width="1.8"/><path d="M40 61V26" stroke="#365940" stroke-width="2.2"/><path d="M40 48c-8 0-14-5-14-12 8 0 14 5 14 12Z" fill="#6FA37E" stroke="#365940" stroke-width="1.8"/><path d="M40 44c8 0 14-5 14-12-8 0-14 5-14 12Z" fill="#4D7C5D" stroke="#365940" stroke-width="1.8"/><path d="M33 26c0-6 3-11 7-11s7 5 7 11H33z" fill="#E9C46A" stroke="#9C7A24" stroke-width="1.8"/></svg>`,
-  flowerStage4: `<svg width="80" height="95" viewBox="0 0 80 95" fill="none"><path d="M26 66h28l-4 22H30l-4-22z" fill="#C86D51" stroke="#8C432D" stroke-width="1.8"/><rect x="24" y="61" width="32" height="5" rx="2" fill="#D98266" stroke="#8C432D" stroke-width="1.8"/><path d="M40 61V26" stroke="#365940" stroke-width="2.2"/><path d="M40 48c-8 0-14-5-14-12 8 0 14 5 14 12Z" fill="#6FA37E" stroke="#365940" stroke-width="1.8"/><path d="M40 44c8 0 14-5 14-12-8 0-14 5-14 12Z" fill="#4D7C5D" stroke="#365940" stroke-width="1.8"/><circle cx="40" cy="20" r="13" fill="#E9C46A" stroke="#9C7A24" stroke-width="1.8"/><circle cx="40" cy="20" r="6" fill="#8C5E35"/></svg>`
+  fish: `<svg width="28" height="28" viewBox="0 0 24 24" fill="#5CA67B" stroke="#28593D" stroke-width="1.8"><path d="M6.5 12c.94-3.46 4.94-6 8.5-6 3.56 0 6.06 2.54 7 6-.94 3.47-3.44 6-7 6s-7.56-2.53-8.5-6Z"/><path d="M7 10.67C7 8 5.58 5.97 2.73 5.5c-1 1.5-1 5 .23 6.5-1.24 1.5-1.24 5-.23 6.5C5.58 18.03 7 16 7 13.33"/></svg>`,
+  star: `<svg width="26" height="26" viewBox="0 0 24 24" fill="#F4B942" stroke="#9C6B14" stroke-width="1.8"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>`,
+  cactus: `<svg width="26" height="26" viewBox="0 0 24 24" fill="#D96B43" stroke="#8C3E20" stroke-width="1.8"><path d="M12 2v20"/><path d="M12 10H8a2 2 0 0 1-2-2V6"/><path d="M12 14h4a2 2 0 0 0 2-2v-2"/></svg>`,
+  flowerStage1: `<svg width="80" height="95" viewBox="0 0 80 95" fill="none"><path d="M26 66h28l-4 22H30l-4-22z" fill="#D96B43" stroke="#8C3E20" stroke-width="1.8"/><rect x="24" y="61" width="32" height="5" rx="2" fill="#E8845E" stroke="#8C3E20" stroke-width="1.8"/><path d="M40 61V48c-5 0-9-4-9-9 5 0 9 4 9 9Z" fill="#5CA67B" stroke="#28593D" stroke-width="1.8"/></svg>`,
+  flowerStage2: `<svg width="80" height="95" viewBox="0 0 80 95" fill="none"><path d="M26 66h28l-4 22H30l-4-22z" fill="#D96B43" stroke="#8C3E20" stroke-width="1.8"/><rect x="24" y="61" width="32" height="5" rx="2" fill="#E8845E" stroke="#8C3E20" stroke-width="1.8"/><path d="M40 61V34" stroke="#28593D" stroke-width="2.2"/><path d="M40 48c-8 0-14-5-14-12 8 0 14 5 14 12Z" fill="#5CA67B" stroke="#28593D" stroke-width="1.8"/><path d="M40 42c8 0 14-5 14-12-8 0-14 5-14 12Z" fill="#3E8E63" stroke="#28593D" stroke-width="1.8"/></svg>`,
+  flowerStage3: `<svg width="80" height="95" viewBox="0 0 80 95" fill="none"><path d="M26 66h28l-4 22H30l-4-22z" fill="#D96B43" stroke="#8C3E20" stroke-width="1.8"/><rect x="24" y="61" width="32" height="5" rx="2" fill="#E8845E" stroke="#8C3E20" stroke-width="1.8"/><path d="M40 61V26" stroke="#28593D" stroke-width="2.2"/><path d="M40 48c-8 0-14-5-14-12 8 0 14 5 14 12Z" fill="#5CA67B" stroke="#28593D" stroke-width="1.8"/><path d="M40 44c8 0 14-5 14-12-8 0-14 5-14 12Z" fill="#3E8E63" stroke="#28593D" stroke-width="1.8"/><path d="M33 26c0-6 3-11 7-11s7 5 7 11H33z" fill="#F4B942" stroke="#9C6B14" stroke-width="1.8"/></svg>`,
+  flowerStage4: `<svg width="80" height="95" viewBox="0 0 80 95" fill="none"><path d="M26 66h28l-4 22H30l-4-22z" fill="#D96B43" stroke="#8C3E20" stroke-width="1.8"/><rect x="24" y="61" width="32" height="5" rx="2" fill="#E8845E" stroke="#8C3E20" stroke-width="1.8"/><path d="M40 61V26" stroke="#28593D" stroke-width="2.2"/><path d="M40 48c-8 0-14-5-14-12 8 0 14 5 14 12Z" fill="#5CA67B" stroke="#28593D" stroke-width="1.8"/><path d="M40 44c8 0 14-5 14-12-8 0-14 5-14 12Z" fill="#3E8E63" stroke="#28593D" stroke-width="1.8"/><circle cx="40" cy="20" r="13" fill="#F4B942" stroke="#9C6B14" stroke-width="1.8"/><circle cx="40" cy="20" r="6" fill="#734726"/></svg>`
 };
 
 const MEMORY_SVGS = [
-  `<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>`,
-  `<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 22v-9"/><path d="M12 13c-3 0-6-2.5-6-6 3.5 0 6 2.5 6 6Z"/><path d="M12 13c3 0 6-2.5 6-6-3.5 0-6 2.5-6 6Z"/></svg>`,
-  `<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/></svg>`,
-  `<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>`,
-  `<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M18 8h1a4 4 0 0 1 0 8h-1"/><path d="M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z"/><line x1="6" y1="1" x2="6" y2="4"/><line x1="10" y1="1" x2="10" y2="4"/><line x1="14" y1="1" x2="14" y2="4"/></svg>`,
-  `<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>`
+  `<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>`,
+  `<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M12 22v-9"/><path d="M12 13c-3 0-6-2.5-6-6 3.5 0 6 2.5 6 6Z"/><path d="M12 13c3 0 6-2.5 6-6-3.5 0-6 2.5 6 6Z"/></svg>`,
+  `<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/></svg>`,
+  `<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>`,
+  `<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M18 8h1a4 4 0 0 1 0 8h-1"/><path d="M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z"/><line x1="6" y1="1" x2="6" y2="4"/><line x1="10" y1="1" x2="10" y2="4"/><line x1="14" y1="1" x2="14" y2="4"/></svg>`,
+  `<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>`
 ];
 
 let currentUserRole = localStorage.getItem('user_role') || null;
+let catalogOffset = 0; // Untuk rotasi harian / manual
 
 let gameData = {
   coins: 50,
@@ -65,7 +187,8 @@ let gameData = {
   lastLitDate: null,
   checkinKila: null,
   checkinAle: null,
-  decor: { plant: false, lamp: false, star: false, bed: false },
+  ownedFurniture: [],
+  equippedSlots: { left: null, right: null, hanging: null, floor: null },
   photos: [],
   flowerGrowth: 0,
   harvestCount: 0,
@@ -102,7 +225,8 @@ async function loadCloudData() {
         lastLitDate: cloudData.lastLitDate ?? null,
         checkinKila: cloudData.checkinKila ?? null,
         checkinAle: cloudData.checkinAle ?? null,
-        decor: cloudData.decor || { plant: false, lamp: false, star: false, bed: false },
+        ownedFurniture: Array.isArray(cloudData.ownedFurniture) ? cloudData.ownedFurniture : [],
+        equippedSlots: cloudData.equippedSlots || { left: null, right: null, hanging: null, floor: null },
         photos: Array.isArray(cloudData.photos) ? cloudData.photos : [],
         flowerGrowth: cloudData.flowerGrowth ?? 0,
         harvestCount: cloudData.harvestCount ?? 0,
@@ -151,7 +275,7 @@ function sendDiscordNotif(judul, deskripsi) {
       embeds: [{
         title: judul,
         description: deskripsi,
-        color: 5078109,
+        color: 14248771,
         footer: { text: "Cozy Cottage • Live Update" }
       }]
     })
@@ -226,6 +350,111 @@ function startRelationshipTimer() {
   updateTimer();
   if (timerInterval) clearInterval(timerInterval);
   timerInterval = setInterval(updateTimer, 1000);
+}
+
+// --- KATALOG FURNITUR HARIAN & SISTEM PASANG ---
+function getTodaysCatalog() {
+  const dayNumber = Math.floor(Date.now() / (1000 * 60 * 60 * 24)) + catalogOffset;
+  const slots = ["left", "right", "hanging", "floor"];
+  return slots.map(slotName => {
+    const itemsInSlot = FURNITURE_CATALOG.filter(f => f.slot === slotName);
+    return itemsInSlot[dayNumber % itemsInSlot.length];
+  });
+}
+
+function rotateShopCatalog() {
+  catalogOffset++;
+  renderShopAndRoom();
+}
+
+async function handleFurnitureAction(itemId) {
+  await loadCloudData();
+  const item = FURNITURE_CATALOG.find(f => f.id === itemId);
+  if (!item) return;
+
+  if (!Array.isArray(gameData.ownedFurniture)) gameData.ownedFurniture = [];
+  if (!gameData.equippedSlots) gameData.equippedSlots = { left: null, right: null, hanging: null, floor: null };
+
+  const isOwned = gameData.ownedFurniture.includes(itemId);
+
+  if (!isOwned) {
+    if (gameData.coins < item.price) {
+      showBubble("Koin belum mencukupi");
+      return;
+    }
+    gameData.coins -= item.price;
+    gameData.ownedFurniture.push(itemId);
+    gameData.equippedSlots[item.slot] = itemId;
+    showBubble(`${item.name} terpasang!`);
+    triggerCatReaction(['Terpasang']);
+    sendDiscordNotif("Furnitur Baru Dibeli", `Membeli dan memasang **${item.name}** di dalam kamar.`);
+  } else {
+    // Jika sudah dimiliki tapi belum terpasang di slot tersebut, langsung pasang
+    gameData.equippedSlots[item.slot] = itemId;
+    showBubble(`Mengganti ke ${item.name}`);
+    triggerCatReaction(['Diganti']);
+  }
+
+  await saveData();
+}
+
+function renderShopAndRoom() {
+  // 1. Render 4 Slot Furnitur di dalam Kamar
+  const slots = ["left", "right", "hanging", "floor"];
+  slots.forEach(slotName => {
+    const slotEl = document.getElementById(`slot-${slotName}`);
+    const equippedId = gameData.equippedSlots ? gameData.equippedSlots[slotName] : null;
+    if (equippedId) {
+      const itemObj = FURNITURE_CATALOG.find(f => f.id === equippedId);
+      slotEl.innerHTML = itemObj ? itemObj.roomSvg : '';
+    } else {
+      slotEl.innerHTML = '';
+    }
+  });
+
+  // 2. Render Daftar Katalog Hari Ini
+  const dateLabel = document.getElementById('daily-catalog-date');
+  if (dateLabel) {
+    const todayFormatted = new Date().toLocaleDateString('id-ID', { day: 'numeric', month: 'short', year: 'numeric' });
+    dateLabel.innerText = catalogOffset === 0 ? `Edisi ${todayFormatted}` : `Katalog Pilihan #${catalogOffset + 1}`;
+  }
+
+  const listEl = document.getElementById('dynamic-shop-list');
+  if (!listEl) return;
+  listEl.innerHTML = '';
+
+  const todaysItems = getTodaysCatalog();
+  todaysItems.forEach(item => {
+    const isOwned = Array.isArray(gameData.ownedFurniture) && gameData.ownedFurniture.includes(item.id);
+    const isEquipped = gameData.equippedSlots && gameData.equippedSlots[item.slot] === item.id;
+
+    let btnClass = 'buy-btn';
+    let btnText = `${item.price} Koin`;
+    let disabledAttr = '';
+
+    if (isEquipped) {
+      btnClass = 'buy-btn equipped';
+      btnText = 'Terpasang';
+      disabledAttr = 'disabled';
+    } else if (isOwned) {
+      btnClass = 'buy-btn equip-ready';
+      btnText = 'Pasang';
+    }
+
+    const row = document.createElement('div');
+    row.className = 'shop-item';
+    row.innerHTML = `
+      <div class="shop-info">
+        <div class="shop-svg-icon">${item.iconSvg}</div>
+        <div>
+          <strong>${item.name}</strong>
+          <small>${item.desc}</small>
+        </div>
+      </div>
+      <button class="${btnClass}" ${disabledAttr} onclick="handleFurnitureAction('${item.id}')">${btnText}</button>
+    `;
+    listEl.appendChild(row);
+  });
 }
 
 // --- DUAL CO-OP CHECK-IN & STREAK ---
@@ -538,15 +767,8 @@ function renderUI() {
   document.getElementById('hunger-val').innerText = gameData.hunger + '%';
   document.getElementById('hunger-bar').style.width = gameData.hunger + '%';
 
-  ['plant', 'lamp', 'star', 'bed'].forEach(item => {
-    const el = document.getElementById(`decor-${item}`);
-    const btn = document.getElementById(`btn-${item}`);
-    if (gameData.decor && gameData.decor[item]) {
-      el.classList.remove('hidden');
-      btn.innerText = 'Terpasang';
-      btn.disabled = true;
-    }
-  });
+  // Render Furnitur Kamar & Katalog Harian
+  renderShopAndRoom();
 
   // Render Kebun Bunga SVG
   document.getElementById('harvest-count').innerText = gameData.harvestCount || 0;
@@ -680,20 +902,6 @@ function petAction(type, event) {
     sendDiscordNotif("Mochi Naik Level", `Mochi sekarang naik ke **Level ${newLevel}**.`);
   }
   saveData();
-}
-
-function buyDecor(item, price, itemName) {
-  if (!gameData.decor) gameData.decor = {};
-  if (gameData.coins >= price && !gameData.decor[item]) {
-    gameData.coins -= price;
-    gameData.decor[item] = true;
-    showBubble("Ruangan jadi lebih nyaman");
-    triggerCatReaction(['Terpasang']);
-    sendDiscordNotif("Dekorasi Baru", `Baru saja menambahkan **${itemName}** ke dalam ruangan.`);
-    saveData();
-  } else {
-    showBubble("Koin belum mencukupi");
-  }
 }
 
 // --- NAVIGASI HALAMAN ---
@@ -841,7 +1049,7 @@ function initMemoryGame() {
     card.className = 'mem-card';
     card.dataset.cardId = item.id;
     card.dataset.svg = item.svg;
-    card.innerHTML = `<span style="font-size:16px;font-weight:700;color:#B5A895;">•</span>`;
+    card.innerHTML = `<span style="font-size:16px;font-weight:700;">•</span>`;
     card.onclick = () => flipCard(card);
     grid.appendChild(card);
   });
@@ -873,8 +1081,8 @@ function flipCard(card) {
       setTimeout(() => {
         c1.classList.remove('flipped');
         c2.classList.remove('flipped');
-        c1.innerHTML = `<span style="font-size:16px;font-weight:700;color:#B5A895;">•</span>`;
-        c2.innerHTML = `<span style="font-size:16px;font-weight:700;color:#B5A895;">•</span>`;
+        c1.innerHTML = `<span style="font-size:16px;font-weight:700;">•</span>`;
+        c2.innerHTML = `<span style="font-size:16px;font-weight:700;">•</span>`;
         flippedCards = [];
       }, 700);
     }
