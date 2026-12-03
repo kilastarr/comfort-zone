@@ -850,3 +850,242 @@ body {
   .room-stage { height: 300px; }
   .polaroid-grid { grid-template-columns: repeat(2, 1fr); gap: 12px; }
 }
+
+/* =========================================================
+   TEMA PIKSEL (8-bit)
+   Semua gaya di bawah ini menimpa tampilan sebelumnya:
+   sudut kotak, garis tebal, bayangan keras, font piksel,
+   dan animasi bergerak patah-patah (steps) seperti sprite.
+   ========================================================= */
+:root {
+  --px-ink: #2B1D14;
+  --px-paper: #FFF6DF;
+  --px-shadow: 4px 4px 0 var(--px-ink);
+  --px-shadow-sm: 2px 2px 0 var(--px-ink);
+  --border-light: #2B1D14;
+  --border-strong: #2B1D14;
+  --bg-canvas: #F7E3C4;
+}
+
+* {
+  font-family: 'Pixelify Sans', 'Courier New', monospace;
+  border-radius: 0 !important;
+  -webkit-font-smoothing: none;
+  font-smooth: never;
+}
+
+/* Semua gambar vektor dipaksa tajam tanpa anti-alias */
+svg, svg * { shape-rendering: crispEdges; }
+img { image-rendering: pixelated; }
+
+body {
+  font-size: 15px;
+  background-color: #F7E3C4;
+  background-image:
+    linear-gradient(45deg, rgba(43,29,20,.06) 25%, transparent 25%, transparent 75%, rgba(43,29,20,.06) 75%),
+    linear-gradient(45deg, rgba(43,29,20,.06) 25%, transparent 25%, transparent 75%, rgba(43,29,20,.06) 75%);
+  background-size: 16px 16px;
+  background-position: 0 0, 8px 8px;
+}
+
+/* Judul pakai font piksel klasik */
+.serif-title, .login-eyebrow, .quest-tag {
+  font-family: 'Press Start 2P', 'Courier New', monospace;
+  letter-spacing: 0;
+  line-height: 1.5;
+}
+.login-card h2 { font-size: 20px; }
+.brand-header h3 { font-size: 12px; }
+.page-header h1 { font-size: 16px; line-height: 1.6; }
+.panel-box h3 { font-size: 12px; line-height: 1.6; }
+.login-eyebrow, .quest-tag { font-size: 9px; letter-spacing: 0; }
+
+.subtitle, .panel-desc { font-size: 15px; }
+.brand-sub { font-size: 14px; }
+.wallet-item span, .timer-label { font-size: 13px; }
+.timer-value { font-size: 14px; }
+.user-chip, .streak-pill, .pet-rank-badge, .bouquet-badge, .daily-edition-tag { font-size: 13px; }
+.stat-box, .quiz-result, .shop-info small, .flower-label { font-size: 13.5px; }
+.nav-item { font-size: 15px; }
+.buy-btn, .mini-refresh-btn, .checkin-btn, .secondary-btn, .action-btn, .tab-pill, .quiz-opt-btn, .logout-btn, .primary-btn { font-size: 14px; font-weight: 600; }
+
+/* Kartu & panel: garis tebal + bayangan keras */
+.login-card, .panel-box, .sidebar, .stat-box, .quiz-card, .shop-item,
+.love-timer-box, .wallet-card, .flower-stage, .active-quest-banner,
+.polaroid-card, .dual-status-box, .catch-hud {
+  border: 3px solid var(--px-ink);
+}
+.login-card, .panel-box, .polaroid-card { box-shadow: var(--px-shadow); }
+.panel-box { background: var(--px-paper); }
+.sidebar { border-width: 0 4px 0 0; background: #FFF0CC; }
+.shop-item, .quiz-card, .stat-box, .quiz-result { box-shadow: var(--px-shadow-sm); }
+
+.page-header { border-bottom: 4px dashed var(--px-ink); }
+
+.brand-mark { border: 3px solid var(--px-ink); box-shadow: var(--px-shadow-sm); }
+.wallet-card { background: #FFD97A; }
+.wallet-item span { color: var(--px-ink); }
+.wallet-divider { width: 3px; background: var(--px-ink); }
+.love-timer-box { background: #A8D8EA; }
+.timer-label { color: var(--px-ink); }
+
+.login-wrapper {
+  background-color: #F7E3C4;
+  background-image: linear-gradient(0deg, #FFD97A 0 12%, transparent 12%), radial-gradient(circle, rgba(43,29,20,.12) 2px, transparent 2px);
+  background-size: 100% 100%, 16px 16px;
+}
+.login-eyebrow { border: 3px solid var(--px-ink); background: #FFB59A; color: var(--px-ink); }
+
+/* Tombol: kotak tebal, saat ditekan "turun" ke bayangannya */
+.primary-btn, .secondary-btn, .checkin-btn, .buy-btn, .action-btn,
+.quiz-opt-btn, .mini-refresh-btn, .tab-pill, .logout-btn, .nav-item {
+  border: 3px solid var(--px-ink);
+  box-shadow: var(--px-shadow-sm);
+  transition: none;
+}
+.primary-btn { background-color: #5CBF7F; color: var(--px-ink); }
+.primary-btn:hover { background-color: #4DAF70; }
+.primary-btn:disabled, .checkin-btn:disabled { background: #D9C7A6; color: #7A6552; box-shadow: none; }
+.harvest-btn { background-color: #FF8A5C; }
+.harvest-btn:hover { background-color: #F27547; }
+.checkin-btn, .buy-btn { background: #FF8A5C; color: var(--px-ink); }
+.checkin-btn:hover, .buy-btn:hover { background: #F27547; }
+.secondary-btn { background: var(--px-paper); }
+.mini-refresh-btn { background: #FFD97A; color: var(--px-ink); }
+.feed-btn { background: #A8D8EA; color: var(--px-ink); }
+.play-btn { background: #B6E8C4; color: var(--px-ink); }
+.buy-btn.equipped { background: #B6E8C4; color: var(--px-ink); border: 3px solid var(--px-ink); box-shadow: none; }
+.buy-btn.equip-ready { background: #7FC4E0; color: var(--px-ink); }
+.quiz-opt-btn { background: var(--px-paper); }
+.quiz-opt-btn.selected { background: #7FC4E0; color: var(--px-ink); border-color: var(--px-ink); }
+.tab-pill { background: var(--px-paper); color: var(--px-ink); }
+.tab-pill.active { background: #5CBF7F; color: var(--px-ink); border-color: var(--px-ink); }
+.logout-btn { background: var(--px-paper); }
+.logout-btn:hover { background: #FFB59A; color: var(--px-ink); border-color: var(--px-ink); }
+
+.primary-btn:active, .secondary-btn:active, .checkin-btn:active, .buy-btn:active,
+.action-btn:active, .quiz-opt-btn:active, .mini-refresh-btn:active,
+.tab-pill:active, .logout-btn:active, .nav-item:active {
+  transform: translate(2px, 2px);
+  box-shadow: none;
+}
+
+/* Menu navigasi */
+.nav-item { background: var(--px-paper); color: var(--px-ink); box-shadow: none; border-color: transparent; }
+.nav-item:hover { background: #FFE9B0; border-color: var(--px-ink); }
+.nav-item.active { background: #5CBF7F; color: var(--px-ink); border-color: var(--px-ink); box-shadow: var(--px-shadow-sm); }
+
+/* Input */
+.input-group input, .caption-input, .custom-adder input {
+  border: 3px solid var(--px-ink);
+  background: #FFFDF5;
+  font-size: 15px;
+  box-shadow: inset 3px 3px 0 rgba(43,29,20,.12);
+}
+.input-group input:focus, .caption-input:focus, .custom-adder input:focus {
+  background: #FFFFFF;
+  border-color: var(--px-ink);
+  outline: 3px dashed #3E8E63;
+  outline-offset: 2px;
+}
+
+/* Chip & lencana */
+.user-chip, .streak-pill, .pet-rank-badge, .bouquet-badge, .daily-edition-tag {
+  border: 2px solid var(--px-ink);
+  color: var(--px-ink);
+}
+.daily-edition-tag { border: 0; color: #C2502B; }
+.user-chip { background: #FFF0CC; }
+.user-chip.checked { background: #B6E8C4; color: var(--px-ink); }
+.streak-pill.unlit { background: #E8D7B8; color: #7A6552; }
+.streak-pill.lit { background: #FFB59A; color: var(--px-ink); }
+.pet-rank-badge, .bouquet-badge { background: #B6E8C4; }
+.quest-tag { border: 2px solid var(--px-ink); background: #FFD97A; color: var(--px-ink); }
+.active-quest-banner { background: #FFE9B0; }
+.quiz-card { background: #CFE9F5; }
+.quiz-result { background: var(--px-paper); border: 2px solid var(--px-ink); }
+.custom-adder { border-top: 3px dashed var(--px-ink); }
+
+/* Bar status: berpetak seperti HP di game lama */
+.bar-bg { height: 16px; border: 3px solid var(--px-ink); background: #FFFDF5; }
+.bar-fill {
+  transition: width 0.5s steps(8, end);
+  background-image: repeating-linear-gradient(90deg, transparent 0 6px, rgba(43,29,20,.35) 6px 8px);
+}
+.terra-fill { background-color: #FF6F61; }
+.sage-fill { background-color: #5CBF7F; }
+
+/* Kamar Mochi */
+.room-stage {
+  border: 4px solid var(--px-ink);
+  background: #FBD9BD;
+  box-shadow: var(--px-shadow);
+}
+.room-floor { background: #D49E6E; border-top: 4px solid var(--px-ink); }
+.cozy-rug { border: 3px dashed var(--px-ink); background: #FFB59A; }
+.wall-painting, .sunny-window { border-color: var(--px-ink); }
+.sunny-window { border-width: 4px; background: #A8D8EA; }
+.wall-shelf { border: 2px solid var(--px-ink); height: 9px; }
+.pet-bubble { border: 3px solid var(--px-ink); box-shadow: var(--px-shadow-sm); font-size: 14px; }
+.floating-particle { border: 2px solid var(--px-ink); background: #FFD97A; color: var(--px-ink); font-size: 13px; }
+.cat-walker { transition-timing-function: steps(12, end); }
+.cat-head, .cat-tail { animation-timing-function: steps(3, end); }
+.cat-jump { animation-timing-function: steps(6, end); }
+@keyframes floatUp { 0% { opacity: 1; transform: translate(0, 0); } 100% { opacity: 0; transform: translate(var(--tx), -48px); } }
+.floating-particle { animation-timing-function: steps(8, end); }
+
+/* Toko */
+.shop-item { background: #FFF0CC; }
+.shop-svg-icon { border: 3px solid var(--px-ink); background: var(--px-paper); }
+
+/* Kebun */
+.flower-stage { background: #CFE9F5; }
+
+/* Mini-game */
+.catch-hud { background: #CFE9F5; }
+.catch-arena {
+  border: 4px solid var(--px-ink);
+  background: linear-gradient(180deg, #A8D8EA 0 85%, #C98F5E 85% 100%);
+  box-shadow: var(--px-shadow);
+}
+.mem-card {
+  border: 3px solid var(--px-ink);
+  background: #FFB59A;
+  box-shadow: var(--px-shadow-sm);
+  color: var(--px-ink);
+}
+.mem-card.flipped, .mem-card.matched { background: var(--px-paper); border-color: var(--px-ink); color: #2C6B49; }
+.mem-card.matched { background: #B6E8C4; }
+
+/* Album */
+.polaroid-card { background: #FFFDF5; }
+.polaroid-card img { border: 3px solid var(--px-ink); }
+.del-photo { border: 3px solid var(--px-ink); background: #FFB59A; color: var(--px-ink); }
+
+/* Spotify */
+.sidebar-spotify iframe { border: 3px solid var(--px-ink) !important; }
+
+/* Animasi pindah halaman: patah-patah seperti sprite, bukan halus */
+.page-view { animation-timing-function: steps(5, end); }
+.page-view .panel-box, .page-view .page-header, .page-view .upload-panel,
+.arcade-box { animation-timing-function: steps(6, end); }
+.nav-item.active svg { animation-timing-function: steps(4, end); }
+.tab-pop { animation-timing-function: steps(4, end); }
+.pop-in { animation-timing-function: steps(6, end); }
+
+/* Scrollbar piksel */
+::-webkit-scrollbar { width: 14px; height: 14px; }
+::-webkit-scrollbar-track { background: #F0D9B0; border-left: 3px solid var(--px-ink); }
+::-webkit-scrollbar-thumb { background: #FF8A5C; border: 3px solid var(--px-ink); }
+
+@media (max-width: 850px) {
+  .page-header h1 { font-size: 13px; }
+  .side-nav {
+    border-top: 4px solid var(--px-ink);
+    box-shadow: none;
+    background: #FFF0CC;
+  }
+  .nav-item { font-size: 12px; background: transparent; }
+  .nav-item.active { background: #5CBF7F; }
+  .sidebar { border-width: 0; }
+}

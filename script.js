@@ -502,6 +502,22 @@ function renderShopAndRoom() {
 }
 
 // --- DUAL CO-OP CHECK-IN & STREAK ---
+// Selisih hari KALENDER (bukan selisih jam), supaya jam check-in tidak memengaruhi hasil
+function calendarDayDiff(fromDateStr, to) {
+  const a = new Date(fromDateStr);
+  const b = new Date(to);
+  a.setHours(0, 0, 0, 0);
+  b.setHours(0, 0, 0, 0);
+  return Math.round((b - a) / (1000 * 60 * 60 * 24));
+}
+
+// Streak yang ditampilkan: jadi 0 kalau sudah ada hari yang terlewat
+function effectiveStreak() {
+  if (!gameData.lastLitDate) return 0;
+  const gap = calendarDayDiff(gameData.lastLitDate, new Date());
+  return gap <= 1 ? (gameData.streak || 0) : 0;
+}
+
 async function doCheckIn() {
   await loadCloudData();
   const today = new Date();
@@ -520,8 +536,7 @@ async function doCheckIn() {
 
   if (kilaDone && aleDone && gameData.lastLitDate !== todayStr) {
     if (gameData.lastLitDate) {
-      const lastDate = new Date(gameData.lastLitDate);
-      const diffDays = Math.ceil(Math.abs(today - lastDate) / (1000 * 60 * 60 * 24));
+      const diffDays = calendarDayDiff(gameData.lastLitDate, today);
       gameData.streak = (diffDays === 1) ? (gameData.streak || 0) + 1 : 1;
     } else {
       gameData.streak = 1;
@@ -827,10 +842,10 @@ function renderUI() {
     const flameIcon = `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/></svg>`;
     if (kilaDone && aleDone) {
       streakPill.className = 'streak-pill lit';
-      streakPill.innerHTML = `${flameIcon} <span id="streak-count">${gameData.streak || 0}</span> Hari Aktif`;
+      streakPill.innerHTML = `${flameIcon} <span id="streak-count">${effectiveStreak()}</span> Hari Aktif`;
     } else {
       streakPill.className = 'streak-pill unlit';
-      streakPill.innerHTML = `${flameIcon} <span id="streak-count">${gameData.streak || 0}</span> Hari`;
+      streakPill.innerHTML = `${flameIcon} <span id="streak-count">${effectiveStreak()}</span> Hari`;
     }
   }
 
